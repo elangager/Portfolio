@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elizabeth Langager, Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400;1,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.card{transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease}
+.card:hover,.card:focus-visible{background-color:#F4F7FC !important;border-color:#8FA5C8 !important;box-shadow:0 8px 24px rgba(30,42,68,0.08)}
+.card .arr{display:inline-block;transition:transform .15s ease}
+.card:hover .arr,.card:focus-visible .arr{transform:translateX(4px)}
+.pill{transition:background-color .15s ease,border-color .15s ease}
+.pill:hover,.pill:focus-visible{background-color:#E8EFF9 !important;border-color:#3C5A8C !important}
+.resumebtn{transition:background-color .15s ease,border-color .15s ease}
+.resumebtn:hover,.resumebtn:focus-visible{background-color:#D9E4F5 !important;border-color:#8FA5C8 !important}
+.navlink:hover{color:#3C5A8C !important}
+a{color:#3C5A8C}
+button{font-family:inherit}
+.navscrim{display:none}
+.burger{display:none;justify-self:end;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#E8EFF9;border:1px solid #C9D5EA;color:#1E2A44;cursor:pointer;box-sizing:border-box}
+.burger .b-close{display:none}
+.navchk{position:absolute;opacity:0;width:44px;height:44px;right:0;margin:0}
+.navchk:focus-visible + .burger{outline:2px solid #3C5A8C;outline-offset:2px}
+@media (max-width:780px){
+.nav{grid-template-columns:1fr auto !important;gap:4px 12px !important}
+.burger{display:inline-flex !important}
+.nav{row-gap:0 !important;position:relative}
+.navlinks{box-sizing:border-box;display:none !important;position:absolute;top:calc(100% + 10px);right:0;width:224px;z-index:41;flex-direction:column;align-items:stretch;gap:0 !important;background:#FFFFFF;border:1px solid #C9D5EA;border-radius:20px;padding:0 20px;box-shadow:0 14px 30px rgba(30,42,68,0.14)}
+.navlinks .navlink{width:100%;min-height:48px !important;border-bottom:0 !important}
+.navlinks .navlink + .navlink{border-top:1px solid #E3EAF5 !important}
+.resumebtn{display:none !important}
+.navlinks .resume-in{display:flex !important;border-top:1px solid #E3EAF5 !important;width:100%}
+.navscrim{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:40;background:transparent}
+.navchk:checked ~ .navscrim{display:block}
+.navchk:checked ~ .navlinks{display:flex !important}
+.navchk:checked + .burger .b-open{display:none}
+.navchk:checked + .burger .b-close{display:block}
+.card{padding:16px !important;border-radius:22px !important}
+.hero{padding-top:28px !important}
+.hero-h1{font-size:23px !important}
+.hbr{display:none}
+.fol{margin-left:0 !important}
+.dock{margin:0 !important;max-width:100% !important}
+.botav{display:none !important}
+input{font-size:16px !important}
+.pillrow{flex-wrap:nowrap !important;overflow-x:auto;justify-content:flex-start !important;margin:0 -24px;padding:2px 24px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.pillrow::-webkit-scrollbar{display:none}
+.pillrow .pill{flex:0 0 auto;white-space:nowrap;padding:5px 12px !important;font-size:14px !important;min-height:34px !important}
+.wgrid{display:flex !important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px !important;margin:0 -24px;padding:2px 24px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.wgrid::-webkit-scrollbar{display:none}
+.wgrid .card{flex:0 0 74% !important;scroll-snap-align:start;gap:10px !important;padding:12px !important}
+.wgrid .card > div:first-child{aspect-ratio:16 / 7 !important}
+.wgrid .card h3{font-size:18px !important}
+.wgrid .card p{font-size:14px !important}
+.askform{flex-wrap:nowrap !important;gap:8px !important;margin-top:0 !important}
+.askform input{flex:1 1 0 !important;min-width:0}
+.askform button{padding:12px 20px !important}
+}
+@media (max-width:440px){.brandname{display:none !important}}
+
+@media (max-width:960px){.hbr{display:none}}
+@media (prefers-reduced-motion: reduce){.ani{display:none !important}.rm{display:block !important}}
+</style>
+</helmet>
+<div style="background-color: #FFFFFF; background-image: radial-gradient(ellipse 60% 55% at 50% 12%, #E8EFF9 0%, rgba(250,239,245,0.65) 50%, rgba(255,255,255,0) 100%); color: #1E2A44; font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; line-height: 1.55; min-height: 100%">
+<div style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 80px; display: flex; flex-direction: column; gap: 40px">
+
+<!-- HEADER CARD -->
+<header style="display: flex; flex-direction: column; gap: 0">
+<nav aria-label="Main" class="nav" style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px 24px">
+<a href="Main.dc.html" aria-label="Elizabeth Langager, home" style="justify-self: start; display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none">
+<img src="assets/d4acdbd98daa39921bc36a1e7262efc8.png" alt="" style="display: block; width: 44px; height: 44px">
+<span class="brandname" style="white-space: nowrap; font-family: 'Playfair Display', Georgia, serif; font-size: 17px; font-weight: 600">Elizabeth Langager</span>
+</a>
+<input type="checkbox" id="navtoggle" class="navchk" aria-label="Toggle menu">
+<label for="navtoggle" class="burger" aria-hidden="true"><svg class="b-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="b-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></label>
+<label for="navtoggle" class="navscrim" aria-hidden="true"></label>
+<div class="navlinks" style="display: flex; gap: 6px 36px">
+<a href="Work.dc.html" class="navlink" style="display: inline-flex; align-items: center; min-height: 44px; color: #1E2A44; text-decoration: none; font-size: 16px; border-bottom: 2px solid transparent; box-sizing: border-box">Work</a>
+<a href="About.dc.html" class="navlink" style="display: inline-flex; align-items: center; min-height: 44px; color: #1E2A44; text-decoration: none; font-size: 16px; border-bottom: 2px solid transparent; box-sizing: border-box">About</a>
+<a href="assets/066401eb6e361bbe41a87df2aa09c2a8.pdf" target="_blank" rel="noopener" class="navlink resume-in" style="display: none; align-items: center; justify-content: space-between; min-height: 48px; color: #1E2A44; text-decoration: none; font-size: 16px; box-sizing: border-box">Resume<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</div>
+<a href="assets/066401eb6e361bbe41a87df2aa09c2a8.pdf" target="_blank" rel="noopener" class="resumebtn" style="justify-self: end; display: inline-flex; align-items: center; gap: 10px; background: #E8EFF9; color: #1E2A44; text-decoration: none; border: 1px solid #C9D5EA; border-radius: 999px; padding: 10px 22px; font-size: 16px; min-height: 44px; box-sizing: border-box">Resume<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</nav>
+<div class="hero" style="display: flex; flex-direction: {{ heroDir }}; align-items: center; text-align: {{ heroText }}; gap: {{ heroInner }}; padding: {{ heroPad }}; border-bottom: {{ heroLine }}; margin-bottom: {{ heroMb }}">
+<div style="position: relative; flex: 0 0 auto; width: {{ avatar }}; height: {{ avatar }}; border-radius: 50%; overflow: hidden; background: #FFFFFF; transition: width .35s ease, height .35s ease">
+<img src="assets/8701909519d0e98d9e3177ff4f856ab6.jpg" alt="Elizabeth Langager" style="display: block; width: 100%; height: 100%; object-fit: cover">
+</div>
+<h1 class="hero-h1" style="margin: {{ h1Margin }}; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: {{ h1Size }}; line-height: 1.35; flex: 1 1 0; min-width: 0; width: 100%; transition: font-size .35s ease; letter-spacing: -0.005em; color: #1E2A44; text-wrap: balance"><span style="display: block">Hi, I'm Elizabeth! I'm a staff product designer who turns complex problems <br class="hbr">into clear experiences, then prototypes them in real code.<span style="display: {{ qDisplay }}; margin-top: 8px; color: rgb(60, 90, 140); letter-spacing: -0.005em">What would you like to explore?</span></span></h1>
+</div>
+</header>
+
+<!-- CHAT -->
+<main aria-label="Portfolio guide" style="display: flex; flex-direction: column; gap: 28px">
+
+<!-- greeting (hidden, replaced by the hero) -->
+<div hidden="" style="display: none">
+<img src="assets/d4acdbd98daa39921bc36a1e7262efc8.png" alt="" aria-hidden="true" class="botav" style="flex: 0 0 auto; display: block; width: 40px; height: 40px">
+<div style="background: #FFFFFF; border: 1px solid #C9D5EA; border-radius: 20px 20px 20px 5px; padding: 14px 24px; max-width: 640px">
+<p style="margin: 0">Hi, welcome. I'm here to show you Elizabeth's work. Pick a question below or type your own.</p>
+</div>
+</div>
+
+<!-- conversation -->
+<sc-for list="{{ items }}" as="item" hint-placeholder-count="2">
+<div id="{{ item.anchor }}" style="display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 16px">
+
+<sc-if value="{{ item.isUser }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; justify-content: flex-end">
+<div style="background: #1E2A44; color: #FFFFFF; border-radius: 20px 20px 5px 20px; padding: 12px 24px; max-width: 520px">
+<p style="margin: 0">{{ item.text }}</p>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ item.isBot }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 14px; align-items: flex-end">
+<img src="assets/d4acdbd98daa39921bc36a1e7262efc8.png" alt="" aria-hidden="true" class="botav" style="flex: 0 0 auto; display: block; width: 40px; height: 40px">
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+<sc-if value="{{ item.isAbout }}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1px solid #C9D5EA; border-radius: 20px 20px 20px 5px; padding: 14px 24px; max-width: 700px; width: fit-content; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0">Elizabeth is a Staff Product Designer at Twilio with nine years of experience designing complex, high-impact products for enterprise and business users. She owns design for Messaging and leads work on new channels, APIs, and builder tools.</p>
+<p style="margin: 0">She started her career as a consultant at Deloitte, then moved into senior UX work there before joining Twilio in 2022. She studied Business Information Technology at Virginia Tech, which keeps her comfortable with both the business case and the code.</p>
+<p style="margin: 0">She partners closely with product and engineering across the whole journey, prototypes in working code, builds tools that help her team work faster, and mentors other designers.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ item.isOutside }}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1px solid #C9D5EA; border-radius: 20px 20px 20px 5px; padding: 14px 24px; max-width: 700px; width: fit-content; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0">Outside of work, Elizabeth loves to travel and see the world. She's into digital and film photography, and her cameras come along on every trip.</p>
+<p style="margin: 0">Back home in DC, you'll find her trying new restaurants, working out, or giving oil painting a go (still learning!). She's just as happy out on the town as she is staying in with a good movie and her two adorable kitties.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ item.isQA }}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1px solid #C9D5EA; border-radius: 20px 20px 20px 5px; padding: 14px 24px; max-width: 700px; width: fit-content">
+<p style="margin: 0">{{ item.text }}</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ item.isFallback }}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1px solid #C9D5EA; border-radius: 20px 20px 20px 5px; padding: 14px 24px; max-width: 700px; width: fit-content; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0">That's a great question, and I don't have an answer for it here. Elizabeth would be glad to answer it herself. You can reach her at <a href="mailto:elizabeth.langager@gmail.com" style="color: #3C5A8C">elizabeth.langager@gmail.com</a> or on <a href="https://linkedin.com/in/elangager" target="_blank" rel="noopener" style="color: #3C5A8C">LinkedIn</a>.</p>
+<p style="margin: 0">In the meantime, I can tell you about her work, her process, or what it's like to work with her.</p>
+</div>
+</sc-if>
+
+<!-- RESP:work -->
+<sc-if value="{{ item.isWork }}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1px solid #C9D5EA; border-radius: 20px 20px 20px 5px; padding: 14px 24px; max-width: 700px; width: fit-content">
+<p style="margin: 0">Here are a few projects Elizabeth has worked on. Choose one to dive in.</p>
+</div>
+<div class="wgrid" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<a href="#" class="card" onClick="{{ item.openStudio }}" style="display: flex; flex-direction: column; gap: 14px; background: #E8EFF9; border: 1px solid transparent; border-radius: 24px; padding: 16px; color: #1E2A44; text-decoration: none; box-sizing: border-box">
+<div style="width: 100%; aspect-ratio: 16 / 10; background: transparent; padding: 0; box-sizing: border-box; border-radius: 14px; overflow: hidden"><img class="ani" src="assets/c2021d1b3057aadcd9fa3d9bce22e619.webp" alt="Hand-drawn animation of a widget being dragged from the sidebar onto a flow canvas" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: contain"><img class="rm" src="assets/e1ccf8cc7f98f1294e9052f389bec59c.webp" alt="Hand-drawn animation of a widget being dragged from the sidebar onto a flow canvas" loading="lazy" decoding="async" style="display: none; width: 100%; height: 100%; object-fit: contain"></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 0 4px 4px">
+<h3 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 20px; line-height: 1.2">Studio, at scale</h3>
+<p style="margin: 0; font-size: 15px; color: #33405C">Redesigning how teams build and ship workflows.</p>
+<div style="margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px"><span style="display: inline-flex; align-items: center; background: #1E2A44; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-size: 13px; line-height: 1.4">Workflow builder</span><span style="display: inline-flex; align-items: center; background: #1E2A44; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-size: 13px; line-height: 1.4">Developer experience</span></div>
+</div>
+</a>
+<a href="#" class="card" onClick="{{ item.openEmail }}" style="display: flex; flex-direction: column; gap: 14px; background: #E8EFF9; border: 1px solid transparent; border-radius: 24px; padding: 16px; color: #1E2A44; text-decoration: none; box-sizing: border-box">
+<div style="width: 100%; aspect-ratio: 16 / 10; background: transparent; padding: 0; box-sizing: border-box; border-radius: 14px; overflow: hidden"><img class="ani" src="assets/1d6d8d01c9c414b4727c63643b5c4d47.webp" alt="Hand-drawn animation of an email opening on a phone to reveal an email template" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: contain"><img class="rm" src="assets/7f6a55ed671ff12dfcda78ffbc1a45b2.webp" alt="Hand-drawn animation of an email opening on a phone to reveal an email template" loading="lazy" decoding="async" style="display: none; width: 100%; height: 100%; object-fit: contain"></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 0 4px 4px">
+<h3 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 20px; line-height: 1.2">Email templates, code or canvas</h3>
+<p style="margin: 0; font-size: 15px; color: #33405C">A template experience for creating and managing email at scale.</p>
+<div style="margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px"><span style="display: inline-flex; align-items: center; background: #1E2A44; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-size: 13px; line-height: 1.4">Visual builder</span><span style="display: inline-flex; align-items: center; background: #1E2A44; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-size: 13px; line-height: 1.4">Usability testing</span></div>
+</div>
+</a>
+<a href="#" class="card" onClick="{{ item.openSandbox }}" style="display: flex; flex-direction: column; gap: 14px; background: #E8EFF9; border: 1px solid transparent; border-radius: 24px; padding: 16px; color: #1E2A44; text-decoration: none; box-sizing: border-box">
+<div style="width: 100%; aspect-ratio: 16 / 10; background: transparent; padding: 0; box-sizing: border-box; border-radius: 14px; overflow: hidden"><img class="ani" src="assets/c53efd9cd4c68b6b96ce44034aea6fe5.webp" alt="Hand-drawn animation of a comment on a sign-up form’s password hint being sent to Claude, which rewrites the hint" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: contain"><img class="rm" src="assets/481d8aac0c9bd4a3ecd8f9573f164d6f.webp" alt="Hand-drawn animation of a comment on a sign-up form’s password hint being sent to Claude, which rewrites the hint" loading="lazy" decoding="async" style="display: none; width: 100%; height: 100%; object-fit: contain"></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 0 4px 4px">
+<h3 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 20px; line-height: 1.2">Design reviews, rebuilt</h3>
+<p style="margin: 0; font-size: 15px; color: #33405C">Review prototypes with comments, tagging, and status in a shared sandbox.</p>
+<div style="margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px"><span style="display: inline-flex; align-items: center; background: #1E2A44; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-size: 13px; line-height: 1.4">Built with code</span><span style="display: inline-flex; align-items: center; background: #1E2A44; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-size: 13px; line-height: 1.4">Workflow tooling</span></div>
+</div>
+</a>
+<a href="#" class="card" onClick="{{ item.openPush }}" style="display: flex; flex-direction: column; gap: 14px; background: #E8EFF9; border: 1px solid transparent; border-radius: 24px; padding: 16px; color: #1E2A44; text-decoration: none; box-sizing: border-box">
+<div style="width: 100%; aspect-ratio: 16 / 10; background: transparent; border-radius: 14px; overflow: hidden"><img class="ani" src="assets/f022182c48fa05ba928442a37107a909.webp" alt="Hand-drawn animation of a send request typing out in a dark code editor, then a push notification arriving on a phone in front of it" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: contain"><img class="rm" src="assets/683821a973134c4b308272a5792541e6.webp" alt="Hand-drawn animation of a send request typing out in a dark code editor, then a push notification arriving on a phone in front of it" loading="lazy" decoding="async" style="display: none; width: 100%; height: 100%; object-fit: contain"></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 0 4px 4px">
+<h3 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 20px; line-height: 1.2">Push, API first</h3>
+<p style="margin: 0; font-size: 15px; color: #33405C">Designing push as a new channel in the console.</p>
+<div style="margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px"><span style="display: inline-flex; align-items: center; background: #1E2A44; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-size: 13px; line-height: 1.4">API first design</span><span style="display: inline-flex; align-items: center; background: #1E2A44; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-size: 13px; line-height: 1.4">Information architecture</span></div>
+</div>
+</a>
+<a href="#" class="card" onClick="{{ item.openAmb }}" style="display: flex; flex-direction: column; gap: 14px; background: #E8EFF9; border: 1px solid transparent; border-radius: 24px; padding: 16px; color: #1E2A44; text-decoration: none; box-sizing: border-box">
+<div style="width: 100%; aspect-ratio: 16 / 10; background: transparent; border-radius: 14px; overflow: hidden"><img class="ani" src="assets/f920d802f0125d9fdffcfa73b57a0ef4.webp" alt="Hand-drawn animation of a business chat: a customer picks a time from a list picker, then replies" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: contain"><img class="rm" src="assets/e7891534e68ed36672b1291302c87184.webp" alt="Hand-drawn animation of a business chat: a customer picks a time from a list picker, then replies" loading="lazy" decoding="async" style="display: none; width: 100%; height: 100%; object-fit: contain"></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 0 4px 4px">
+<h3 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 20px; line-height: 1.2">Apple Messages, by invitation</h3>
+<p style="margin: 0; font-size: 15px; color: #33405C">Bringing a rich messaging channel to Twilio customers.</p>
+<div style="margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px"><span style="display: inline-flex; align-items: center; background: #1E2A44; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-size: 13px; line-height: 1.4">Product strategy</span><span style="display: inline-flex; align-items: center; background: #1E2A44; color: #FFFFFF; border-radius: 999px; padding: 3px 12px; font-size: 13px; line-height: 1.4">Service design</span></div>
+</div>
+</a>
+</div>
+</sc-if>
+<sc-if value="{{ item.isResume }}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1px solid #C9D5EA; border-radius: 20px 20px 20px 5px; padding: 14px 24px; max-width: 700px; width: fit-content">
+<p style="margin: 0">Here's Elizabeth's resume. Scroll through it here, or download a copy to keep.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 860px">
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="assets/066401eb6e361bbe41a87df2aa09c2a8.pdf" download="Elizabeth-Langager-Resume.pdf" style="display: inline-flex; align-items: center; gap: 8px; background: #1E2A44; color: #FFFFFF; text-decoration: none; border-radius: 999px; padding: 12px 24px; font-size: 16px; min-height: 44px; box-sizing: border-box">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 11l5 5 5-5"></path><path d="M5 21h14"></path></svg>Download PDF</a>
+<a href="assets/066401eb6e361bbe41a87df2aa09c2a8.pdf" target="_blank" rel="noopener" class="pill" style="display: inline-flex; align-items: center; background: #FFFFFF; color: #1E2A44; text-decoration: none; border: 1px solid #3C5A8C; border-radius: 999px; padding: 11px 22px; font-size: 16px; min-height: 44px; box-sizing: border-box">Open in new tab</a>
+</div>
+<button type="button" onClick="{{ openLightbox }}" aria-label="View resume full screen" style="position: relative; display: block; width: 100%; padding: 0; border: 1px solid #C9D5EA; border-radius: 20px; overflow: hidden; background: #FFFFFF; cursor: zoom-in">
+<img src="assets/645e0dcdc6002a438f766c1c069e9242.jpg" alt="Elizabeth Langager's resume: Staff Product Designer at Twilio, previously Senior Product Designer at Twilio and Senior UX Designer and Consultant at Deloitte" style="display: block; width: 100%; height: auto">
+<span style="position: absolute; right: 14px; bottom: 14px; background: rgba(30,42,68,0.88); color: #FFFFFF; font-size: 14px; border-radius: 999px; padding: 6px 14px">Enlarge</span>
+</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ item.isProcess }}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1px solid #C9D5EA; border-radius: 20px 20px 20px 5px; padding: 14px 24px; max-width: 700px; width: fit-content; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0">Elizabeth turns ambiguous problems into clear experiences. Here is how she usually works:</p>
+<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px">
+<li style="padding-left: 4px"><strong style="font-weight: 600">Understand the problem.</strong> She asks questions, digs through documentation and past research, and runs competitive analysis to learn the space she's designing for.</li>
+<li style="padding-left: 4px"><strong style="font-weight: 600">Research when needed.</strong> If the team lacks a foundational understanding, she decides what research is needed and conducts it before designing.</li>
+<li style="padding-left: 4px"><strong style="font-weight: 600">Align early and often.</strong> She works with product and engineering from the start to agree on scope, timeline, and the problem the team is solving.</li>
+<li style="padding-left: 4px"><strong style="font-weight: 600">Iterate in code.</strong> She sketches or uses Figma to get ideas down, then quickly prototypes with Claude Design to share and gather feedback, moving to Claude Code for full prototypes.</li>
+<li style="padding-left: 4px"><strong style="font-weight: 600">Test with users.</strong> She runs usability testing on her prototypes to validate the workflows with real users, then uses what she learns to refine the design before handoff.</li>
+<li style="padding-left: 4px"><strong style="font-weight: 600">Support through delivery.</strong> Her work doesn't end at handoff. She stays close to engineers so they have design support while the feature is built.</li>
+<li style="padding-left: 4px"><strong style="font-weight: 600">Release early, then improve.</strong> She pushes for earlier timelines with beta releases, so real customer feedback shapes improvements before the product goes GA.</li>
+</ol>
+</div>
+</sc-if>
+
+<sc-if value="{{ item.isWorking }}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1px solid #C9D5EA; border-radius: 20px 20px 20px 5px; padding: 14px 24px; max-width: 700px; width: fit-content; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0">Colleagues say Elizabeth brings "clarity and momentum to everything she touches," taking complex or undefined problems and quickly shaping a clear path forward.</p>
+<p style="margin: 0">Her craft and technical depth set a clear standard for the team. Engineers consistently praise her work, with one calling her <strong style="font-weight: 600">"one of the best designers I've had a chance to work with at Twilio."</strong></p>
+<p style="margin: 0">She works closely with product, engineering, and partner teams, shares her work early and often, and mentors designers along the way.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ item.isImpact }}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1px solid #C9D5EA; border-radius: 20px 20px 20px 5px; padding: 14px 24px; max-width: 700px; width: fit-content; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0">At Twilio, Elizabeth owns design for Messaging, Twilio's most-used product, now live in the new console for 700K+ accounts. She designed most of the migration's roughly 125 screens, and when leadership first planned a lift-and-shift, she won approval for low-cost UX improvements.</p>
+<p style="margin: 0">She also built a multi-product pattern tracker adopted across Messaging, Email, and Voice, and an internal sandbox toolbar for Claude Code prototypes that more than 60 designers now use.</p>
+<p style="margin: 0">Beyond her own projects, Elizabeth mentors junior designers, including an engineering colleague who wanted to switch industries. She also volunteered with a nonprofit outreach program, helping improve the user experience of their website.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ item.isNext }}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1px solid #C9D5EA; border-radius: 20px 20px 20px 5px; padding: 14px 24px; max-width: 700px; width: fit-content">
+<p style="margin: 0">Elizabeth is in her dream job right now and would only consider leaving for the right opportunity. She's open to Staff or Senior Product Design roles, depending on the role, and is based in DC. Remote roles or roles with some travel work well.</p>
+<p style="margin: 0; margin-top: 12px">She's looking for interesting, challenging problems to solve. The people matter most to her: she likes to surround herself with teammates who aren't afraid to ask "why not?" and who push the bar of creativity.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ item.isTools }}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1px solid #C9D5EA; border-radius: 20px 20px 20px 5px; padding: 14px 24px; max-width: 700px; width: fit-content; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0">Elizabeth designs in Figma and prototypes in working code. She uses Claude Design to iterate quickly and share ideas, then Claude Code to build full code prototypes.</p>
+<p style="margin: 0">She validates her designs with UserTesting, keeps user research organized in Marvin, and tracks work in Jira and Airtable.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ item.isContact }}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1px solid #C9D5EA; border-radius: 20px 20px 20px 5px; padding: 14px 24px; max-width: 700px; width: fit-content; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0">Elizabeth would love to hear from you. Here's how to reach her:</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<a href="mailto:elizabeth.langager@gmail.com" style="display: inline-flex; align-items: center; gap: 12px; color: #1E2A44; text-decoration: none"><span aria-hidden="true" style="flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #E8EFF9; color: #3C5A8C"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span>elizabeth.langager@gmail.com</a>
+<a href="https://linkedin.com/in/elangager" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 12px; color: #1E2A44; text-decoration: none"><span aria-hidden="true" style="flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #E8EFF9; color: #3C5A8C"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></span>linkedin.com/in/elangager</a>
+<a href="tel:+15712165659" style="display: inline-flex; align-items: center; gap: 12px; color: #1E2A44; text-decoration: none"><span aria-hidden="true" style="flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #E8EFF9; color: #3C5A8C"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg></span>(571) 216-5659</a>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ item.isProject }}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1px solid #C9D5EA; border-radius: 20px 20px 20px 5px; padding: 14px 24px; max-width: 640px">
+<p style="margin: 0">You're in. Here's <strong>{{ item.project }}</strong>.</p>
+</div>
+<div style="background: #E8EFF9; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 12px; max-width: 700px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #3C5A8C">Case study</p>
+<h3 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 28px">{{ item.project }}</h3>
+<sc-if value="{{ item.pReady }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 16px; color: #33405C">The outcome and my role up top, then the problem, process, decisions, and prototypes.</p></sc-if><sc-if value="{{ item.pSoon }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 16px; color: #33405C">This case study is still in progress. Check back soon.</p></sc-if><sc-if value="{{ item.pStudio }}" hint-placeholder-val="{{ false }}"><a href="Studio.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; color: #3C5A8C; font-weight: 600; font-size: 16px">Open the case study →</a></sc-if><sc-if value="{{ item.pEmail }}" hint-placeholder-val="{{ false }}"><a href="Email.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; color: #3C5A8C; font-weight: 600; font-size: 16px">Open the case study →</a></sc-if><sc-if value="{{ item.pSandbox }}" hint-placeholder-val="{{ false }}"><a href="Sandbox.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; color: #3C5A8C; font-weight: 600; font-size: 16px">Open the case study →</a></sc-if><sc-if value="{{ item.pPush }}" hint-placeholder-val="{{ false }}"><a href="Push.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; color: #3C5A8C; font-weight: 600; font-size: 16px">Open the case study →</a></sc-if><sc-if value="{{ item.pAmb }}" hint-placeholder-val="{{ false }}"><a href="AMB.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; color: #3C5A8C; font-weight: 600; font-size: 16px">Open the case study →</a></sc-if>
+<button type="button" onClick="{{ item.back }}" style="cursor: pointer; background: none; border: 0; padding: 0; font-family: inherit; color: #3C5A8C; font-style: italic; font-weight: 600; font-size: 15px; min-height: 44px; align-self: flex-start">← Back to work</button>
+</div>
+</sc-if>
+
+<!-- RESP:end -->
+
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ item.hasFollow }}" hint-placeholder-val="{{ false }}">
+<div class="fol" style="margin-left: 54px">
+<button type="button" class="pill" onClick="{{ item.followPick }}" style="cursor: pointer; display: inline-flex; align-items: center; gap: 10px; background: #E8EFF9; color: #1E2A44; border: 1px solid #C9D5EA; border-radius: 999px; padding: 11px 22px; font-family: inherit; font-size: 16px; font-style: italic; min-height: 44px; box-sizing: border-box"><span aria-hidden="true" style="color: #3C5A8C; font-style: normal">↳</span>{{ item.followLabel }}</button>
+</div>
+</sc-if>
+
+</div>
+</sc-for>
+
+<!-- pill dock -->
+<div class="dock" style="display: flex; flex-direction: column; gap: 14px; padding-top: 4px; width: 100%; box-sizing: border-box; max-width: {{ dockMax }}; margin: {{ dockMargin }}">
+<sc-if value="{{ hasMsgs }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #3C5A8C">{{ dockLabel }}</p>
+</sc-if>
+<div class="pillrow" style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: {{ pillJustify }}">
+<sc-for list="{{ pills }}" as="pill" hint-placeholder-count="5">
+<button type="button" class="pill" onClick="{{ pill.pick }}" style="cursor: pointer; background: #FFFFFF; color: #1E2A44; border: 1px solid #3C5A8C; border-radius: 999px; padding: 11px 20px; font-size: 16px; min-height: 44px">{{ pill.label }}</button>
+</sc-for>
+</div>
+<form class="askform" onSubmit="{{ submit }}" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px">
+<label for="ask" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask a question</label>
+<input id="ask" type="text" value="{{ draft }}" onInput="{{ onType }}" placeholder="Ask about Elizabeth" style="flex: 1 1 320px; min-width: 0; box-sizing: border-box; border: 1px solid #B7C5DE; border-radius: 999px; padding: 12px 22px; font-family: inherit; font-size: 16px; color: #1E2A44; background: #FFFFFF; min-height: 44px">
+<button type="submit" style="cursor: pointer; background: #1E2A44; color: #FFFFFF; border: 0; border-radius: 999px; padding: 12px 26px; font-size: 16px; min-height: 44px">Send</button>
+</form>
+</div>
+
+</main>
+
+<!-- RESUME LIGHTBOX -->
+<sc-if value="{{ lightboxOpen }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="Resume, full screen" onClick="{{ closeLightbox }}" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 60; background: rgba(20,28,46,0.9); overflow-y: auto; -webkit-overflow-scrolling: touch">
+<div style="position: fixed; top: 16px; right: 16px; z-index: 61; display: flex; gap: 10px">
+<a href="assets/066401eb6e361bbe41a87df2aa09c2a8.pdf" download="Elizabeth-Langager-Resume.pdf" onClick="{{ stop }}" style="display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; color: #1E2A44; text-decoration: none; border-radius: 999px; padding: 10px 20px; font-size: 16px; min-height: 44px; box-sizing: border-box">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 11l5 5 5-5"></path><path d="M5 21h14"></path></svg>Download PDF</a>
+<button type="button" onClick="{{ closeLightbox }}" aria-label="Close" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: #FFFFFF; color: #1E2A44; cursor: pointer; font-size: 24px; line-height: 1">×</button>
+</div>
+<div style="display: flex; justify-content: center; padding: 76px 24px 40px; box-sizing: border-box">
+<img src="assets/645e0dcdc6002a438f766c1c069e9242.jpg" alt="Elizabeth Langager's resume" onClick="{{ stop }}" style="display: block; width: 100%; max-width: 1000px; height: auto; background: #FFFFFF; border-radius: 8px; cursor: default">
+</div>
+</div>
+</sc-if>
+
+<!-- PASSWORD MODAL -->
+<sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeModal }}" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(30,42,68,0.45); display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box">
+<div role="dialog" aria-modal="true" aria-labelledby="pw-title" onClick="{{ stop }}" style="position: relative; width: 100%; max-width: 440px; background: #FFFFFF; border-radius: 28px; padding: 36px 32px 28px; box-sizing: border-box; box-shadow: 0 24px 60px rgba(30,42,68,0.25); display: flex; flex-direction: column; gap: 16px; text-align: center; align-items: center">
+<button type="button" onClick="{{ closeModal }}" aria-label="Close" style="position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; font-size: 26px; line-height: 1; color: #4A566E">×</button>
+<div aria-hidden="true" style="width: 56px; height: 56px; border-radius: 50%; background: #E8EFF9; display: flex; align-items: center; justify-content: center; color: #3C5A8C">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+</div>
+<h2 id="pw-title" style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 28px; color: #1E2A44">This case study is private</h2>
+<p style="margin: 0; font-size: 16px; color: #33405C">Enter the password from my application or email to read <strong>{{ modalProject }}</strong>.</p>
+<form onSubmit="{{ submitPw }}" style="width: 100%; display: flex; flex-direction: column; gap: 12px; margin-top: 4px">
+<label for="pw-input" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Password</label>
+<input id="pw-input" type="password" value="{{ pw }}" onInput="{{ onPw }}" placeholder="Password" autocomplete="off" style="width: 100%; box-sizing: border-box; border: 1px solid #B7C5DE; border-radius: 999px; padding: 12px 22px; font-family: inherit; font-size: 16px; text-align: center; color: #1E2A44; background: #FFFFFF; min-height: 48px">
+<sc-if value="{{ hasPwError }}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin: 0; font-size: 15px; color: #8A3F68">{{ pwError }}</p>
+</sc-if>
+<button type="submit" style="cursor: pointer; background: #1E2A44; color: #FFFFFF; border: 0; border-radius: 999px; padding: 12px 26px; font-size: 16px; min-height: 48px">Unlock</button>
+</form>
+<p style="margin: 0; font-size: 15px; color: #4A566E">Don't have it? <a href="{{ modalMailto }}" style="color: #3C5A8C; font-style: italic; font-weight: 600">Request access</a></p>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"demo":{"editor":"enum","options":["none","work","resume","process","tools","contact","about"],"default":"none"},"$preview":{"width":1440,"height":1500}}'>
+const PILLS = [
+{ id: 'work', label: 'View work' },
+{ id: 'resume', label: "See Elizabeth's resume" },
+{ id: 'process', label: "Learn about Elizabeth's process" },
+{ id: 'tools', label: 'What tools does Elizabeth use?' },
+{ id: 'working', label: "What's it like working with Elizabeth?" },
+{ id: 'contact', label: 'Contact Elizabeth' },
+{ id: 'about', label: 'Who is Elizabeth?' }
+];
+const FOLLOW = {
+about: { id: 'outside', label: 'What does Elizabeth like to do outside of work?' },
+outside: { id: 'working', label: "What's it like working with Elizabeth?" },
+process: { id: 'working', label: "What's it like working with Elizabeth?" },
+tools: { id: 'process', label: "Learn about Elizabeth's process" },
+work: { id: 'impact', label: 'What has Elizabeth accomplished at Twilio?' },
+resume: { id: 'impact', label: 'What has Elizabeth accomplished at Twilio?' },
+impact: { id: 'working', label: "What's it like working with Elizabeth?" },
+working: { id: 'next', label: 'What is Elizabeth looking for next?' },
+next: { id: 'contact', label: 'Contact Elizabeth' },
+fallback: { id: 'working', label: "What's it like working with Elizabeth?" }
+};
+const LABELS = {
+work: 'View work',
+resume: "See Elizabeth's resume",
+process: "Learn about Elizabeth's process",
+tools: 'What tools does Elizabeth use?',
+working: "What's it like working with Elizabeth?",
+impact: 'What has Elizabeth accomplished at Twilio?',
+next: 'What is Elizabeth looking for next?',
+contact: 'Contact Elizabeth',
+about: 'Who is Elizabeth?',
+outside: 'What does Elizabeth like to do outside of work?'
+};
+const QA = [
+{ re: /(password|unlock|request access|locked)/, f: 'contact', a: "Elizabeth's case studies are password protected. To request access, email her at elizabeth.langager@gmail.com and she'll get back to you." },
+{ re: /(\bcode\b|coding|programm|html|css|react|front.?end|technical)/, f: 'tools', a: "Elizabeth prototypes in working code, using Claude Code to build full prototypes. She also built an internal sandbox toolbar for Claude Code prototypes that more than 60 designers now use. Engineers she works with have praised her technical depth." },
+{ re: /(\bai\b|artificial|llm|generative|claude)/, f: 'tools', a: "Elizabeth uses AI throughout her process. Early on, it helps her synthesize research and explore more directions before committing to one. From there, she iterates quickly in Claude Design and builds full prototypes in Claude Code, so teams can react to something real sooner. She treats AI as a way to move faster, while the judgment calls stay with her." },
+{ k: 'loc', re: /(where .*(based|live|located)|location|relocat|remote|hybrid|on.?site|in.?office|commute)/, f: 'next', a: "Elizabeth is based in DC and is open to remote roles or roles with some travel." },
+{ k: 'edu', re: /(college|universit|school|degree|educat|\bmajor|\bstud(y|ied)|graduat|virginia tech|alma mater|certif)/, f: 'resume', a: "Elizabeth earned a BS in Business Information Technology from Virginia Tech (2013 to 2017) and graduated Magna Cum Laude. She is also a Salesforce Certified UX Designer (February 2022)." },
+{ k: 'prev', re: /(deloitte|last (job|role)|where (did|has) (she|elizabeth) work|previous (job|role|compan|employ)|before twilio|prior (job|role|experience)|work history|career history|past jobs)/, f: 'impact', a: "Before Twilio, Elizabeth spent five years at Deloitte. She started as a Consultant (2017 to 2019), then became a Senior UX Designer at Deloitte Digital (2019 to 2022), where she led discovery and design for a tablet application redesign and designed Salesforce and ServiceNow applications." },
+{ k: 'cur', re: /(where (does|do|is) (she|elizabeth|her)\b.*\b(work|employ|job)|who (does|do) (she|elizabeth) work for|current (employer|company|job|title)|which company|what company|job title|works? (at|for))/, f: 'impact', a: "Elizabeth works at Twilio as a Staff Product Designer. She owns design for Messaging, Twilio's most-used product, and leads design for new channels, APIs, and builder tools." },
+{ re: /(\bskills?\b|expertise|specializ|good with|areas? of focus)/, f: 'working', a: "Elizabeth's skills include interaction design, developer experience, workflow and builder UIs, observability, prototyping in code, user research, and usability testing." },
+{ re: /(sandbox|toolbar|internal tool)/, f: 'tools', a: "Elizabeth built an internal sandbox toolbar that closed the review gap for Claude Code prototypes. It adds comments, tagging, Claude edits, Jira tickets, and status tracking, and more than 60 designers now use it." },
+{ re: /(workflow builder|visual builder|composer|canvas|low.?code)/, f: 'work', a: "Elizabeth redesigned a visual workflow builder and shaped its strategy, consolidating two planned products into one. She advocated positioning it as Studio 2.0, led design of its drag-and-drop canvas and component library, and selected the canvas library with engineering." },
+{ re: /(role.?based|rbac|permission|custom roles?|contact center|access control)/, f: 'impact', a: "Elizabeth designed a custom role-based access control system for a contact center product, informed by research with admins and supervisors. She brought structure to ambiguous requirements by defining prioritized milestones that engineering adopted." },
+{ re: /(migrat|lift.?and.?shift|challeng)/, f: 'impact', a: "Elizabeth owned design for migrating Messaging, Twilio's largest revenue-generating product, to the new console. When the plan was a lift-and-shift, she challenged it and won approval for low-cost UX improvements to a heavily used feature." },
+{ re: /(messaging|\bsms\b|whatsapp|new console|700k)/, f: 'impact', a: "Elizabeth owns design for Messaging, Twilio's most-used product, which is now live in the new console for 700K+ accounts. She also led design for net-new channels and APIs." },
+{ re: /(new channels?|partner.?gated|onboarding|go.?to.?market|\bgtm\b)/, f: 'work', a: "Elizabeth led design for net-new channels and APIs, including a partner-gated onboarding. She translated complex APIs into intuitive experiences and aligned product, sales, support, and go-to-market teams." },
+{ re: /(\blogs?\b|observab|troubleshoot|bulk messag|delivery)/, f: 'work', a: "Elizabeth designed a dedicated logs space for a new bulk messaging API, tracking delivery, success, and failure in the console's most-used troubleshooting workflow." },
+{ re: /(email templates?|template editor|template editing|versioning|\btemplates?\b)/, f: 'work', a: "Elizabeth reimagined email template editing and versioning within real API constraints, and validated the new workflows through usability studies." },
+{ re: /(dashboard|procurement|request form|financial institution|consultant|consulting)/, f: 'resume', a: "As a Consultant at Deloitte, Elizabeth designed the UI and prototype for a responsive dashboard for a major financial institution, and built a software request form that streamlined procurement and deployment. She also managed project timelines and stakeholder expectations." },
+{ re: /(clearance|\bsecret\b|\bvisa\b|sponsor|work authoriz|citizen|eligib)/, f: 'contact', a: "Questions about work authorization or eligibility are best answered directly. You can reach Elizabeth at elizabeth.langager@gmail.com." },
+{ re: /(government|public sector|federal|\bgov\b|defense|military)/, f: 'contact', a: "Elizabeth's experience is in enterprise and business software, including consulting at Deloitte and product design at Twilio. For specifics about government or public sector work, email her at elizabeth.langager@gmail.com." },
+{ re: /(healthcare|health care|medical|financ|bank|fintech|retail|industr|sector|domain|vertical)/, f: 'impact', a: "Elizabeth's background is in enterprise and business software. At Twilio she designs communications products for developers and businesses, and at Deloitte she designed for a major financial institution and for Salesforce and ServiceNow clients. For experience in a specific industry, email her at elizabeth.langager@gmail.com." },
+{ re: /(\bapis?\b|developer|\bdx\b|dev tools|builder)/, f: 'work', a: "Developer experience is one of Elizabeth's specialties. She has led design for net-new channels and APIs, translating complex APIs into intuitive experiences, and designed a dedicated logs space for a new bulk messaging API. She has also designed visual workflow builders and their component libraries." },
+{ re: /(design system|component library|pattern|one ?console)/, f: 'impact', a: "Elizabeth has shaped design system patterns that were adopted across product areas. She built a component gap tracker for Twilio's new design system, adopted by three teams and presented to VP and SVP leadership, and became a go-to expert on the OneConsole design system." },
+{ re: /(research|usability|user test|testing|validat|card sort)/, f: 'process', a: "Elizabeth validates her designs with usability studies, and when a team lacks foundational understanding she runs research before designing. She uses UserTesting and keeps research organized in Marvin. For a custom roles project, she ran two rounds of user testing and used card sorting to organize permissions around jobs to be done." },
+{ re: /(accessib|a11y|wcag|inclusive)/, f: 'process', a: "Accessibility is part of how Elizabeth works. She has championed accessibility and human-centered design throughout her career, including on Twilio's unified canvas experience and at Deloitte." },
+{ re: /(mentor|coach|junior|teach)/, f: 'working', a: "Mentoring is important to Elizabeth. She mentors junior designers and people who want to break into the design industry, including an engineering colleague who wanted to switch industries, and she helps shape the team's craft, rigor, and ways of working." },
+{ re: /(lead|manag|direct report|team size|supervis)/, f: 'working', a: "Elizabeth is a Staff-level individual contributor, and she leads through influence. She mentors designers, builds tools and patterns that other teams adopt, shapes product strategy, and regularly presents to VP and SVP leadership." },
+{ re: /(volunteer|nonprofit|non-profit|community|give back)/, f: 'working', a: "Elizabeth took part in a nonprofit outreach program, where she helped a nonprofit improve the user experience of their website." },
+{ re: /(strength|good at|best at|stand out|special|superpower)/, f: 'working', a: "Elizabeth's strengths are visual design and polished work, designing developer and API products, working well across many functions, and prototyping in working code. Colleagues say she brings clarity and momentum to everything she touches." },
+{ re: /(years of|how many years|how long|how experienced|seniority|experience level)/, f: 'resume', a: "Elizabeth has nine years of experience. She has been a Staff Product Designer at Twilio since March 2026, was a Senior Product Designer there from December 2022, and spent five years at Deloitte before that." },
+{ re: /(what does she do|what does elizabeth do|current role|currently|day to day|responsib|her role)/, f: 'impact', a: "Elizabeth is a Staff Product Designer at Twilio. She owns design for Messaging, Twilio's most-used product, and leads design for new channels, APIs, and builder tools." },
+{ re: /(salary|compensation|pay\b|\brate\b|comp range)/, f: 'contact', a: "Compensation is best discussed directly. If there's a role to talk about, email Elizabeth at elizabeth.langager@gmail.com." },
+{ re: /(\bwhy\b.*(twilio|leave|hire)|why should)/, f: 'working', a: "Elizabeth is in a job she loves, and she'd only consider leaving for the right opportunity. What she brings: polished visual craft, deep experience with developer and API products, a record of partnering across functions, and the ability to prototype in working code." },
+{ re: /^\s*(hi|hello|hey|howdy)\b/, f: 'about', a: "Hi there! I can tell you about Elizabeth's work, background, and process. Pick a button below or ask me a question." },
+{ re: /^\s*(thanks|thank you|thx)\b/, f: 'contact', a: "You're welcome! If you'd like to connect with Elizabeth, her contact details are one tap away." }
+];
+class Component extends DCLogic {
+seed() {
+const d = this.props.demo ?? 'none';
+if (d === 'none') return [];
+const p = PILLS.find((x) => x.id === d);
+return p ? [{ role: 'user', text: p.label }, { role: 'bot', topic: d }] : [];
+}
+match(t) {
+const s = t.toLowerCase();
+if (QA[0].re.test(s)) return 'qa:0';
+const li = QA.findIndex((e) => e.k === 'loc');
+if (QA[li].re.test(s)) return 'qa:' + li;
+for (const key of ['edu', 'prev', 'cur']) { const ki = QA.findIndex((e) => e.k === key); if (QA[ki].re.test(s)) return 'qa:' + ki; }
+if (/(outside of work|hobb|free time|for fun|weekend|\bpets?\b|kitt|\bcats?\b|photograph|oil paint|restaurant)/.test(s)) return 'outside';
+if (/(accomplish|achievement|impact|proud|results)/.test(s)) return 'impact';
+if (/(like working with|to work with|working with (her|elizabeth)\b|collaborat|teammate|colleague|feedback|reputation)/.test(s)) return 'working';
+if (/(looking for|next role|open to|available)/.test(s)) return 'next';
+const ai = QA.findIndex((e) => /claude/.test(e.re.source) && /artificial/.test(e.re.source));
+if (ai >= 0 && (QA[ai].re.test(s) || /(\buses? ai\b|\bai\b.*workflow|workflow.*\bai\b|agentic|prompt)/.test(s))) return 'qa:' + ai;
+if (/(view work|projects?|case stud|portfolio|her work\b|show me.*work\b|studio|push notif|apple messages|dedicated channels)/.test(s)) return 'work';
+if (/(resume|\bcv\b|education|degree|certif)/.test(s)) return 'resume';
+if (/(\btools?\b|software|tech stack|figma)/.test(s) && !/(sandbox|toolbar)/.test(s)) return 'tools';
+if (/(process|approach|methodolog|\bworkflow\b(?! builder)|how (does|do) (she|elizabeth) (work|design))/.test(s)) return 'process';
+if (/(contact|reach|email|phone|linkedin|get in touch)/.test(s) && !/template/.test(s)) return 'contact';
+if (/(who is|who's|tell me about (her|elizabeth)\??\s*$|bio\b)/.test(s)) return 'about';
+for (let i = 1; i < QA.length; i++) { if (QA[i].re.test(s)) return 'qa:' + i; }
+return 'fallback';
+}
+ask(id, label) {
+const msgs = (this.state.msgs ?? this.seed()).concat([{ role: 'user', text: label }]);
+this.setState({ msgs: msgs, draft: '' });
+let bot = { role: 'bot', topic: id };
+if (typeof id === 'string' && id.indexOf('qa:') === 0) {
+const e = QA[parseInt(id.slice(3), 10)];
+bot = { role: 'bot', topic: 'qa', text: e.a, follow: e.f };
+}
+setTimeout(() => {
+const cur = this.state.msgs ?? [];
+this.setState({ msgs: cur.concat([bot]) });
+}, 450);
+}
+openProject(title) {
+if (this.state.unlocked) {
+const msgs = (this.state.msgs ?? this.seed()).concat([{ role: 'bot', topic: 'project', project: title }]);
+this.setState({ msgs: msgs });
+} else {
+this.setState({ modal: title, pw: '', pwError: '' });
+}
+}
+unlock() {
+const pw = (this.state.pw || '').trim().toLowerCase();
+if (pw !== 'hello') {
+this.setState({ pwError: "That didn't work. Try again, or request access." });
+return;
+}
+const msgs = (this.state.msgs ?? this.seed()).concat([{ role: 'bot', topic: 'project', project: this.state.modal || 'your case study' }]);
+this.setState({ unlocked: true, modal: null, pw: '', pwError: '', msgs: msgs });
+}
+componentDidUpdate() {
+const msgs = this.state.msgs ?? [];
+const n = msgs.length;
+if (n > (this._n || 0)) {
+const el = document.getElementById('msg-' + (n - 1));
+if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+this._n = n;
+const open = !!this.state.modal;
+if (open && !this._m) { const f = document.getElementById('pw-input'); if (f && f.focus) f.focus(); }
+this._m = open;
+if (!this._k && typeof document !== 'undefined') {
+this._k = true;
+document.addEventListener('keydown', (ev) => {
+if (ev.key === 'Escape') this.setState({ lightbox: false, modal: null });
+});
+}
+}
+renderVals() {
+const msgs = this.state.msgs ?? this.seed();
+const items = msgs.map((m, i) => ({
+anchor: 'msg-' + i,
+isUser: m.role === 'user',
+isBot: m.role === 'bot',
+text: m.text,
+isAbout: m.topic === 'about',
+isOutside: m.topic === 'outside',
+askOutside: () => this.ask('outside', 'What does Elizabeth like to do outside of work?'),
+isWork: m.topic === 'work',
+isResume: m.topic === 'resume',
+isProcess: m.topic === 'process',
+isWorking: m.topic === 'working',
+isNext: m.topic === 'next',
+isImpact: m.topic === 'impact',
+hasFollow: !!(m.follow || FOLLOW[m.topic]),
+followLabel: m.follow ? LABELS[m.follow] : (FOLLOW[m.topic] ? FOLLOW[m.topic].label : ''),
+followPick: () => { const f = m.follow ? { id: m.follow, label: LABELS[m.follow] } : FOLLOW[m.topic]; if (f) this.ask(f.id, f.label); },
+askWorking: () => this.ask('working', "What's it like working with Elizabeth?"),
+askNext: () => this.ask('next', 'What is Elizabeth looking for next?'),
+isTools: m.topic === 'tools',
+isContact: m.topic === 'contact',
+isFallback: m.topic === 'fallback',
+isQA: m.topic === 'qa',
+isProject: m.topic === 'project',
+project: m.project || '',
+pStudio: m.project === 'Studio, at scale',
+pEmail: m.project === 'Email templates, code or canvas',
+pSandbox: m.project === 'Design reviews, rebuilt',
+pPush: m.project === 'Push, API first',
+pAmb: m.project === 'Apple Messages, by invitation',
+pReady: ['Studio, at scale','Email templates, code or canvas','Design reviews, rebuilt','Push, API first','Apple Messages, by invitation'].indexOf(m.project) >= 0,
+pSoon: m.topic === 'project' && ['Studio, at scale','Email templates, code or canvas','Design reviews, rebuilt','Push, API first','Apple Messages, by invitation'].indexOf(m.project) < 0,
+locked: !this.state.unlocked,
+back: () => this.ask('work', 'Back to work'),
+openStudio: (e) => { if (e && e.preventDefault) e.preventDefault(); this.openProject('Studio, at scale'); },
+openEmail: (e) => { if (e && e.preventDefault) e.preventDefault(); this.openProject('Email templates, code or canvas'); },
+openSandbox: (e) => { if (e && e.preventDefault) e.preventDefault(); this.openProject('Design reviews, rebuilt'); },
+openPush: (e) => { if (e && e.preventDefault) e.preventDefault(); this.openProject('Push, API first'); },
+openAmb: (e) => { if (e && e.preventDefault) e.preventDefault(); this.openProject('Apple Messages, by invitation'); },
+openChannels: (e) => { if (e && e.preventDefault) e.preventDefault(); this.openProject('Dedicated Channels Space'); }
+}));
+return {
+items: items,
+pills: PILLS.map((p) => ({ label: p.label, pick: () => this.ask(p.id, p.label) })),
+navItems: [
+{ label: 'Work', pick: () => this.ask('work', 'View work') },
+{ label: 'Resume', pick: () => this.ask('resume', "See Elizabeth's resume") },
+{ label: 'About', pick: () => this.ask('about', 'Who is Elizabeth?') },
+{ label: 'Contact', pick: () => this.ask('contact', 'Contact Elizabeth') }
+],
+lightboxOpen: !!this.state.lightbox,
+openLightbox: () => this.setState({ lightbox: true }),
+closeLightbox: () => this.setState({ lightbox: false }),
+modalOpen: !!this.state.modal,
+modalProject: this.state.modal || '',
+modalMailto: 'mailto:elizabeth.langager@gmail.com?subject=' + encodeURIComponent('Portfolio access request: ' + (this.state.modal || '')),
+pw: this.state.pw ?? '',
+pwError: this.state.pwError ?? '',
+hasPwError: !!this.state.pwError,
+onPw: (e) => this.setState({ pw: e.target.value, pwError: '' }),
+submitPw: (e) => { e.preventDefault(); this.unlock(); },
+closeModal: () => this.setState({ modal: null, pw: '', pwError: '' }),
+stop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
+ctaWork: () => this.ask('work', 'View work'),
+dockLabel: 'Ask something else',
+hasMsgs: msgs.length > 0,
+noMsgs: msgs.length === 0,
+pillJustify: msgs.length ? 'flex-start' : 'center',
+dockMax: msgs.length ? 'calc(100% - 54px)' : '720px',
+heroDir: 'column',
+heroText: 'center',
+heroInner: '24px',
+heroPad: msgs.length ? '64px 0 56px' : '64px 0 8px',
+heroLine: '0',
+heroMb: '0',
+avatar: '132px',
+h1Size: '28px',
+h1Margin: '12px 0 0',
+qDisplay: 'block',
+dockMargin: msgs.length ? '0 0 0 54px' : '0 auto',
+draft: this.state.draft ?? '',
+onType: (e) => this.setState({ draft: e.target.value }),
+submit: (e) => {
+e.preventDefault();
+const t = (this.state.draft || '').trim();
+if (t) this.ask(this.match(t), t);
+}
+};
+}
+}
+</script>
+</body>
+</html>

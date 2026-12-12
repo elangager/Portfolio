@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elizabeth Langager, Push, API first</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400;1,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3C5A8C}
+button{font-family:inherit}
+.pill{transition:background-color .15s ease,border-color .15s ease}
+.pill:hover,.pill:focus-visible{background-color:#E8EFF9 !important;border-color:#3C5A8C !important}
+.resumebtn{transition:background-color .15s ease,border-color .15s ease}
+.resumebtn:hover,.resumebtn:focus-visible{background-color:#D9E4F5 !important;border-color:#8FA5C8 !important}
+.icobtn{transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.icobtn:hover,.icobtn:focus-visible{background-color:#1E2A44 !important;color:#FFFFFF !important;border-color:#1E2A44 !important}
+.navlink:hover{color:#3C5A8C !important}
+.backlink:hover{color:#1E2A44 !important}
+.navscrim{display:none}
+.burger{display:none;justify-self:end;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#E8EFF9;border:1px solid #C9D5EA;color:#1E2A44;cursor:pointer;box-sizing:border-box}
+.burger .b-close{display:none}
+.navchk{position:absolute;opacity:0;width:44px;height:44px;right:0;margin:0}
+.navchk:focus-visible + .burger{outline:2px solid #3C5A8C;outline-offset:2px}
+.cs{display:flex;flex-direction:column;gap:72px}
+.sec{display:flex;flex-direction:column;gap:20px}
+.eyebrow{margin:0;font-size:13px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#3C5A8C}
+.sec h2{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:34px;line-height:1.2}
+.sec h3{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:24px;line-height:1.25}
+.sec p{margin:0}
+.prose{max-width:720px;display:flex;flex-direction:column;gap:16px}
+.lead{font-size:20px;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.tile{border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.tile h3{font-size:21px}
+.tile p{font-size:16px;color:#33405C}
+.fig{margin:0;display:flex;flex-direction:column;gap:10px}
+.fig img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid #C9D5EA;background:#FFFFFF}
+.fig figcaption{font-size:15px;color:#4A566E;font-style:italic;max-width:720px}
+.figs2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start}
+.figs3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;align-items:start}
+.quote{margin:0;background:#FAEFF5;border-radius:24px;padding:28px;font-family:'Playfair Display',Georgia,serif;font-size:22px;line-height:1.4;max-width:720px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45;min-width:640px}
+.tbl th{text-align:left;font-weight:600;padding:12px 16px;background:#E8EFF9;color:#1E2A44}
+.tbl td{padding:12px 16px;border-top:1px solid #DCE5F3;vertical-align:top}
+.tblwrap{overflow-x:auto;border:1px solid #C9D5EA;border-radius:20px;background:#FFFFFF}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 32px;padding:24px 0;border-top:1px solid #C9D5EA;border-bottom:1px solid #C9D5EA}
+.meta>div{flex:0 1 auto;max-width:260px}
+.meta dt{font-size:13px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#3C5A8C;margin:0 0 4px}
+.meta dd{margin:0;font-size:16px;line-height:1.45}
+.ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;max-width:720px}
+.ul li{padding-left:4px}
+.tag{display:inline-flex;align-items:center;background:#1E2A44;color:#FFFFFF;border-radius:999px;padding:4px 14px;font-size:14px;line-height:1.4}
+@media (max-width:780px){
+.nav{grid-template-columns:1fr auto !important;gap:4px 12px !important;row-gap:0 !important;position:relative}
+.burger{display:inline-flex !important}
+.navlinks{display:none !important;position:absolute;top:calc(100% + 10px);right:0;width:224px;z-index:41;flex-direction:column;align-items:stretch;gap:0 !important;background:#FFFFFF;border:1px solid #C9D5EA;border-radius:20px;padding:0 20px;box-sizing:border-box;box-shadow:0 14px 30px rgba(30,42,68,0.14)}
+.navlinks .navlink{width:100%;min-height:48px !important;border-bottom:0 !important}
+.navlinks .navlink + .navlink{border-top:1px solid #E3EAF5 !important}
+.resumebtn{display:none !important}
+.navlinks .resume-in{display:flex !important;border-top:1px solid #E3EAF5 !important;width:100%}
+.navscrim{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:40;background:transparent}
+.navchk:checked ~ .navscrim{display:block}
+.navchk:checked ~ .navlinks{display:flex !important}
+.navchk:checked + .burger .b-open{display:none}
+.navchk:checked + .burger .b-close{display:block}
+.cs{gap:52px}
+.sec h2{font-size:28px}
+.lead{font-size:18px}
+.hero-title{font-size:36px !important}
+.tile{padding:20px}
+.quote{font-size:19px;padding:22px}
+}
+@media (max-width:440px){.brandname{display:none !important}}
+.cs{gap:56px !important}
+.beat{display:flex;flex-direction:column;gap:14px}
+.beat .bh{display:flex;flex-direction:column;gap:4px}.beat p,.beat h2{margin:0 !important}.beat h2{font-weight:400 !important}
+.beat .bb{display:flex;flex-direction:column;gap:16px;min-width:0}
+.beat .bb p{font-size:18px;line-height:1.65;max-width:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.stat{border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:44px;line-height:1.1}
+.stat span{font-size:16px;color:#33405C}
+.callout{background:#FBF0E4;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px}
+.callout .ck{margin:0;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#3C5A8C}
+.callout .cb{margin:0;font-size:18px;line-height:1.6;color:#33405C}
+.callout .ct{margin:0;font-family:'Playfair Display',Georgia,serif;font-size:24px;line-height:1.35;color:#1E2A44}
+@media (max-width:780px){.callout{padding:22px}.callout .ct{font-size:20px}}
+.quote{max-width:none !important}
+@media (max-width:900px){.beat{grid-template-columns:1fr}.beat .bh{position:static}}
+@media (max-width:780px){.cs{gap:44px !important}.beat .bb p{font-size:17px}.stat b{font-size:36px}}
+.dlist{display:flex;flex-direction:column}.dlist .di{display:grid;grid-template-columns:240px 1fr;gap:4px 32px;padding:16px 0;border-top:1px solid #DCE5F3}.dlist .di:last-child{border-bottom:1px solid #DCE5F3}.dlist h3{font-size:20px !important;margin:0 !important}.dlist p{font-size:18px !important}@media (max-width:700px){.dlist .di{grid-template-columns:1fr}}
+.sub{display:flex;flex-direction:column;gap:14px}.sub h3{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:26px;margin:0}.sub p{margin:0}.tile.lesson{gap:16px}.lesson .lbl{display:block;font-size:12px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#3C5A8C;margin-bottom:4px}.lesson .ll{border-top:1px solid rgba(30,42,68,0.18);padding-top:16px}.lesson p{font-size:16px !important;margin:0 !important}
+.lrows{display:flex;flex-direction:column;gap:16px}.lrow{border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px}.lrow:nth-child(1){background:#E8EFF9}.lrow:nth-child(2){background:#FBF0E4}.lrow h3{font-size:22px !important}.lcols{display:grid;grid-template-columns:1fr 1fr;gap:24px 40px}.lcols p{font-size:16px !important;margin:0 !important}.lcols .lbl{display:block;font-size:12px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#3C5A8C;margin-bottom:4px}@media (max-width:700px){.lcols{grid-template-columns:1fr}}
+.lrow{background:transparent !important;border-radius:0 !important;padding:20px 0 !important;border-top:1px solid #DCE5F3}.lrows{gap:0 !important}.lrows .lrow:last-child{border-bottom:1px solid #DCE5F3}.lrow:nth-child(1),.lrow:nth-child(2){background:transparent !important}
+.lrow h3{font-family:'Source Serif 4',Georgia,serif !important;font-weight:600 !important;font-size:20px !important;color:#1E2A44}
+.lcols{grid-template-columns:1fr !important;gap:14px !important}
+.lcols p{color:#33405C}
+.lcols .lesson-t{border-left:3px solid #3C5A8C;padding-left:16px}
+.lcols .lesson-t p{color:#1E2A44;font-size:18px !important;font-weight:600}
+.lcols .lesson-t .lbl{margin-bottom:2px}
+.lcols p,.lcols .lesson-t p{font-size:18px !important;font-weight:400 !important;line-height:1.65 !important;color:#1E2A44 !important}
+@media (max-width:780px){.lcols p,.lcols .lesson-t p{font-size:17px !important}}
+.outhead{border-top:1px solid #C9D5EA;padding-top:40px;margin-bottom:-24px}.outhead h2{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:44px;line-height:1.1}@media (max-width:780px){.outhead h2{font-size:34px}}
+.outhead{border-top:0 !important;padding-top:0 !important;display:flex;align-items:center;gap:24px;margin-bottom:-24px}.outhead::before,.outhead::after{content:"";flex:1;height:1px;background:#C9D5EA}.outhead h2{font-family:'Source Serif 4',Georgia,serif !important;font-weight:600 !important;font-size:14px !important;letter-spacing:0.28em;text-transform:uppercase;color:#3C5A8C;text-align:center}
+.lrows .lrow:first-child{border-top:0 !important;padding-top:0 !important}
+.lrows .lrow:last-child{border-bottom:0 !important}
+.dr{position:absolute;opacity:0;pointer-events:none}.dtl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.dtl label{cursor:pointer;border:1px solid #C9D5EA;background:#E8EFF9;color:#1E2A44;border-radius:999px;padding:8px 18px;font-size:16px;line-height:1.3;transition:background-color .15s ease}.dtl label:hover{background:#D9E4F5}.dp{display:none;flex-direction:column;gap:16px}.dp p{margin:0;font-size:18px;line-height:1.65}.ph{aspect-ratio:16/9;border:1.5px dashed #9FB2D3;border-radius:20px;background:#F4F7FC;display:flex;align-items:center;justify-content:center;color:#4A566E;font-style:italic;font-size:16px}#d1:checked ~ .dpanels #p1{display:flex}#d1:checked ~ .dtl label[for=d1]{background:#1E2A44;color:#FFFFFF;border-color:#1E2A44}#d1:focus-visible ~ .dtl label[for=d1]{outline:2px solid #3C5A8C;outline-offset:2px}#d2:checked ~ .dpanels #p2{display:flex}#d2:checked ~ .dtl label[for=d2]{background:#1E2A44;color:#FFFFFF;border-color:#1E2A44}#d2:focus-visible ~ .dtl label[for=d2]{outline:2px solid #3C5A8C;outline-offset:2px}#d3:checked ~ .dpanels #p3{display:flex}#d3:checked ~ .dtl label[for=d3]{background:#1E2A44;color:#FFFFFF;border-color:#1E2A44}#d3:focus-visible ~ .dtl label[for=d3]{outline:2px solid #3C5A8C;outline-offset:2px}#d4:checked ~ .dpanels #p4{display:flex}#d4:checked ~ .dtl label[for=d4]{background:#1E2A44;color:#FFFFFF;border-color:#1E2A44}#d4:focus-visible ~ .dtl label[for=d4]{outline:2px solid #3C5A8C;outline-offset:2px}
+.dhint{display:flex;align-items:center;gap:8px;margin:0 0 12px !important;font-size:15px !important;font-style:italic;color:#3C5A8C}.dtl{margin-bottom:20px}.dtl label{background:#FFFFFF !important;border:1.5px solid #8FA5C8 !important;padding:8px 18px 8px 10px !important;display:inline-flex;align-items:center;gap:10px;box-shadow:0 1px 0 rgba(30,42,68,0.08)}.dtl label:hover{background:#E8EFF9 !important;border-color:#3C5A8C !important}.dn{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#E8EFF9;color:#1E2A44;font-size:13px;font-weight:600}.dtl label:hover .dn{background:#FFFFFF}#d1:checked ~ .dtl label[for=d1] .dn{background:#FFFFFF;color:#1E2A44}#d1:checked ~ .dtl label[for=d1]{background:#1E2A44 !important;border-color:#1E2A44 !important}#d2:checked ~ .dtl label[for=d2] .dn{background:#FFFFFF;color:#1E2A44}#d2:checked ~ .dtl label[for=d2]{background:#1E2A44 !important;border-color:#1E2A44 !important}#d3:checked ~ .dtl label[for=d3] .dn{background:#FFFFFF;color:#1E2A44}#d3:checked ~ .dtl label[for=d3]{background:#1E2A44 !important;border-color:#1E2A44 !important}#d4:checked ~ .dtl label[for=d4] .dn{background:#FFFFFF;color:#1E2A44}#d4:checked ~ .dtl label[for=d4]{background:#1E2A44 !important;border-color:#1E2A44 !important}.dnext{align-self:flex-start;cursor:pointer;color:#3C5A8C;font-size:16px;font-style:italic;padding:6px 0;border-bottom:1px solid transparent}.dnext:hover{border-bottom-color:#3C5A8C}
+.dacc{display:flex;flex-direction:column;border-top:1px solid #C9D5EA}.dacc details{border-bottom:1px solid #C9D5EA}.dacc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:18px 4px;font-family:'Playfair Display',Georgia,serif;font-size:22px;line-height:1.3}.dacc summary::-webkit-details-marker{display:none}.dacc summary:hover{background:#F4F7FC}.dacc summary:focus-visible{outline:2px solid #3C5A8C;outline-offset:-2px}.dacc .dn{width:30px;height:30px;font-size:14px;flex:none;font-family:'Source Serif 4',Georgia,serif}.dacc .dt{flex:1}.dacc .dch{flex:none;color:#3C5A8C;transition:transform .2s ease}.dacc details[open] .dch{transform:rotate(180deg)}.dacc details[open] .dn{background:#1E2A44;color:#FFFFFF}.dbody{display:flex;flex-direction:column;gap:16px;padding:4px 4px 28px}.dbody p{margin:0;font-size:18px;line-height:1.65}
+.cmpbox{position:relative;width:100%;aspect-ratio:1.45;border:1px solid #C9D5EA;border-radius:20px;overflow:hidden;background:#FFFFFF;user-select:none}.cmpbox .cmpimg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;border:0 !important;border-radius:0 !important;background:#FFFFFF}.cmpclip{position:absolute;top:0;left:0;right:0;bottom:0}.cmpline{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#3C5A8C;pointer-events:none}.cmpknob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#1E2A44;color:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(30,42,68,0.35)}.cmprange{position:absolute;top:0;left:-22px;width:calc(100% + 44px);height:100%;opacity:0;cursor:ew-resize;margin:0}.cmpbox:focus-within{outline:2px solid #3C5A8C;outline-offset:2px}.cmptag{position:absolute;top:14px;background:rgba(30,42,68,0.85);color:#FFFFFF;border-radius:999px;padding:4px 14px;font-size:14px;pointer-events:none}.cmpl{left:14px}.cmpr{right:14px}
+.tag.tool{background:#DDF1EF;color:#1E2A44;border:1px solid #B2DAD5;gap:7px}
+.sw input{position:absolute;opacity:0;pointer-events:none}.swbar{display:flex;width:fit-content;margin-left:auto;margin-right:auto;gap:4px;padding:4px;background:#E8EFF9;border-radius:999px;margin-bottom:16px}.swbar label{cursor:pointer;padding:8px 20px;border-radius:999px;font-size:16px;color:#3C5A8C;line-height:1.2}.swbar label:hover{background:#F4F7FC}.swp{display:none;margin:0}#lay1:checked~.p1,#lay2:checked~.p2{display:block}#lay1:checked~.swbar label[for=lay1],#lay2:checked~.swbar label[for=lay2]{background:#1E2A44;color:#FFFFFF}#lay1:focus-visible~.swbar label[for=lay1],#lay2:focus-visible~.swbar label[for=lay2]{outline:2px solid #3C5A8C;outline-offset:2px}.sw{position:relative}
+@media (max-width:780px){.spot{display:none !important}}
+
+.apix{display:flex;flex-direction:column;gap:20px}
+.apix-hint{margin:0;font-size:15px;color:#4A566E}
+.apix-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+.apix-code{background:#151D30;border-radius:20px;padding:20px 0 8px;color:#DCE3F0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.7;min-width:0}
+.apix-lbl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px 12px;margin:0 0 8px;border-bottom:1px solid rgba(220,227,240,.14);font-family:'Source Serif 4',Georgia,serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#AEB9D0}
+.apix-lbl.r{margin-top:14px;padding-top:14px;border-top:1px solid rgba(220,227,240,.14)}
+.apix-badge{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:0;text-transform:none;font-size:12px;color:#BFE6CF;background:rgba(191,230,207,.12);border-radius:999px;padding:2px 10px}
+.apix pre{margin:0;padding:0 20px 8px;overflow-x:auto;white-space:pre;font:inherit;color:inherit}
+.apix .ln{display:block;border-radius:6px;margin:0 -8px;padding:0 8px;transition:background .2s ease}
+.apix .c{color:#7F8BA6}.apix .k{color:#B9C9EE}.apix .st{color:#BFE6CF}.apix .p{color:#8E9AB5}
+.apix-hot{font:inherit;color:#FFFFFF;background:rgba(232,239,249,.10);border:1px dashed rgba(232,239,249,.55);border-radius:6px;padding:0 5px;margin:0 -6px 0 -6px;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.apix-hot:hover{background:rgba(232,239,249,.22)}
+.apix-hot:focus-visible{outline:2px solid #FBF0E4;outline-offset:2px}
+.apix-hot[aria-pressed="true"]{background:#E8EFF9;color:#1E2A44;border-style:solid;border-color:#E8EFF9}
+.apix-view{display:flex;flex-direction:column;gap:14px;min-width:0}
+.apix-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.apix-tab{font-family:'Source Serif 4',Georgia,serif;font-size:15px;color:#1E2A44;background:#FFFFFF;border:1px solid #C9D5EA;border-radius:999px;padding:6px 14px;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+.apix-tab:hover{border-color:#3C5A8C}
+.apix-tab:focus-visible{outline:2px solid #3C5A8C;outline-offset:2px}
+.apix-tab[aria-pressed="true"]{background:#1E2A44;border-color:#1E2A44;color:#FFFFFF}
+.apix-stage{display:grid;border:1px solid #C9D5EA;border-radius:20px;overflow:hidden;background:#FFFFFF}
+.apix-stage img{grid-area:1/1;display:block;width:100%;height:auto;transition:opacity .25s ease}
+.apix-cap{display:flex;flex-direction:column;gap:6px;background:#F4F7FC;border:1px solid #C9D5EA;border-radius:16px;padding:16px 20px}
+.apix-cap .ck{margin:0 !important;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#3C5A8C}
+.apix-cap .ct{margin:0 !important;font-size:17px !important;line-height:1.6 !important;color:#1E2A44}
+@media (prefers-reduced-motion:reduce){.apix-stage img,.apix .ln,.apix-hot{transition:none}}
+@media (max-width:900px){.apix-grid{grid-template-columns:minmax(0,1fr)}.apix-code{font-size:12.5px}}
+.ia{display:flex;flex-direction:column;gap:18px}
+.ia-head{display:flex;flex-direction:column;gap:6px}
+.ia-head h3{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:28px;line-height:1.2;color:#1E2A44}
+.ia-head p{margin:0;font-size:16px;font-style:italic;color:#4A566E}
+.ia-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;align-items:start}
+.ia-code{background:#151D30;border-radius:20px;padding:20px 0 14px;color:#DCE3F0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.8;min-width:0}
+.ia-lbl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px 12px;margin:0 0 8px;border-bottom:1px solid rgba(220,227,240,.14);font-family:'Source Serif 4',Georgia,serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#AEB9D0}
+.ia pre{margin:0;padding:0 20px 4px;overflow-x:auto;white-space:pre;font:inherit;color:inherit}
+.ia .ln{display:block;border-radius:6px;margin:0 -8px;padding:0 8px;transition:background .2s ease}
+.ia .k{color:#B9C9EE}.ia .st{color:#BFE6CF}.ia .p{color:#8E9AB5}.ia .c{color:#7F8BA6}
+.ia-sp{display:inline-block;width:30px}
+.ia-n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-right:8px;padding:0;border-radius:50%;border:0;font-family:'Source Serif 4',Georgia,serif;font-size:12px;line-height:1;vertical-align:1px;background:#FBF0E4;color:#1E2A44;cursor:pointer}
+.ia-n:hover{background:#F6D3B4}
+.ia-n:focus-visible{outline:2px solid #FBF0E4;outline-offset:2px}
+.ia-n[aria-pressed="true"]{background:#F1AA74}
+.ia-view{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ia-stage{position:relative;width:100%;max-width:380px;margin:0 auto;border:1px solid #C9D5EA;border-radius:20px;overflow:hidden;background:#EDF2FB}
+.ia-stage img{display:block;width:100%;height:auto}
+.ia-box{position:absolute;box-sizing:border-box;border:2px dashed #8FA5C8;border-radius:10px;background:transparent;cursor:pointer;padding:0;transition:border-color .2s ease,background .2s ease,box-shadow .2s ease}
+.ia-box span{position:absolute;top:50%;right:10px;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#FBF0E4;color:#1E2A44;font-family:'Source Serif 4',Georgia,serif;font-size:12px}
+.ia-box:focus-visible{outline:2px solid #1E2A44;outline-offset:3px}
+.ia-box[aria-pressed="true"]{border:3px solid #1E2A44;background:rgba(241,170,116,.12);box-shadow:0 0 0 4px rgba(241,170,116,.45)}
+.ia-box[aria-pressed="true"] span{background:#F1AA74}
+.ia-cap{display:flex;flex-direction:column;gap:6px;background:#F4F7FC;border:1px solid #C9D5EA;border-radius:16px;padding:16px 20px}
+.ia-cap .ck{margin:0 !important;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#3C5A8C}
+.ia-cap .ct{margin:0 !important;font-size:17px !important;line-height:1.6 !important;color:#1E2A44}
+.gap{display:flex;flex-direction:column;gap:18px}
+.gap-intro{margin:0;font-size:18px;line-height:1.65;color:#1E2A44}
+.gap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.gap-card{display:flex;flex-direction:column;gap:12px;background:#FFFFFF;border:1px solid #C9D5EA;border-radius:20px;padding:20px;min-width:0}
+.gap-tag{display:inline-flex;width:fit-content;align-items:center;border-radius:999px;padding:3px 12px;font-size:13px;color:#1E2A44}
+.gap-tag.spec{background:#E6F4F3;border:1px solid #B2DAD5}
+.gap-tag.fe{background:#FBF0E4;border:1px solid #F1CBA8}
+.gap-card h4{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:22px;line-height:1.25;color:#1E2A44}
+.gap-card p{margin:0;font-size:16px;line-height:1.6;color:#1E2A44}
+.gap-shot{margin:auto 0 0;border:1px solid #DCE5F3;border-radius:12px;overflow:hidden;background:#FFFFFF}
+.gap-shot img{display:block;width:100%;height:auto}.gap-pair img+img{border-top:1px solid #DCE5F3}.gacc summary{flex-wrap:wrap;row-gap:8px}.gacc .gap-tag{font-family:'Source Serif 4',Georgia,serif;flex:none}.gbody{display:flex;flex-direction:column;gap:20px;padding:4px 4px 32px}.gbody p{margin:0;max-width:760px;font-size:18px;line-height:1.65;color:#1E2A44}.gbody .gap-shot.gs-narrow{max-width:420px}.gbody .gap-two.gt-names{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}.gbody .gap-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border:0;border-radius:0;background:none}.gbody .gap-two img{border:1px solid #DCE5F3;border-radius:12px}.gbody .gap-two img+img{border-top:1px solid #DCE5F3}.gbody .gap-shot{margin:0}@media (max-width:760px){.gbody{gap:16px}.gbody .gap-two,.gbody .gap-two.gt-names{grid-template-columns:minmax(0,1fr);gap:12px}.gacc .gap-tag{order:3;font-size:12px}}
+@media (prefers-reduced-motion:reduce){.ia *{transition:none !important}}
+.iax{display:grid;grid-template-columns:minmax(0,1fr) 56px 310px;grid-auto-rows:auto;row-gap:0;align-items:stretch}
+.iax-hd{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#3C5A8C;padding:0 0 10px}
+.iax-bar{box-shadow:0 1px 0 #1E2A40;background:#1E2A40;border-radius:12px 12px 0 0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px 0 20px;height:52px;box-sizing:border-box}
+.iax-ttl{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;font-weight:600;color:#FFFFFF}
+.iax-lang{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px;font-weight:600;color:#FFFFFF;border:1px solid #4A5878;border-radius:8px;padding:4px 12px;background:#121C2D}
+.iax-code{box-sizing:border-box;background:#121C2D;display:grid;grid-template-columns:44px minmax(0,1fr);min-height:56px;align-content:center;box-shadow:0 1px 0 #121C2D;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:28px;color:#E1E3EA;min-width:0}
+.iax-gut{color:#8891AA;text-align:right;padding-right:16px;user-select:none}
+.iax-gut span,.iax-src span.l{display:block;height:28px}
+.iax-src{padding-left:4px;min-width:0}
+.iax-src span.l{white-space:pre;overflow:hidden;text-overflow:ellipsis}
+.iax-src .k{color:#F4836D}.iax-src .f{color:#FFFFFF}.iax-src .pr{color:#E1E3EA}.iax-src .st{color:#A5D6FF}.iax-src .p{color:#E1E3EA}.iax-src .c{color:#8891AA}
+.iax-foot{background:#121C2D;border-radius:0 0 12px 12px;height:10px}
+.iax-mid{position:relative}
+.iax-rbar{box-shadow:0 1px 0 #1E2A40;background:#1E2A40;display:flex;align-items:center;padding:0 20px;height:40px;box-sizing:border-box;border-top:1px solid #2C3A57;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;font-weight:600;color:#FFFFFF}
+.iax-code.auto{height:auto;min-height:56px;padding:0}
+.iax-mid.on::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:1.5px dashed #8FA5C8}
+.iax-mid.on::before{content:"";position:absolute;right:-4px;top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:#3C5A8C;z-index:1}
+.iax-nav{box-sizing:border-box;background:#EDF1F9;border-left:1px solid #C9D5EA;border-right:1px solid #C9D5EA;height:56px;overflow:hidden;min-width:0}
+.iax-nav img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.iax-nav.first{border-top:1px solid #C9D5EA;border-radius:16px 16px 0 0}
+.iax-nav.last{border-bottom:1px solid #C9D5EA;border-radius:0 0 16px 16px}.iax-nav.short{height:40px}.iax-code{position:relative;overflow:hidden}.iax-src span.l.hook{overflow:visible;text-overflow:clip}.iax-src span.l .t{position:relative}.iax-src span.l.hook .t::after{content:"";position:absolute;left:calc(100% + 10px);top:50%;width:2000px;border-top:1.5px dashed #8FA5C8}.iax-mid.hk::after{display:none}.iax-mid svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.iax-mid svg path{fill:none;stroke:#8FA5C8;stroke-width:1.5;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}.iax-nav.gap{height:40px}.iy{grid-template-rows:auto auto}.iy-ed{background:#121C2D;border-radius:12px;overflow:hidden;min-width:0;align-self:start}.iax-bar.iy-bar{border-radius:0;box-shadow:none}.iax-rbar.iy-rbar{height:44px;border-top:0;box-shadow:none}.iy-code{display:grid;grid-template-columns:44px minmax(0,1fr);padding:12px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:28px;color:#E1E3EA;min-width:0}.iy-mid{position:relative;align-self:start;height:517px}.iy-mid svg{position:absolute;left:0;top:0;overflow:visible}.iy-mid path{fill:none;stroke:#8FA5C8;stroke-width:1.5;stroke-dasharray:4 3}.iy-mid circle{fill:#3C5A8C}.iy-code.iy-req{padding:24px 0}.iy-code.iy-res{padding:16px 0 21px}.iy-side{align-self:start;box-sizing:border-box;height:517px;padding:5px 0 6px;border:0;border-radius:16px;background:#EDF1F9;font-family:Figtree,Inter,system-ui,-apple-system,sans-serif;min-width:0;overflow:hidden}.iy-row{box-sizing:border-box;height:56px;display:flex;align-items:center;justify-content:space-between;margin:0 14px;padding:0 14px 0 20px;font-size:17px;font-weight:400;color:#121C2D;white-space:nowrap;letter-spacing:.015em;-webkit-font-smoothing:antialiased}.iy-cur{color:#3756C6;background:#DCE3F4;border-radius:999px;height:44px;margin-top:6px;margin-bottom:6px}.iy-sub{padding-left:36px}.iy-red span{font-family:"Redacted Script",cursive;font-weight:400;color:#2B3650;font-size:23px;letter-spacing:0}.iy-chev{width:16px;height:16px;flex:none;color:#4B5675}.iy-chev path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.iy-cur .iy-chev{color:#3756C6}.iy-key{display:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:#3C5A8C;background:#DCE3F4;border-radius:6px;padding:2px 8px}@media (max-width:760px){.iy-mid svg,.iy .iax-src span.l.hook .t::after{display:none}.iy-code{font-size:11px;grid-template-columns:30px minmax(0,1fr)}.iy-side{height:auto}.iy-row{height:44px;font-size:13px;margin:0 6px;padding:0 8px 0 10px}.iy-cur{height:34px;margin-top:5px;margin-bottom:5px}.iy-sub{padding-left:20px}.iy-red span{font-size:16px}.iax.iy{grid-template-columns:minmax(0,1fr)}.iax.iy>div:nth-child(2),.iy-mid{display:none}.iax.iy>.iax-hd:nth-child(3){order:3;margin-top:28px}.iy-ed{order:2}.iy-side{order:4}.iy .iax-src{overflow-x:auto}.iy .iax-src .l{overflow:visible;text-overflow:clip}.iy .iax-src .l.hook{background:rgba(143,165,200,.16)}.iy-code{font-size:12px}.iy-row{height:48px;font-size:15px;margin:0 10px;padding:0 14px 0 18px}.iy-cur{height:40px;margin-top:4px;margin-bottom:4px}.iy-sub{padding-left:32px}.iy-red span{font-size:20px}.iy-key{display:inline-block}}.iax-nav.fill{height:auto}
+@media (max-width:760px){.iax{grid-template-columns:minmax(0,1fr) 16px 150px}.iax-mid.on::before{display:none}.iax-code{font-size:11px;grid-template-columns:30px minmax(0,1fr)}.iax-gut{padding-right:8px}.iax-src{padding-left:8px}}
+.ia pre.iar-req{background:#151D30;border-radius:20px;padding:18px 22px;color:#DCE3F0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.75;overflow-x:auto;white-space:pre;margin:0}
+.ia pre.iar-req .k{color:#B9C9EE}.iar-req .st{color:#BFE6CF}.iar-req .p{color:#8E9AB5}.iar-req .c{color:#7F8BA6}
+.iar{display:grid;grid-template-columns:380px minmax(0,1fr);align-items:stretch}
+.iar-shot{position:relative;border:1px solid #C9D5EA;border-radius:20px;overflow:hidden;background:#EDF2FB}
+.iar-shot img{display:block;width:100%;height:auto}
+.iar-rows{position:relative;list-style:none;margin:0;padding:0}
+.iar-row{position:absolute;left:0;right:0;transform:translateY(-50%);display:flex;align-items:center;gap:0}
+.iar-line{flex:0 0 56px;height:0;border-top:1.5px dashed #8FA5C8;position:relative}
+.iar-line::before{content:"";position:absolute;left:-5px;top:-5px;width:8px;height:8px;border-radius:50%;background:#3C5A8C}
+.iar-body{display:flex;flex-direction:column;gap:3px;min-width:0;padding-left:12px}
+.iar-code{display:inline-block;width:fit-content;max-width:100%;background:#151D30;color:#DCE3F0;border-radius:8px;padding:3px 10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iar-code .st{color:#BFE6CF}.iar-code .p{color:#8E9AB5}
+.iar-txt{margin:0 !important;font-size:15px !important;line-height:1.4 !important;color:#33405C}
+.iar-nm{display:none}
+@media (max-width:760px){
+.iar{grid-template-columns:minmax(0,1fr);gap:16px}
+.iar-shot{max-width:320px}
+.iar-rows{display:flex;flex-direction:column;gap:14px}
+.iar-row{position:static;transform:none}
+.iar-line{display:none}
+.iar-body{padding-left:0}
+.iar-nm{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#3C5A8C}
+}
+@media (max-width:900px){.ia-grid,.gap-grid{grid-template-columns:minmax(0,1fr)}.ia-code{font-size:12.5px}}
+.fig.narrow{max-width:460px}
+.dbody .ov-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:0}.dbody .ov-two figure{margin:0}.dbody .ov-two img{width:100%;height:auto;display:block;border:1px solid #DCE5F3;border-radius:12px}.dbody .ov-two figcaption{margin-top:10px}@media (max-width:760px){.dbody .ov-two{grid-template-columns:minmax(0,1fr);gap:16px}}.fig video{display:block;width:100%;height:auto;border-radius:20px;border:1px solid #C9D5EA;background:#FFFFFF}.ov-tog{position:relative}.ov-tog input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.ov-seg{display:inline-flex;gap:4px;padding:4px;margin:0 0 16px;border:1px solid #DCE5F3;border-radius:999px;background:#F4F7FC}.ov-seg label{padding:8px 18px;border-radius:999px;cursor:pointer;font-family:"Source Serif 4",Georgia,serif;font-size:15px;color:#3C5A8C;transition:background .15s,color .15s}#ov-a:checked~.ov-seg label[for=ov-a],#ov-b:checked~.ov-seg label[for=ov-b]{background:#1E2A44;color:#fff}#ov-a:focus-visible~.ov-seg label[for=ov-a],#ov-b:focus-visible~.ov-seg label[for=ov-b]{outline:2px solid #3C5A8C;outline-offset:2px}.ov-fig{margin:0;max-width:820px}.ov-frame{height:560px;overflow-y:auto;overscroll-behavior:contain;border:1px solid #DCE5F3;border-radius:12px;background:#fff}.ov-frame:focus-visible{outline:2px solid #3C5A8C;outline-offset:2px}.ov-fig img{width:100%;height:auto;display:block;border:0;border-radius:0}@media (max-width:760px){.ov-frame{height:440px}}.ov-fig figcaption{margin-top:10px}.ov-tog .ov-b{display:none}#ov-b:checked~.ov-fig .ov-a{display:none}#ov-b:checked~.ov-fig img.ov-b,#ov-b:checked~.ov-fig figcaption.ov-b{display:block}</style>
+</helmet>
+<div style="background-color: #FFFFFF; background-image: radial-gradient(ellipse 60% 40% at 50% 6%, #E8EFF9 0%, rgba(250,239,245,0.65) 50%, rgba(255,255,255,0) 100%); color: #1E2A44; font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; line-height: 1.6; min-height: 100%">
+<div style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 112px; display: flex; flex-direction: column; gap: 40px">
+<header style="display: flex; flex-direction: column; gap: 40px">
+<nav aria-label="Main" class="nav" style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px 24px">
+<a href="Main.dc.html" aria-label="Elizabeth Langager, home" style="justify-self: start; display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none">
+<img src="assets/d4acdbd98daa39921bc36a1e7262efc8.png" alt="" style="display: block; width: 44px; height: 44px">
+<span class="brandname" style="white-space: nowrap; font-family: 'Playfair Display', Georgia, serif; font-size: 17px; font-weight: 600">Elizabeth Langager</span>
+</a>
+<input type="checkbox" id="navtoggle" class="navchk" aria-label="Toggle menu">
+<label for="navtoggle" class="burger" aria-hidden="true"><svg class="b-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="b-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></label>
+<label for="navtoggle" class="navscrim" aria-hidden="true"></label>
+<div class="navlinks" style="display: flex; gap: 6px 36px">
+<a href="Work.dc.html" class="navlink" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; color: #3C5A8C; text-decoration: none; font-size: 16px; border-bottom: 2px solid #3C5A8C; box-sizing: border-box">Work</a>
+<a href="About.dc.html" class="navlink" style="display: inline-flex; align-items: center; min-height: 44px; color: #1E2A44; text-decoration: none; font-size: 16px; border-bottom: 2px solid transparent; box-sizing: border-box">About</a>
+<a href="assets/066401eb6e361bbe41a87df2aa09c2a8.pdf" target="_blank" rel="noopener" class="navlink resume-in" style="display: none; align-items: center; justify-content: space-between; min-height: 48px; color: #1E2A44; text-decoration: none; font-size: 16px; box-sizing: border-box">Resume<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</div>
+<a href="assets/066401eb6e361bbe41a87df2aa09c2a8.pdf" target="_blank" rel="noopener" class="resumebtn" style="justify-self: end; display: inline-flex; align-items: center; gap: 10px; background: #E8EFF9; color: #1E2A44; text-decoration: none; border: 1px solid #C9D5EA; border-radius: 999px; padding: 10px 22px; font-size: 16px; min-height: 44px; box-sizing: border-box">Resume<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</nav>
+<a href="Work.dc.html" class="backlink" onclick="if(history.length&gt;1){history.back();return false}" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; color: #3C5A8C; text-decoration: none; font-size: 16px; font-style: italic">← Back</a>
+</header>
+<main class="cs" style="margin-top:-28px">
+<section aria-label="Overview" style="display:flex;flex-direction:column;gap:48px">
+<div class="herorow" style="display:flex;align-items:center;gap:40px"><div style="display:flex;flex-direction:column;gap:24px;max-width:none;flex:1 1 auto;min-width:0">
+<h1 class="hero-title" style="margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:56px;line-height:1.1">Push, API first</h1>
+<p class="lead" style="margin:0;color:#33405C;font-size:24px">Designing push as a new channel in Twilio's console, and making an API-first product approachable on day one.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px"><span class="tag">API first design</span><span class="tag">Information architecture</span><span class="tag tool"><img src="assets/ce70a16f37329f430d7c6e75e6289990.png" alt="" style="height:14px;width:auto;display:block">Claude Code</span></div>
+</div><img class="spot" src="assets/bcad5c11f5276b3647a8088d7aa7bbd4.webp" alt="Hand-drawn sketch of a notification banner on a phone lock screen" style="display:block;flex:0 0 240px;width:240px;height:auto"></div>
+<figure class="fig"><img src="assets/41d7b0f41fee17c18d8bd7c1cad5e510.png" alt="The Push overview for a new account: an intro with a Send a push entry point, how Push works and its building blocks, and a four-step test send"></figure>
+<dl class="meta"><div><dt>Role</dt><dd>Product designer</dd></div><div><dt>Team</dt><dd>Product manager, API engineers and the design system team</dd></div><div><dt>Timeline</dt><dd>July to October 2026</dd></div><div><dt>Method</dt><dd>Working prototype in code, built against the API reference</dd></div></dl>
+</section>
+
+<section class="beat" aria-label="The challenge">
+<div class="bh"><p class="eyebrow">1 · The challenge</p><h2>A credential-heavy, API-only channel</h2></div>
+<div class="bb">
+<p>Push is the third channel on Twilio's shared messaging API, after bulk messaging and email, and it replaces an end-of-life notifications product. Customers had been writing their own code to handle stale device tokens, the differences between Apple and Google, and mapping users to devices.</p>
+<p>The launch had known gaps that shaped the design. There was no guided sign-in to Apple or Google, so customers upload raw credentials, and no client SDK, so sends are API-only. The console had to make all of that feel approachable to a brand-new customer, without promising anything engineering couldn't build.</p>
+</div>
+</section>
+
+<section class="beat" aria-label="The approach">
+<div class="bh"><p class="eyebrow">2 · The approach</p><h2>Treating the API as the information architecture</h2></div>
+<div class="bb">
+<p>I started from the product brief and existing wireframes, then read the API reference before designing anything. It explained why users exist without a create action and why every send ends up at devices, not people, and it kept me from designing screens the API couldn't support.</p>
+<p>I built five pages, Overview, Credentials, Apps, Users and Logs, as a working prototype with mock data. Then I went page by page, checking every table, form and detail view against the API reference and the design system in Storybook. I met weekly with the product manager, confirmed behavior with the API engineers, and presented the work to the wider UX team.</p>
+</div>
+</section>
+
+<section class="ia" aria-label="The request mirrors the navigation"><div class="ia-head"><p>Read across each row. Each part of a send request lines up with the Push page that manages it, and the operation’s status is what Logs records.</p></div><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redacted+Script&amp;family=Figtree:wght@400;500&amp;display=swap"><div class="iax iy"><div class="iax-hd">Send request</div><div></div><div class="iax-hd">Information architecture</div><div class="iy-ed"><div class="iax-bar iy-bar"><span class="iax-ttl">Request</span><span class="iax-lang" aria-label="Language: JavaScript">JavaScript</span></div><div class="iy-code iy-req"><div class="iax-gut" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div><div class="iax-src"><span class="l"><span class="k">import</span> <span class="p">{</span> TwilioClient <span class="p">}</span> <span class="k">from</span> <span class="st">"twilio"</span><span class="p">;</span></span><span class="l"><span class="k">const</span> client <span class="p">=</span> <span class="k">new</span> <span class="f">TwilioClient</span><span class="p">({</span> accountId, authToken <span class="p">});</span></span><span class="l"><span class="k">await</span> client.pushNotifications.<span class="f">send</span><span class="p">({</span></span><span class="l">  <span class="pr">content</span><span class="p">: {</span> <span class="pr">title</span><span class="p">:</span> <span class="st">"Order update"</span><span class="p">,</span> <span class="pr">body</span><span class="p">:</span> <span class="st">"Your order has been shipped."</span> <span class="p">},</span></span><span class="l hook"><span class="t">  <span class="pr">from</span><span class="p">: {</span> <span class="st">"fcm"</span><span class="p">:</span> <span class="st">"credential_7fa1…"</span><span class="p">,</span></span></span><span class="l">          <span class="st">"apn"</span><span class="p">:</span> <span class="st">"credential_3fd2…"</span> <span class="p">},</span></span><span class="l hook"><span class="t">  <span class="c">// both credentials belong to the same app</span></span></span><span class="l"> </span><span class="l hook"><span class="t">  <span class="pr">to</span><span class="p">: [{</span> <span class="st">"token"</span><span class="p">:</span> <span class="st">"dQvB…"</span><span class="p">,</span> <span class="st">"provider"</span><span class="p">:</span> <span class="st">"FCM"</span> <span class="p">},</span></span></span><span class="l">        <span class="p">{</span> <span class="st">"token"</span><span class="p">:</span> <span class="st">"00fc…"</span><span class="p">,</span> <span class="st">"provider"</span><span class="p">:</span> <span class="st">"APN"</span> <span class="p">}] });</span></span></div></div><div class="iax-rbar iy-rbar">Response</div><div class="iy-code iy-res"><div class="iax-gut" aria-hidden="true"><span>1</span><span>2</span></div><div class="iax-src"><span class="l hook"><span class="t"><span class="p">{</span> <span class="st">"id"</span><span class="p">:</span> <span class="st">"operation_01h9…"</span><span class="p">,</span> <span class="st">"status"</span><span class="p">:</span> <span class="st">"COMPLETED"</span><span class="p">,</span></span></span><span class="l">  <span class="st">"stats"</span><span class="p">: {</span> <span class="st">"sent"</span><span class="p">:</span> <span class="st">2</span><span class="p">,</span> <span class="st">"failed"</span><span class="p">:</span> <span class="st">0</span><span class="p">,</span> <span class="st">"unaddressable"</span><span class="p">:</span> <span class="st">0</span> <span class="p">} }</span></span></div></div></div><div class="iy-mid" aria-hidden="true"><svg width="56" height="517" viewBox="0 0 56 517"><path d="M0 202 L56 202"></path><circle cx="56" cy="202" r="4"></circle><path d="M0 258 L56 258"></path><circle cx="56" cy="258" r="4"></circle><path d="M0 314 L56 314"></path><circle cx="56" cy="314" r="4"></circle><path d="M0 454 C30 454 26 370 56 370"></path><circle cx="56" cy="370" r="4"></circle></svg></div><nav class="iy-side" aria-label="The Push section of the console navigation"><div class="iy-row iy-red" aria-hidden="true"><span>Messaging</span><svg class="iy-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"></path></svg></div><div class="iy-row iy-cur"><span>Push</span><svg class="iy-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 7.5 6 4.5 9 7.5"></path></svg></div><div class="iy-row iy-sub">Overview</div><div class="iy-row iy-sub">Credentials<span class="iy-key">from</span></div><div class="iy-row iy-sub">Apps<span class="iy-key">same app</span></div><div class="iy-row iy-sub">Users<span class="iy-key">to</span></div><div class="iy-row iy-sub">Logs<span class="iy-key">status</span></div><div class="iy-row iy-red" aria-hidden="true"><span>Video</span><svg class="iy-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"></path></svg></div><div class="iy-row iy-red" aria-hidden="true"><span>Studio</span><svg class="iy-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"></path></svg></div></nav></div></section><section class="gap" aria-label="Where design shaped the API"><div class="ia-head"><h3>Where design shaped the API</h3></div><p class="gap-intro">Once the first designs were in place, I walked through every screen against the API and listed what the experience needed that the API didn’t provide. I took the list to the engineers and the engineering manager. Some gaps became spec changes. Where the API couldn’t change, I solved them in the front end so the experience stayed clear and consistent.</p><p class="dhint">Select one to read more</p><div class="dacc gacc"><details open=""><summary><span class="dt">Names over IDs</span><span class="gap-tag spec">Spec updated</span><svg class="dch" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><div class="gbody"><p>Users and devices were identified only by long IDs and tokens, which made tables and the recipient picker hard to scan. I asked for friendly names and device types, and the spec added them, so names lead with IDs underneath, and each device shows whether it’s a phone or a tablet.</p><figure class="gap-shot gap-two gt-names"><img src="assets/c54db23e01110e6e4001faf5b8af554b.png" alt="The Users table, with each user’s name above their ID and a count of devices by provider" loading="lazy"><img src="assets/722162aa2feaa4d05cc8520f487f83a2.png" alt="A user’s device registrations for one app, listing each token with its provider and device type, phone or tablet" loading="lazy"></figure></div></details><details><summary><span class="dt">Send to people, not tokens</span><span class="gap-tag spec">Spec updated</span><svg class="dch" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><div class="gbody"><p>A send could only target device tokens, but people think about who they’re notifying. The spec added sending to a user’s registered devices, and the recipient picker groups devices under each user.</p><figure class="gap-shot gs-narrow"><img src="assets/5e4322a7a547de965efc96ef055379b4.png" alt="The To (devices) picker open, with a user’s phone and tablet selected under her name and a third device left unselected" loading="lazy"></figure></div></details><details><summary><span class="dt">Create flows the API didn’t have</span><span class="gap-tag fe">Solved in the front end</span><svg class="dch" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><div class="gbody"><p>The API has no call to create a user or an app, but it can register a device and add a credential. So Create user and Create app stay, and each form explains its required object up front: a user is created when you register their first device, and an app when you add its first credential.</p><figure class="gap-shot gap-two"><img src="assets/dc02e7d3013ba3972ced3735c286f85c.png" alt="The Create user form: a user is created when you register their first device" loading="lazy"><img src="assets/6ad0fdfb2b39fef6cea481484d45953b.png" alt="The Create app form: an app is created when you add its first credential" loading="lazy"></figure></div></details></div></section>
+
+
+
+
+<section class="beat" aria-label="Key decisions">
+<div class="bh"><p class="eyebrow">3 · Key decisions</p><h2>Three decisions that shaped Push</h2></div>
+<div class="bb">
+<p class="dhint">Select a decision to read more</p><div class="dacc"><details open=""><summary><span class="dn">1</span><span class="dt">A guided setup for a first push</span><svg class="dch" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><div class="dbody"><p>Sending a push takes several objects that depend on each other: a credential, a user with a device, then the send itself. Right after the overview introduces those pieces, a short stepper walks you through creating each one to send a first push, as a proof of concept or a test.</p><p>Each step opens in a side panel, so you stay on the page you started on. After each object is created, a code snippet shows where it fits in the API call, so the request comes together as you go.</p><figure class="fig"><video src="assets/a05c21d31fc941f0cc842b189dd53617.mp4" poster="assets/fba8ca383ba2f4f74a6a41472077a14c.jpg" controls="" muted="" playsinline="" preload="metadata" aria-label="Walking through the four-step setup on the overview: adding a credential, adding a user, and building a first send, each in a side panel with a snippet of where it fits in the API call"></video></figure></div></details><details><summary><span class="dn">2</span><span class="dt">Build the request, run it yourself</span><svg class="dch" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><div class="dbody"><p>SMS and WhatsApp offer a Try it out on their overview pages, and it gets a lot of use. Push couldn’t do the same yet: a real send needs credentials and a fully built app, so a live test was out of scope.</p><p>I put Send a push in the same place on the overview page. You choose the app, devices and content, and the API call fills in as you go, with steps to run it from your own server or from Postman. You can’t send from the console, but you can see how every piece fits into the request and copy it ready to run.</p><figure class="fig"><img src="assets/283e8d811b99b87bc3ec9e207c9f4d5b.png" alt="The Send a push panel: app, devices, title and body on the left, the generated request on the right, with steps to run it from a server or Postman" loading="lazy"></figure></div></details><details><summary><span class="dn">3</span><span class="dt">The right information at every stage</span><svg class="dch" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><div class="dbody"><p>A new customer needs the building blocks and a way to send a first push. Once they’re live and sending production traffic, that setup content gets in the way. What they need then is their send performance and any critical errors.</p><p>So the overview meets customers where they are. Before going live, it explains how Push works and leads into the guided setup. After, it leads with issues that need attention, each with a direct fix, followed by send performance and recent sends.</p><div class="ov-tog"><input type="radio" name="ovv" id="ov-a" checked=""><input type="radio" name="ovv" id="ov-b"><div class="ov-seg" role="group" aria-label="Overview view"><label for="ov-a">Getting started</label><label for="ov-b">In production</label></div><figure class="ov-fig"><div class="ov-frame" tabindex="0" aria-label="Overview screenshot, scrollable"><img class="ov-a" src="assets/d3fc76c528fe704ee4acfa8e74c3c4db.png" alt="The overview for a new customer: how Push works, its building blocks, and the four-step test send" loading="lazy"><img class="ov-b" src="assets/62ad4cde410ae56113cb1bfc0b6da081.png" alt="The overview for a live customer: quick actions, issues that need attention with fixes, and send performance" loading="lazy"></div><figcaption class="ov-a">Getting started: how Push works and a guided first send. Scroll to see the full page.</figcaption></figure></div></div></details></div>
+</div>
+</section>
+
+
+<div class="outhead"><h2>Outcomes</h2></div>
+
+<section class="beat" aria-label="What shipped">
+<div class="bh"><p class="eyebrow">4 · What shipped</p><h2>A prototype engineers could build from</h2></div>
+<div class="bb">
+<p>The result is a clickable prototype of all five pages, in both a populated state and a new-account state.</p>
+<p>It also surfaced a new problem. Engineers wanted to leave questions directly on the screens they were clicking through, so I built a commenting layer for prototype reviews. That work is covered in <a href="Sandbox.dc.html" style="color:#3C5A8C;text-decoration:underline;text-underline-offset:3px">Design reviews, rebuilt</a>.</p>
+</div>
+</section>
+
+<section class="beat" aria-label="Lessons learned">
+<div class="bh"><p class="eyebrow">5 · Lessons learned</p><h2>What I'd carry into the next project</h2></div>
+<div class="bb">
+<div class="lrows"><div class="lrow"><div class="lcols"><div><p>Reading the API reference first showed me how developers think about Push: credentials, then users and devices, then the send. Organizing the pages around those same objects means the console matches the code they’re writing.</p></div><div class="lesson-t"><span class="lbl">Takeaway</span><p>For a developer product, let the API shape the information architecture.</p></div></div></div><div class="lrow"><div class="lcols"><div><p>The Send a push panel builds a real API call instead of a fake send button, so developers leave with something they can actually run.</p></div><div class="lesson-t"><span class="lbl">Takeaway</span><p>Being honest about technical limits builds more trust than a feature that only looks like it works.</p></div></div></div></div>
+</div>
+</section>
+</main>
+
+</div>
+<footer aria-label="Contact" style="background: #E8EFF9; padding: 32px 24px 36px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+<p style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 24px; line-height: 1.2; color: #1E2A44">Let's connect!</p>
+<div style="display: flex; gap: 12px">
+<a href="mailto:elizabeth.langager@gmail.com" aria-label="Email Elizabeth" class="icobtn" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; color: #1E2A44; border: 1px solid #C9D5EA; box-sizing: border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></a>
+<a href="https://linkedin.com/in/elangager" target="_blank" rel="noopener" aria-label="Elizabeth on LinkedIn" class="icobtn" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; color: #1E2A44; border: 1px solid #C9D5EA; box-sizing: border-box"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a>
+</div>
+</div>
+</footer>
+<dc-import name="Chat" hint-size="0,0"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9800}}'>
+class Component extends DCLogic {
+renderVals() {
+const p = this.state.pos == null ? 50 : this.state.pos;
+const v = { pos: p, posPct: p + '%', clipR: (100 - p) + '%', onSlide: (e) => this.setState({ pos: parseFloat(e.target.value) }) };
+return v;
+}
+}
+</script>
+</body>
+</html>

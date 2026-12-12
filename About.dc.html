@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elizabeth Langager, About</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400;1,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.card{transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease}
+.card:hover,.card:focus-visible{background-color:#F4F7FC !important;border-color:#8FA5C8 !important;box-shadow:0 8px 24px rgba(30,42,68,0.08)}
+.card .arr{display:inline-block;transition:transform .15s ease}
+.card:hover .arr,.card:focus-visible .arr{transform:translateX(4px)}
+.pill{transition:background-color .15s ease,border-color .15s ease}
+.pill:hover,.pill:focus-visible{background-color:#E8EFF9 !important;border-color:#3C5A8C !important}
+.resumebtn{transition:background-color .15s ease,border-color .15s ease}
+.resumebtn:hover,.resumebtn:focus-visible{background-color:#D9E4F5 !important;border-color:#8FA5C8 !important}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee{animation:marq 40s linear infinite}
+@media (prefers-reduced-motion: reduce){.marquee{animation:none}}
+.icobtn{transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.icobtn:hover,.icobtn:focus-visible{background-color:#1E2A44 !important;color:#FFFFFF !important;border-color:#1E2A44 !important}
+.navlink:hover{color:#3C5A8C !important}
+a{color:#3C5A8C}
+button{font-family:inherit}
+.navscrim{display:none}
+.burger{display:none;justify-self:end;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#E8EFF9;border:1px solid #C9D5EA;color:#1E2A44;cursor:pointer;box-sizing:border-box}
+.burger .b-close{display:none}
+.navchk{position:absolute;opacity:0;width:44px;height:44px;right:0;margin:0}
+.navchk:focus-visible + .burger{outline:2px solid #3C5A8C;outline-offset:2px}
+@media (max-width:780px){
+.nav{grid-template-columns:1fr auto !important;gap:4px 12px !important}
+.burger{display:inline-flex !important}
+.nav{row-gap:0 !important;position:relative}
+.navlinks{box-sizing:border-box;display:none !important;position:absolute;top:calc(100% + 10px);right:0;width:224px;z-index:41;flex-direction:column;align-items:stretch;gap:0 !important;background:#FFFFFF;border:1px solid #C9D5EA;border-radius:20px;padding:0 20px;box-shadow:0 14px 30px rgba(30,42,68,0.14)}
+.navlinks .navlink{width:100%;min-height:48px !important;border-bottom:0 !important}
+.navlinks .navlink + .navlink{border-top:1px solid #E3EAF5 !important}
+.resumebtn{display:none !important}
+.navlinks .resume-in{display:flex !important;border-top:1px solid #E3EAF5 !important;width:100%}
+.navscrim{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:40;background:transparent}
+.navchk:checked ~ .navscrim{display:block}
+.navchk:checked ~ .navlinks{display:flex !important}
+.navchk:checked + .burger .b-open{display:none}
+.navchk:checked + .burger .b-close{display:block}
+.card{padding:20px !important;border-radius:22px !important}
+.hero{padding-top:28px !important}
+.hero-h1{font-size:23px !important}
+.hbr{display:none}
+.fol{margin-left:0 !important}
+.dock{margin:0 !important;max-width:100% !important}
+.botav{display:none !important}
+input{font-size:16px !important}
+.ab-sec{flex-direction:column !important;flex-wrap:nowrap !important;gap:18px !important;align-items:flex-start !important}
+.ab-left{display:contents !important}
+.ab-h{order:1}
+.ab-photo{order:2;width:150px !important;max-width:150px !important;min-width:0 !important;flex:0 0 auto !important;border-radius:20px !important}
+.ab-p{order:3;font-size:18px !important}
+}
+@media (max-width:440px){.brandname{display:none !important}}
+
+</style>
+</helmet>
+<div style="background-color: #FFFFFF; background-image: radial-gradient(ellipse 60% 55% at 50% 12%, #E8EFF9 0%, rgba(250,239,245,0.65) 50%, rgba(255,255,255,0) 100%); color: #1E2A44; font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; line-height: 1.55; min-height: 100%">
+<div style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 112px; display: flex; flex-direction: column; gap: 40px">
+
+<!-- HEADER CARD -->
+<header style="display: flex; flex-direction: column; gap: 56px">
+<nav aria-label="Main" class="nav" style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px 24px">
+<a href="Main.dc.html" aria-label="Elizabeth Langager, home" style="justify-self: start; display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none">
+<img src="assets/d4acdbd98daa39921bc36a1e7262efc8.png" alt="" style="display: block; width: 44px; height: 44px">
+<span class="brandname" style="white-space: nowrap; font-family: 'Playfair Display', Georgia, serif; font-size: 17px; font-weight: 600">Elizabeth Langager</span>
+</a>
+<input type="checkbox" id="navtoggle" class="navchk" aria-label="Toggle menu">
+<label for="navtoggle" class="burger" aria-hidden="true"><svg class="b-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="b-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></label>
+<label for="navtoggle" class="navscrim" aria-hidden="true"></label>
+<div class="navlinks" style="display: flex; gap: 6px 36px">
+<a href="Work.dc.html" class="navlink" style="display: inline-flex; align-items: center; min-height: 44px; color: #1E2A44; text-decoration: none; font-size: 16px; border-bottom: 2px solid transparent; box-sizing: border-box">Work</a>
+<a href="About.dc.html" class="navlink" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; color: #3C5A8C; text-decoration: none; font-size: 16px; border-bottom: 2px solid #3C5A8C; box-sizing: border-box">About</a>
+<a href="assets/066401eb6e361bbe41a87df2aa09c2a8.pdf" target="_blank" rel="noopener" class="navlink resume-in" style="display: none; align-items: center; justify-content: space-between; min-height: 48px; color: #1E2A44; text-decoration: none; font-size: 16px; box-sizing: border-box">Resume<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</div>
+<a href="assets/066401eb6e361bbe41a87df2aa09c2a8.pdf" target="_blank" rel="noopener" class="resumebtn" style="justify-self: end; display: inline-flex; align-items: center; gap: 10px; background: #E8EFF9; color: #1E2A44; text-decoration: none; border: 1px solid #C9D5EA; border-radius: 999px; padding: 10px 22px; font-size: 16px; min-height: 44px; box-sizing: border-box">Resume<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</nav>
+<main style="display: flex; flex-direction: column; gap: 56px">
+<section aria-label="Background" class="ab-sec" style="display: flex; flex-wrap: nowrap; gap: 32px 56px; align-items: flex-start; justify-content: space-between">
+<div class="ab-left" style="flex: 1 1 0; min-width: 0; max-width: 560px; display: flex; flex-direction: column; gap: 18px">
+<h1 class="ab-h" style="margin: 0; font-size: 24px; font-weight: 400; line-height: 1.2; color: #1E2A44">About me</h1>
+<p class="ab-p" style="margin: 0; font-size: 20px; line-height: 1.55">I'm a Staff Product Designer at Twilio with nine years of experience designing complex products for enterprise and business users. I started my career as a consultant at Deloitte, then moved into senior UX work there before joining Twilio in 2022.</p>
+<p class="ab-p" style="margin: 0; font-size: 20px; line-height: 1.55">I studied Business Information Technology at Virginia Tech, which is why I'm comfortable with both the business case and the code. I partner closely with product and engineering across the whole journey, build tools that help my team work faster, and mentor other designers.</p>
+</div>
+<div class="ab-photo" style="flex: 0 1 380px; min-width: 240px; width: 100%; max-width: 380px; aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; background: #E8EFF9">
+<img src="assets/1ab0ca36a8a78b5ffb9502b668f01743.jpg" alt="Elizabeth Langager standing by the ocean with one arm raised" style="display: block; width: 100%; height: 100%; object-fit: cover">
+</div>
+</section>
+<div aria-label="Skills" style="overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)">
+<div class="marquee" style="display: flex; align-items: center; gap: 40px; width: max-content">
+<div style="display: flex; align-items: center; gap: 40px"><span style="font-family: 'Playfair Display', Georgia, serif; font-size: 28px; white-space: nowrap">Interaction design</span><span aria-hidden="true" style="display: inline-block; font-size: 22px; color: #1E2A44">✷</span><span style="font-family: 'Playfair Display', Georgia, serif; font-size: 28px; white-space: nowrap">Developer experience</span><span aria-hidden="true" style="display: inline-block; font-size: 22px; color: #1E2A44">✷</span><span style="font-family: 'Playfair Display', Georgia, serif; font-size: 28px; white-space: nowrap">Workflow and builder UIs</span><span aria-hidden="true" style="display: inline-block; font-size: 22px; color: #1E2A44">✷</span><span style="font-family: 'Playfair Display', Georgia, serif; font-size: 28px; white-space: nowrap">Observability</span><span aria-hidden="true" style="display: inline-block; font-size: 22px; color: #1E2A44">✷</span><span style="font-family: 'Playfair Display', Georgia, serif; font-size: 28px; white-space: nowrap">Prototyping in code</span><span aria-hidden="true" style="display: inline-block; font-size: 22px; color: #1E2A44">✷</span><span style="font-family: 'Playfair Display', Georgia, serif; font-size: 28px; white-space: nowrap">User research</span><span aria-hidden="true" style="display: inline-block; font-size: 22px; color: #1E2A44">✷</span><span style="font-family: 'Playfair Display', Georgia, serif; font-size: 28px; white-space: nowrap">Usability testing</span><span aria-hidden="true" style="display: inline-block; font-size: 22px; color: #1E2A44">✷</span></div>
+<div aria-hidden="true" style="display: flex; align-items: center; gap: 40px"><span style="font-family: 'Playfair Display', Georgia, serif; font-size: 28px; white-space: nowrap">Interaction design</span><span aria-hidden="true" style="display: inline-block; font-size: 22px; color: #1E2A44">✷</span><span style="font-family: 'Playfair Display', Georgia, serif; font-size: 28px; white-space: nowrap">Developer experience</span><span aria-hidden="true" style="display: inline-block; font-size: 22px; color: #1E2A44">✷</span><span style="font-family: 'Playfair Display', Georgia, serif; font-size: 28px; white-space: nowrap">Workflow and builder UIs</span><span aria-hidden="true" style="display: inline-block; font-size: 22px; color: #1E2A44">✷</span><span style="font-family: 'Playfair Display', Georgia, serif; font-size: 28px; white-space: nowrap">Observability</span><span aria-hidden="true" style="display: inline-block; font-size: 22px; color: #1E2A44">✷</span><span style="font-family: 'Playfair Display', Georgia, serif; font-size: 28px; white-space: nowrap">Prototyping in code</span><span aria-hidden="true" style="display: inline-block; font-size: 22px; color: #1E2A44">✷</span><span style="font-family: 'Playfair Display', Georgia, serif; font-size: 28px; white-space: nowrap">User research</span><span aria-hidden="true" style="display: inline-block; font-size: 22px; color: #1E2A44">✷</span><span style="font-family: 'Playfair Display', Georgia, serif; font-size: 28px; white-space: nowrap">Usability testing</span><span aria-hidden="true" style="display: inline-block; font-size: 22px; color: #1E2A44">✷</span></div>
+</div>
+</div>
+<section aria-label="Experience and education" style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 320px; min-width: 0; background: #E6F4F3; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="font-family: 'Playfair Display', Georgia, serif; font-weight: 400; margin: 0; font-size: 26px">Experience</h2>
+<div><div style="padding: 12px 0 12px"><p style="margin: 0; font-size: 16px">Twilio</p><p style="margin: 2px 0 0; font-size: 15px; color: #4A566E">Staff Product Designer, 2026 to present<br>Senior Product Designer, 2022 to 2026</p></div><div style="padding: 12px 0; border-top: 1px solid rgba(30,42,68,0.12)"><p style="margin: 0; font-size: 16px">Deloitte</p><p style="margin: 2px 0 0; font-size: 15px; color: #4A566E">Senior UX Designer and Consultant, 2017 to 2022</p></div></div>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; background: #FBF0E4; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="font-family: 'Playfair Display', Georgia, serif; font-weight: 400; margin: 0; font-size: 26px">Education</h2>
+<div><div style="padding: 12px 0 12px"><p style="margin: 0; font-size: 16px">Virginia Tech</p><p style="margin: 2px 0 0; font-size: 15px; color: #4A566E">BS, Business Information Technology<br>Magna Cum Laude</p></div><div style="padding: 12px 0; border-top: 1px solid rgba(30,42,68,0.12)"><p style="margin: 0; font-size: 16px">Salesforce Certified UX Designer</p><p style="margin: 2px 0 0; font-size: 15px; color: #4A566E">Certification, February 2022</p></div></div>
+</div>
+</section>
+</main>
+</header></div>
+<footer aria-label="Contact" style="background: #E8EFF9; padding: 32px 24px 36px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+<p style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 24px; line-height: 1.2; color: #1E2A44">Let's connect!</p>
+<div style="display: flex; gap: 12px">
+<a href="mailto:elizabeth.langager@gmail.com" aria-label="Email Elizabeth" class="icobtn" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; color: #1E2A44; border: 1px solid #C9D5EA; box-sizing: border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></a>
+<a href="https://linkedin.com/in/elangager" target="_blank" rel="noopener" aria-label="Elizabeth on LinkedIn" class="icobtn" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; color: #1E2A44; border: 1px solid #C9D5EA; box-sizing: border-box"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a>
+</div>
+</div>
+</footer>
+<dc-import name="Chat" hint-size="0,0"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

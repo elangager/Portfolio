@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elizabeth Langager, Apple Messages, by invitation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400;1,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3C5A8C}
+button{font-family:inherit}
+.pill{transition:background-color .15s ease,border-color .15s ease}
+.pill:hover,.pill:focus-visible{background-color:#E8EFF9 !important;border-color:#3C5A8C !important}
+.resumebtn{transition:background-color .15s ease,border-color .15s ease}
+.resumebtn:hover,.resumebtn:focus-visible{background-color:#D9E4F5 !important;border-color:#8FA5C8 !important}
+.icobtn{transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.icobtn:hover,.icobtn:focus-visible{background-color:#1E2A44 !important;color:#FFFFFF !important;border-color:#1E2A44 !important}
+.navlink:hover{color:#3C5A8C !important}
+.backlink:hover{color:#1E2A44 !important}
+.navscrim{display:none}
+.burger{display:none;justify-self:end;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#E8EFF9;border:1px solid #C9D5EA;color:#1E2A44;cursor:pointer;box-sizing:border-box}
+.burger .b-close{display:none}
+.navchk{position:absolute;opacity:0;width:44px;height:44px;right:0;margin:0}
+.navchk:focus-visible + .burger{outline:2px solid #3C5A8C;outline-offset:2px}
+.cs{display:flex;flex-direction:column;gap:72px}
+.sec{display:flex;flex-direction:column;gap:20px}
+.eyebrow{margin:0;font-size:13px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#3C5A8C}
+.sec h2{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:34px;line-height:1.2}
+.sec h3{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:24px;line-height:1.25}
+.sec p{margin:0}
+.prose{max-width:720px;display:flex;flex-direction:column;gap:16px}
+.lead{font-size:20px;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.tile{border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.tile h3{font-size:21px}
+.tile p{font-size:16px;color:#33405C}
+.fig{margin:0;display:flex;flex-direction:column;gap:10px}
+.fig img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid #C9D5EA;background:#FFFFFF}
+.fig figcaption{font-size:15px;color:#4A566E;font-style:italic;max-width:720px}
+.figs2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start}
+.figs3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;align-items:start}
+.quote{margin:0;background:#FAEFF5;border-radius:24px;padding:28px;font-family:'Playfair Display',Georgia,serif;font-size:22px;line-height:1.4;max-width:720px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45;min-width:640px}
+.tbl th{text-align:left;font-weight:600;padding:12px 16px;background:#E8EFF9;color:#1E2A44}
+.tbl td{padding:12px 16px;border-top:1px solid #DCE5F3;vertical-align:top}
+.tblwrap{overflow-x:auto;border:1px solid #C9D5EA;border-radius:20px;background:#FFFFFF}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 32px;padding:24px 0;border-top:1px solid #C9D5EA;border-bottom:1px solid #C9D5EA}
+.meta>div{flex:0 1 auto;max-width:260px}
+.meta dt{font-size:13px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#3C5A8C;margin:0 0 4px}
+.meta dd{margin:0;font-size:16px;line-height:1.45}
+.ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;max-width:720px}
+.ul li{padding-left:4px}
+.tag{display:inline-flex;align-items:center;background:#1E2A44;color:#FFFFFF;border-radius:999px;padding:4px 14px;font-size:14px;line-height:1.4}
+@media (max-width:780px){
+.nav{grid-template-columns:1fr auto !important;gap:4px 12px !important;row-gap:0 !important;position:relative}
+.burger{display:inline-flex !important}
+.navlinks{display:none !important;position:absolute;top:calc(100% + 10px);right:0;width:224px;z-index:41;flex-direction:column;align-items:stretch;gap:0 !important;background:#FFFFFF;border:1px solid #C9D5EA;border-radius:20px;padding:0 20px;box-sizing:border-box;box-shadow:0 14px 30px rgba(30,42,68,0.14)}
+.navlinks .navlink{width:100%;min-height:48px !important;border-bottom:0 !important}
+.navlinks .navlink + .navlink{border-top:1px solid #E3EAF5 !important}
+.resumebtn{display:none !important}
+.navlinks .resume-in{display:flex !important;border-top:1px solid #E3EAF5 !important;width:100%}
+.navscrim{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:40;background:transparent}
+.navchk:checked ~ .navscrim{display:block}
+.navchk:checked ~ .navlinks{display:flex !important}
+.navchk:checked + .burger .b-open{display:none}
+.navchk:checked + .burger .b-close{display:block}
+.cs{gap:52px}
+.sec h2{font-size:28px}
+.lead{font-size:18px}
+.hero-title{font-size:36px !important}
+.tile{padding:20px}
+.quote{font-size:19px;padding:22px}
+}
+@media (max-width:440px){.brandname{display:none !important}}
+.cs{gap:56px !important}
+.beat{display:flex;flex-direction:column;gap:14px}
+.beat .bh{display:flex;flex-direction:column;gap:4px}.beat p,.beat h2{margin:0 !important}.beat h2{font-weight:400 !important}
+.beat .bb{display:flex;flex-direction:column;gap:16px;min-width:0}
+.beat .bb p{font-size:18px;line-height:1.65;max-width:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.stat{border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:44px;line-height:1.1}
+.stat span{font-size:16px;color:#33405C}
+.callout{background:#FBF0E4;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px}
+.callout .ck{margin:0;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#3C5A8C}
+.callout .cb{margin:0;font-size:18px;line-height:1.6;color:#33405C}
+.callout .ct{margin:0;font-family:'Playfair Display',Georgia,serif;font-size:24px;line-height:1.35;color:#1E2A44}
+@media (max-width:780px){.callout{padding:22px}.callout .ct{font-size:20px}}
+.quote{max-width:none !important}
+@media (max-width:900px){.beat{grid-template-columns:1fr}.beat .bh{position:static}}
+@media (max-width:780px){.cs{gap:44px !important}.beat .bb p{font-size:17px}.stat b{font-size:36px}}
+.dlist{display:flex;flex-direction:column}.dlist .di{display:grid;grid-template-columns:240px 1fr;gap:4px 32px;padding:16px 0;border-top:1px solid #DCE5F3}.dlist .di:last-child{border-bottom:1px solid #DCE5F3}.dlist h3{font-size:20px !important;margin:0 !important}.dlist p{font-size:18px !important}@media (max-width:700px){.dlist .di{grid-template-columns:1fr}}
+.sub{display:flex;flex-direction:column;gap:14px}.sub h3{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:26px;margin:0}.sub p{margin:0}.tile.lesson{gap:16px}.lesson .lbl{display:block;font-size:12px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#3C5A8C;margin-bottom:4px}.lesson .ll{border-top:1px solid rgba(30,42,68,0.18);padding-top:16px}.lesson p{font-size:16px !important;margin:0 !important}
+.lrows{display:flex;flex-direction:column;gap:16px}.lrow{border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px}.lrow:nth-child(1){background:#E8EFF9}.lrow:nth-child(2){background:#FBF0E4}.lrow h3{font-size:22px !important}.lcols{display:grid;grid-template-columns:1fr 1fr;gap:24px 40px}.lcols p{font-size:16px !important;margin:0 !important}.lcols .lbl{display:block;font-size:12px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#3C5A8C;margin-bottom:4px}@media (max-width:700px){.lcols{grid-template-columns:1fr}}
+.lrow{background:transparent !important;border-radius:0 !important;padding:20px 0 !important;border-top:1px solid #DCE5F3}.lrows{gap:0 !important}.lrows .lrow:last-child{border-bottom:1px solid #DCE5F3}.lrow:nth-child(1),.lrow:nth-child(2){background:transparent !important}
+.lrow h3{font-family:'Source Serif 4',Georgia,serif !important;font-weight:600 !important;font-size:20px !important;color:#1E2A44}
+.lcols{grid-template-columns:1fr !important;gap:14px !important}
+.lcols p{color:#33405C}
+.lcols .lesson-t{border-left:3px solid #3C5A8C;padding-left:16px}
+.lcols .lesson-t p{color:#1E2A44;font-size:18px !important;font-weight:600}
+.lcols .lesson-t .lbl{margin-bottom:2px}
+.lcols p,.lcols .lesson-t p{font-size:18px !important;font-weight:400 !important;line-height:1.65 !important;color:#1E2A44 !important}
+@media (max-width:780px){.lcols p,.lcols .lesson-t p{font-size:17px !important}}
+.outhead{border-top:1px solid #C9D5EA;padding-top:40px;margin-bottom:-24px}.outhead h2{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:44px;line-height:1.1}@media (max-width:780px){.outhead h2{font-size:34px}}
+.outhead{border-top:0 !important;padding-top:0 !important;display:flex;align-items:center;gap:24px;margin-bottom:-24px}.outhead::before,.outhead::after{content:"";flex:1;height:1px;background:#C9D5EA}.outhead h2{font-family:'Source Serif 4',Georgia,serif !important;font-weight:600 !important;font-size:14px !important;letter-spacing:0.28em;text-transform:uppercase;color:#3C5A8C;text-align:center}
+.lrows .lrow:first-child{border-top:0 !important;padding-top:0 !important}
+.lrows .lrow:last-child{border-bottom:0 !important}
+.dr{position:absolute;opacity:0;pointer-events:none}.dtl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.dtl label{cursor:pointer;border:1px solid #C9D5EA;background:#E8EFF9;color:#1E2A44;border-radius:999px;padding:8px 18px;font-size:16px;line-height:1.3;transition:background-color .15s ease}.dtl label:hover{background:#D9E4F5}.dp{display:none;flex-direction:column;gap:16px}.dp p{margin:0;font-size:18px;line-height:1.65}.ph{aspect-ratio:16/9;border:1.5px dashed #9FB2D3;border-radius:20px;background:#F4F7FC;display:flex;align-items:center;justify-content:center;color:#4A566E;font-style:italic;font-size:16px}#d1:checked ~ .dpanels #p1{display:flex}#d1:checked ~ .dtl label[for=d1]{background:#1E2A44;color:#FFFFFF;border-color:#1E2A44}#d1:focus-visible ~ .dtl label[for=d1]{outline:2px solid #3C5A8C;outline-offset:2px}#d2:checked ~ .dpanels #p2{display:flex}#d2:checked ~ .dtl label[for=d2]{background:#1E2A44;color:#FFFFFF;border-color:#1E2A44}#d2:focus-visible ~ .dtl label[for=d2]{outline:2px solid #3C5A8C;outline-offset:2px}#d3:checked ~ .dpanels #p3{display:flex}#d3:checked ~ .dtl label[for=d3]{background:#1E2A44;color:#FFFFFF;border-color:#1E2A44}#d3:focus-visible ~ .dtl label[for=d3]{outline:2px solid #3C5A8C;outline-offset:2px}#d4:checked ~ .dpanels #p4{display:flex}#d4:checked ~ .dtl label[for=d4]{background:#1E2A44;color:#FFFFFF;border-color:#1E2A44}#d4:focus-visible ~ .dtl label[for=d4]{outline:2px solid #3C5A8C;outline-offset:2px}
+.dhint{display:flex;align-items:center;gap:8px;margin:0 0 12px !important;font-size:15px !important;font-style:italic;color:#3C5A8C}.dtl{margin-bottom:20px}.dtl label{background:#FFFFFF !important;border:1.5px solid #8FA5C8 !important;padding:8px 18px 8px 10px !important;display:inline-flex;align-items:center;gap:10px;box-shadow:0 1px 0 rgba(30,42,68,0.08)}.dtl label:hover{background:#E8EFF9 !important;border-color:#3C5A8C !important}.dn{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#E8EFF9;color:#1E2A44;font-size:13px;font-weight:600}.dtl label:hover .dn{background:#FFFFFF}#d1:checked ~ .dtl label[for=d1] .dn{background:#FFFFFF;color:#1E2A44}#d1:checked ~ .dtl label[for=d1]{background:#1E2A44 !important;border-color:#1E2A44 !important}#d2:checked ~ .dtl label[for=d2] .dn{background:#FFFFFF;color:#1E2A44}#d2:checked ~ .dtl label[for=d2]{background:#1E2A44 !important;border-color:#1E2A44 !important}#d3:checked ~ .dtl label[for=d3] .dn{background:#FFFFFF;color:#1E2A44}#d3:checked ~ .dtl label[for=d3]{background:#1E2A44 !important;border-color:#1E2A44 !important}#d4:checked ~ .dtl label[for=d4] .dn{background:#FFFFFF;color:#1E2A44}#d4:checked ~ .dtl label[for=d4]{background:#1E2A44 !important;border-color:#1E2A44 !important}.dnext{align-self:flex-start;cursor:pointer;color:#3C5A8C;font-size:16px;font-style:italic;padding:6px 0;border-bottom:1px solid transparent}.dnext:hover{border-bottom-color:#3C5A8C}
+.dacc{display:flex;flex-direction:column;border-top:1px solid #C9D5EA}.dacc details{border-bottom:1px solid #C9D5EA}.dacc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:18px 4px;font-family:'Playfair Display',Georgia,serif;font-size:22px;line-height:1.3}.dacc summary::-webkit-details-marker{display:none}.dacc summary:hover{background:#F4F7FC}.dacc summary:focus-visible{outline:2px solid #3C5A8C;outline-offset:-2px}.dacc .dn{width:30px;height:30px;font-size:14px;flex:none;font-family:'Source Serif 4',Georgia,serif}.dacc .dt{flex:1}.dacc .dch{flex:none;color:#3C5A8C;transition:transform .2s ease}.dacc details[open] .dch{transform:rotate(180deg)}.dacc details[open] .dn{background:#1E2A44;color:#FFFFFF}.dbody{display:flex;flex-direction:column;gap:16px;padding:4px 4px 28px}.dbody p{margin:0;font-size:18px;line-height:1.65}
+.cmpbox{position:relative;width:100%;aspect-ratio:1.45;border:1px solid #C9D5EA;border-radius:20px;overflow:hidden;background:#FFFFFF;user-select:none}.cmpbox .cmpimg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;border:0 !important;border-radius:0 !important;background:#FFFFFF}.cmpclip{position:absolute;top:0;left:0;right:0;bottom:0}.cmpline{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#3C5A8C;pointer-events:none}.cmpknob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#1E2A44;color:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(30,42,68,0.35)}.cmprange{position:absolute;top:0;left:-22px;width:calc(100% + 44px);height:100%;opacity:0;cursor:ew-resize;margin:0}.cmpbox:focus-within{outline:2px solid #3C5A8C;outline-offset:2px}.cmptag{position:absolute;top:14px;background:rgba(30,42,68,0.85);color:#FFFFFF;border-radius:999px;padding:4px 14px;font-size:14px;pointer-events:none}.cmpl{left:14px}.cmpr{right:14px}
+.tag.tool{background:#DDF1EF;color:#1E2A44;border:1px solid #B2DAD5;gap:7px}
+.sw input{position:absolute;opacity:0;pointer-events:none}.swbar{display:flex;width:fit-content;margin-left:auto;margin-right:auto;gap:4px;padding:4px;background:#E8EFF9;border-radius:999px;margin-bottom:16px}.swbar label{cursor:pointer;padding:8px 20px;border-radius:999px;font-size:16px;color:#3C5A8C;line-height:1.2}.swbar label:hover{background:#F4F7FC}.swp{display:none;margin:0}#lay1:checked~.p1,#lay2:checked~.p2{display:block}#lay1:checked~.swbar label[for=lay1],#lay2:checked~.swbar label[for=lay2]{background:#1E2A44;color:#FFFFFF}#lay1:focus-visible~.swbar label[for=lay1],#lay2:focus-visible~.swbar label[for=lay2]{outline:2px solid #3C5A8C;outline-offset:2px}.sw{position:relative}
+@media (max-width:780px){.spot{display:none !important}}
+#fa1:checked~.fa1p{display:flex}#fa1:checked~.flbar label[for=fa1]{background:#1E2A44;color:#FFFFFF}#fa1:focus-visible~.flbar label[for=fa1]{outline:2px solid #3C5A8C;outline-offset:2px}#fa2:checked~.fa2p{display:flex}#fa2:checked~.flbar label[for=fa2]{background:#1E2A44;color:#FFFFFF}#fa2:focus-visible~.flbar label[for=fa2]{outline:2px solid #3C5A8C;outline-offset:2px}#fa3:checked~.fa3p{display:flex}#fa3:checked~.flbar label[for=fa3]{background:#1E2A44;color:#FFFFFF}#fa3:focus-visible~.flbar label[for=fa3]{outline:2px solid #3C5A8C;outline-offset:2px}#fa4:checked~.fa4p{display:flex}#fa4:checked~.flbar label[for=fa4]{background:#1E2A44;color:#FFFFFF}#fa4:focus-visible~.flbar label[for=fa4]{outline:2px solid #3C5A8C;outline-offset:2px}
+.fig video{display:block;width:100%;height:auto;border-radius:20px;border:1px solid #C9D5EA;background:#FFFFFF}
+
+.aplist{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px}.aplist li{font-size:17px;line-height:1.65;color:inherit}.aplist strong{font-weight:600;color:#1E2A44}
+
+.flw{position:relative;margin:8px 0}.flw input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.flbar{display:flex;flex-wrap:wrap;width:fit-content;max-width:100%;gap:4px;padding:4px;background:#E8EFF9;border-radius:22px;margin:0 0 16px}.flbar label{cursor:pointer;padding:8px 18px;border-radius:999px;font-size:15px;color:#3C5A8C;line-height:1.2}.flbar label:hover{background:#F4F7FC}.flw .flp{display:none}#fl1:checked~.fl1p{display:flex}#fl1:checked~.flbar label[for=fl1]{background:#1E2A44;color:#FFFFFF}#fl1:focus-visible~.flbar label[for=fl1]{outline:2px solid #3C5A8C;outline-offset:2px}#fl2:checked~.fl2p{display:flex}#fl2:checked~.flbar label[for=fl2]{background:#1E2A44;color:#FFFFFF}#fl2:focus-visible~.flbar label[for=fl2]{outline:2px solid #3C5A8C;outline-offset:2px}#fl3:checked~.fl3p{display:flex}#fl3:checked~.flbar label[for=fl3]{background:#1E2A44;color:#FFFFFF}#fl3:focus-visible~.flbar label[for=fl3]{outline:2px solid #3C5A8C;outline-offset:2px}#fl4:checked~.fl4p{display:flex}#fl4:checked~.flbar label[for=fl4]{background:#1E2A44;color:#FFFFFF}#fl4:focus-visible~.flbar label[for=fl4]{outline:2px solid #3C5A8C;outline-offset:2px}
+
+</style>
+</helmet>
+<div style="background-color: #FFFFFF; background-image: radial-gradient(ellipse 60% 40% at 50% 6%, #E8EFF9 0%, rgba(250,239,245,0.65) 50%, rgba(255,255,255,0) 100%); color: #1E2A44; font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; line-height: 1.6; min-height: 100%">
+<div style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 112px; display: flex; flex-direction: column; gap: 40px">
+<header style="display: flex; flex-direction: column; gap: 40px">
+<nav aria-label="Main" class="nav" style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px 24px">
+<a href="Main.dc.html" aria-label="Elizabeth Langager, home" style="justify-self: start; display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none">
+<img src="assets/d4acdbd98daa39921bc36a1e7262efc8.png" alt="" style="display: block; width: 44px; height: 44px">
+<span class="brandname" style="white-space: nowrap; font-family: 'Playfair Display', Georgia, serif; font-size: 17px; font-weight: 600">Elizabeth Langager</span>
+</a>
+<input type="checkbox" id="navtoggle" class="navchk" aria-label="Toggle menu">
+<label for="navtoggle" class="burger" aria-hidden="true"><svg class="b-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="b-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></label>
+<label for="navtoggle" class="navscrim" aria-hidden="true"></label>
+<div class="navlinks" style="display: flex; gap: 6px 36px">
+<a href="Work.dc.html" class="navlink" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; color: #3C5A8C; text-decoration: none; font-size: 16px; border-bottom: 2px solid #3C5A8C; box-sizing: border-box">Work</a>
+<a href="About.dc.html" class="navlink" style="display: inline-flex; align-items: center; min-height: 44px; color: #1E2A44; text-decoration: none; font-size: 16px; border-bottom: 2px solid transparent; box-sizing: border-box">About</a>
+<a href="assets/066401eb6e361bbe41a87df2aa09c2a8.pdf" target="_blank" rel="noopener" class="navlink resume-in" style="display: none; align-items: center; justify-content: space-between; min-height: 48px; color: #1E2A44; text-decoration: none; font-size: 16px; box-sizing: border-box">Resume<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</div>
+<a href="assets/066401eb6e361bbe41a87df2aa09c2a8.pdf" target="_blank" rel="noopener" class="resumebtn" style="justify-self: end; display: inline-flex; align-items: center; gap: 10px; background: #E8EFF9; color: #1E2A44; text-decoration: none; border: 1px solid #C9D5EA; border-radius: 999px; padding: 10px 22px; font-size: 16px; min-height: 44px; box-sizing: border-box">Resume<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</nav>
+<a href="Work.dc.html" class="backlink" onclick="if(history.length&gt;1){history.back();return false}" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; color: #3C5A8C; text-decoration: none; font-size: 16px; font-style: italic">← Back</a>
+</header>
+<main class="cs" style="margin-top:-28px">
+<section aria-label="Overview" style="display:flex;flex-direction:column;gap:48px">
+<div class="herorow" style="display:flex;align-items:center;gap:40px"><div style="display:flex;flex-direction:column;gap:24px;max-width:none;flex:1 1 auto;min-width:0">
+<h1 class="hero-title" style="margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:56px;line-height:1.1">Apple Messages, by invitation</h1>
+<p class="lead" style="margin:0;color:#33405C;font-size:24px">Helping brands learn whether they qualify for Apple's program before they spend weeks building a demo.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px"><span class="tag">Product strategy</span><span class="tag">Service design</span><span class="tag tool"><img src="assets/ce70a16f37329f430d7c6e75e6289990.png" alt="" style="height:14px;width:auto;display:block">Claude Design</span><span class="tag tool"><img src="assets/ce70a16f37329f430d7c6e75e6289990.png" alt="" style="height:14px;width:auto;display:block">Claude Code</span></div>
+</div><img class="spot" src="assets/383c32c57a801c29f743467fce3b6394.webp" alt="Hand-drawn sketch of a chat bubble beside an approval checklist" style="display:block;flex:0 0 240px;width:240px;height:auto"></div>
+<figure class="fig"><img src="assets/28d208452fc9982d31d05120cb8f4e44.png" alt="The Apple Messages for Business tab in the console, with the Get started card on step 1, Check your fit" loading="lazy"><figcaption>The latest design: a three-step Get started card on the Apple Messages for Business tab, opening on Check your fit.</figcaption></figure>
+<dl class="meta"><div><dt>Role</dt><dd>Lead product designer</dd></div><div><dt>Team</dt><dd>Product, partnerships, sales operations, professional services and support</dd></div><div><dt>Timeline</dt><dd>Fall 2026</dd></div><div><dt>Method</dt><dd>Prototyping competing directions to drive a decision</dd></div></dl>
+</section>
+
+<section class="beat" aria-label="The challenge">
+<div class="bh"><p class="eyebrow">1 · The challenge</p><h2>Onboarding that helps customers self-qualify</h2></div>
+<div class="bb">
+<div class="callout" style="background:#E6F4F3"><p class="ck">TL;DR</p><p class="ct">Apple decides who gets approved, so the goal wasn't to move every customer through onboarding. It was to help customers see early whether they qualify, while keeping fast-changing eligibility rules in the docs rather than the console.</p></div>
+<p>Apple approves only a select set of businesses for Messages for Business. The process has four parts: create an Apple test account, connect it to Twilio, build a demo, and pass Apple's experience review. Test accounts arrive in days, but the whole process takes 2 to 3 months, and many brands don't qualify.</p>
+<p>That changed what good onboarding meant. Approval is entirely Apple's call, so success was helping customers find out early whether they're eligible, before they put in weeks of work.</p>
+<p>The approval steps were fixed, but everything around them was open. Twilio was still learning what Apple accepts for this new channel, and that created real trade-offs. Customers could spend weeks on a demo that would never be approved, and manual reviews added load for the onboarding team. Building eligibility rules into the console would take design, product and engineering every time Apple's guidance shifted, while the docs could be updated far more easily. The question was how much logic belonged in the console and how much in the docs.</p>
+</div>
+</section>
+
+<section class="beat" aria-label="The approach">
+<div class="bh"><p class="eyebrow">2 · The approach</p><h2>Prototyping both directions to ground the decision</h2></div>
+<div class="bb">
+<p>The journey runs across product, partnerships, sales, professional services and support, so no single team owns it. To give everyone something concrete to react to, I built both onboarding flows end to end as working console prototypes.</p>
+<p>Both options share a core pattern and live on a new Apple Messages for Business tab, inside the console's existing section for managing senders and phone numbers:</p>
+<ul class="aplist"><li><strong>Before setup:</strong> an approval card lays out the five steps, shows who's responsible for each, and states the 2 to 3 month timeline up front.</li><li><strong>Once senders exist:</strong> the card shrinks to a single row above the senders table.</li></ul>
+</div>
+</section>
+
+<section class="beat" aria-label="Two directions">
+<div class="bh"><p class="eyebrow">3 · Two directions</p><h2>Docs-led or guided: two ways to help customers qualify</h2></div>
+<div class="bb">
+<h3>Option A: A docs-led self-assessment</h3>
+<p>Customers check their fit against Apple's eligibility guidelines and confirm it with a checkbox, then create a test account, connect it and build their demo. Twilio reviews the demo, not the customer, and only at the end. Test senders connect without Twilio's approval, and if the demo isn't approved they stay test-only.</p><div class="figs2"><figure class="fig"><img src="assets/7a5710e7c1d5b744d8dfaedf40c72cfb.png" alt="Option A, step 1: a link to the eligibility guide and a confirmation checkbox" loading="lazy"><figcaption>First visit: step 1 links to the eligibility guide and asks the customer to confirm they meet Apple's requirements.</figcaption></figure><figure class="fig"><img src="assets/75bccbf4e7f05c689be5985fdde3b8af.png" alt="Option A with two test senders, the approval card collapsed above the table" loading="lazy"><figcaption>With test senders connected, the card collapses to one row showing the current step.</figcaption></figure></div>
+<h3 style="padding-top:32px;border-top:1px solid #C9D5EA;margin-top:24px !important">Option B: A guided fit assessment</h3>
+<p>An interactive intake form screens out clear no's and gives the onboarding team the same information from every submission. It takes about 10 minutes and covers Apple's requirements, the brand and the use case. Test senders unlock only after Twilio approves it.</p><div class="flw"><input type="radio" name="faw" id="fa1" checked><input type="radio" name="faw" id="fa2"><input type="radio" name="faw" id="fa3"><input type="radio" name="faw" id="fa4"><div class="flbar" role="group" aria-label="Fit assessment step"><label for="fa1">Apple requirements</label><label for="fa2">Brand</label><label for="fa3">Use case</label><label for="fa4">Review and submit</label></div><figure class="fig flp fa1p"><img src="assets/729691e4d3bc1f52883fb34d5fc7ba59.png" alt="The Apple requirements step: yes, no or not sure questions, and a table of restricted verticals" loading="lazy"><figcaption>Each question carries a short reason, and restricted industries appear inline so customers can rule themselves out before they submit.</figcaption></figure><figure class="fig flp fa2p"><img src="assets/ac3d056c40c04e45b2a8e583e53e81a5.png" alt="The Brand step: who is filling out the form, own brand or end brand, and brand details pre-filled from an existing registration" loading="lazy"><figcaption>Brand details can start from a registration the customer already gave Twilio, so they review fields instead of retyping them.</figcaption></figure><figure class="fig flp fa3p"><img src="assets/23b13ff74d13cb85b5e22529705e2d60.png" alt="The Use case step: use case categories tagged Allowed, Allowed with conditions, Restricted or Not advised, and an end-to-end experience description with examples" loading="lazy"><figcaption>Each use case shows how Apple treats it, and good and weak examples show what a useful experience description looks like.</figcaption></figure><figure class="fig flp fa4p"><img src="assets/3b665c334b48a1521fe74d5a7222f0af.png" alt="The Review and submit step: a preliminary Potential fit result above editable summaries of each step" loading="lazy"><figcaption>Before submitting, customers see a preliminary result and can edit any answer.</figcaption></figure></div><p>A no doesn't end at a rejection. Customers who don't fit see the reason and are pointed to SMS and RCS, and no senders are created. Approved customers go on to create a test account, connect it, and build a demo with the Twilio team.</p><div class="figs2"><figure class="fig"><img src="assets/d0a990033c275c824c71686c0d254bb9.png" alt="Not a fit: the reason, with SMS and RCS offered as alternatives" loading="lazy"><figcaption>Not a fit: the reason, plus SMS and RCS as alternatives.</figcaption></figure><figure class="fig"><img src="assets/035af58fe714d794b280079729b15c6d.png" alt="Approved: a connected test sender, with the card collapsed at the last step" loading="lazy"><figcaption>Approved: a test sender connected, with the card collapsed at the last step.</figcaption></figure></div>
+</div>
+</section>
+
+<section class="beat" aria-label="Side by side">
+<div class="bh"><p class="eyebrow">4 · Side by side</p><h2>Comparing on cost of change, not just usability</h2></div>
+<div class="bb">
+<p>Putting the prototypes next to each other made the trade-off concrete. A is cheap to maintain but leaves customers and the review team exposed. B protects both, but locks criteria that are still changing into the product.</p><div class="tblwrap"><table class="tbl"><thead><tr><th></th><th>A: Docs-led</th><th>B: Guided fit assessment</th></tr></thead><tbody><tr><td><strong style="font-weight:600">Build effort</strong></td><td>Low: a static stepper with docs links, checkboxes and a demo review request</td><td>High: a multi-step form with branching logic</td></tr><tr><td><strong style="font-weight:600">Updating criteria</strong></td><td>A docs edit that product or the docs team can make quickly</td><td>A product change needing design, product and engineering</td></tr><tr><td><strong style="font-weight:600">Flexibility while learning</strong></td><td>High: criteria stay loose while we learn what Apple accepts</td><td>Lower: questions and approval logic live in the product</td></tr><tr><td><strong style="font-weight:600">Review load</strong></td><td>Higher: nothing filters requests before a demo review</td><td>Lower: clear no's are screened out before review</td></tr><tr><td><strong style="font-weight:600">Intake data</strong></td><td>Unstructured: reviewers see the demo but no standard business details</td><td>Standardized: the same fields from every submission</td></tr><tr><td><strong style="font-weight:600">Test senders</strong></td><td>Anyone, any time; test senders can't send production traffic</td><td>Only after Twilio approves the assessment</td></tr><tr><td><strong style="font-weight:600">Customer experience</strong></td><td>Self-directed: customers may build a whole demo before learning it won't be approved</td><td>Guided: the form says whether they fit, with no inactive senders to explain</td></tr></tbody></table></div><p>The comparison also produced three hybrids that pair A's low upkeep with part of B's protection: an early Twilio check after step 1, a short knockout check of two or three clear no's in place of the checkbox, and a structured demo review request that gives reviewers consistent fields without eligibility logic in the product.</p>
+</div>
+</section>
+
+<div class="outhead"><h2>Outcomes</h2></div>
+
+<section class="beat" aria-label="The decision">
+<div class="bh"><p class="eyebrow">5 · The decision</p><h2>A light flow that brings Twilio in early</h2></div>
+<div class="bb">
+<p>Across several reviews with product and partnership leads, the two flows became the shared reference for the decision. A recurring concern was that a self-serve flow would send unqualified customers to support, or leave them expecting a review they weren't eligible for.</p>
+<p>Working through both flows end to end moved the conversation from layout to a more basic question: who is this channel for? It isn't a self-serve channel, and Apple's capacity limits how many brands can join, so most customers will come through a relationship with Twilio.</p><div class="callout"><p class="ck">Where it landed</p><p class="ct">A light, mostly ungated flow, with "engage with Twilio" as step 2, before a customer creates a test sender.</p><p class="cb">Customers talk to an account executive or choose a professional services package early, and two or three high-level fit requirements stay in the flow, kept light because Apple's guidance changes.</p></div><div class="flw"><input type="radio" name="flw" id="fl1" checked><input type="radio" name="flw" id="fl2"><input type="radio" name="flw" id="fl3"><input type="radio" name="flw" id="fl4"><div class="flbar" role="group" aria-label="Latest design, step"><label for="fl1">Check your fit</label><label for="fl2">Engage Twilio</label><label for="fl3">Create a sender</label><label for="fl4">Done</label></div><figure class="fig flp fl1p"><img src="assets/28d208452fc9982d31d05120cb8f4e44.png" alt="Step 1 of the Get started card: a link to the eligibility guide and four requirements to confirm" loading="lazy"><figcaption>Step 1: customers read the eligibility guide and confirm four high-level requirements.</figcaption></figure><figure class="fig flp fl2p"><img src="assets/7248a687f1fa412dd59f3a0dc84cda40.png" alt="Step 2 of the Get started card: a Connect with Twilio button, with sender creation locked until Twilio enables the channel" loading="lazy"><figcaption>Step 2: customers connect with Twilio, and sender creation stays locked until Twilio enables the channel.</figcaption></figure><figure class="fig flp fl3p"><video src="assets/755125e7ee03ad6afba075449625b14b.mp4" poster="assets/2fc35db4ae58fac8f8be987f7dfa7bdc.jpg" controls muted playsinline preload="metadata" aria-label="Walkthrough of the Get started card through creating a sender in the side panel and seeing it in the senders list"></video><figcaption>Step 3: what to set up in Apple Business Register, then create the sender.</figcaption></figure><figure class="fig flp fl4p"><img src="assets/623fe961b7671ff5cd949cf4d8af2c97.png" alt="The completed Get started card with all three steps checked, above the senders table" loading="lazy"><figcaption>Done: all three steps checked, with the new sender in the table below.</figcaption></figure></div>
+</div>
+</section>
+
+<section class="beat" aria-label="Lessons learned">
+<div class="bh"><p class="eyebrow">6 · Lessons learned</p><h2>What I'd carry into the next project</h2></div>
+<div class="bb">
+<div class="lrows"><div class="lrow"><div class="lcols"><div><p>A third party was still writing the rules, so any criteria we built in would need constant upkeep.</p></div><div class="lesson-t"><span class="lbl">Takeaway</span><p>Compare options on how expensive they are to change, not just on the experience they deliver.</p></div></div></div><div class="lrow"><div class="lcols"><div><p>Working prototypes, including the not-a-fit and approved states, let product, operations and engineering react to real flows instead of a diagram.</p></div><div class="lesson-t"><span class="lbl">Takeaway</span><p>When the direction is contested, prototype both options.</p></div></div></div></div>
+</div>
+</section>
+</main>
+
+</div>
+<footer aria-label="Contact" style="background: #E8EFF9; padding: 32px 24px 36px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+<p style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 24px; line-height: 1.2; color: #1E2A44">Let's connect!</p>
+<div style="display: flex; gap: 12px">
+<a href="mailto:elizabeth.langager@gmail.com" aria-label="Email Elizabeth" class="icobtn" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; color: #1E2A44; border: 1px solid #C9D5EA; box-sizing: border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></a>
+<a href="https://linkedin.com/in/elangager" target="_blank" rel="noopener" aria-label="Elizabeth on LinkedIn" class="icobtn" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; color: #1E2A44; border: 1px solid #C9D5EA; box-sizing: border-box"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a>
+</div>
+</div>
+</footer>
+<dc-import name="Chat" hint-size="0,0"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7600}}'>
+class Component extends DCLogic {
+renderVals() {
+const p = this.state.pos == null ? 50 : this.state.pos;
+return {
+pos: p,
+posPct: p + '%',
+clipR: (100 - p) + '%',
+onSlide: (e) => this.setState({ pos: parseFloat(e.target.value) })
+};
+}
+}
+</script>
+</body>
+</html>

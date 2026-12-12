@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elizabeth Langager, Studio, at scale</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400;1,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3C5A8C}
+button{font-family:inherit}
+.pill{transition:background-color .15s ease,border-color .15s ease}
+.pill:hover,.pill:focus-visible{background-color:#E8EFF9 !important;border-color:#3C5A8C !important}
+.resumebtn{transition:background-color .15s ease,border-color .15s ease}
+.resumebtn:hover,.resumebtn:focus-visible{background-color:#D9E4F5 !important;border-color:#8FA5C8 !important}
+.icobtn{transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.icobtn:hover,.icobtn:focus-visible{background-color:#1E2A44 !important;color:#FFFFFF !important;border-color:#1E2A44 !important}
+.navlink:hover{color:#3C5A8C !important}
+.backlink:hover{color:#1E2A44 !important}
+.navscrim{display:none}
+.burger{display:none;justify-self:end;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#E8EFF9;border:1px solid #C9D5EA;color:#1E2A44;cursor:pointer;box-sizing:border-box}
+.burger .b-close{display:none}
+.navchk{position:absolute;opacity:0;width:44px;height:44px;right:0;margin:0}
+.navchk:focus-visible + .burger{outline:2px solid #3C5A8C;outline-offset:2px}
+.cs{display:flex;flex-direction:column;gap:72px}
+.sec{display:flex;flex-direction:column;gap:20px}
+.eyebrow{margin:0;font-size:13px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#3C5A8C}
+.sec h2{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:34px;line-height:1.2}
+.sec h3{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:24px;line-height:1.25}
+.sec p{margin:0}
+.prose{max-width:720px;display:flex;flex-direction:column;gap:16px}
+.lead{font-size:20px;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.tile{border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.tile h3{font-size:21px}
+.tile p{font-size:16px;color:#33405C}
+.fig{margin:0;display:flex;flex-direction:column;gap:10px}
+.fig img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid #C9D5EA;background:#FFFFFF}
+.fig figcaption{font-size:15px;color:#4A566E;font-style:italic;max-width:720px}
+.figs2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start}
+.figs3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;align-items:start}
+.quote{margin:0;background:#FAEFF5;border-radius:24px;padding:28px;font-family:'Playfair Display',Georgia,serif;font-size:22px;line-height:1.4;max-width:720px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45;min-width:640px}
+.tbl th{text-align:left;font-weight:600;padding:12px 16px;background:#E8EFF9;color:#1E2A44}
+.tbl td{padding:12px 16px;border-top:1px solid #DCE5F3;vertical-align:top}
+.tblwrap{overflow-x:auto;border:1px solid #C9D5EA;border-radius:20px;background:#FFFFFF}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px 32px;padding:24px 0;border-top:1px solid #C9D5EA;border-bottom:1px solid #C9D5EA}
+.meta dt{font-size:13px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#3C5A8C;margin:0 0 4px}
+.meta dd{margin:0;font-size:16px;line-height:1.45}
+.ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;max-width:720px}
+.ul li{padding-left:4px}
+.tag{display:inline-flex;align-items:center;background:#1E2A44;color:#FFFFFF;border-radius:999px;padding:4px 14px;font-size:14px;line-height:1.4}
+@media (max-width:780px){
+.nav{grid-template-columns:1fr auto !important;gap:4px 12px !important;row-gap:0 !important;position:relative}
+.burger{display:inline-flex !important}
+.navlinks{display:none !important;position:absolute;top:calc(100% + 10px);right:0;width:224px;z-index:41;flex-direction:column;align-items:stretch;gap:0 !important;background:#FFFFFF;border:1px solid #C9D5EA;border-radius:20px;padding:0 20px;box-sizing:border-box;box-shadow:0 14px 30px rgba(30,42,68,0.14)}
+.navlinks .navlink{width:100%;min-height:48px !important;border-bottom:0 !important}
+.navlinks .navlink + .navlink{border-top:1px solid #E3EAF5 !important}
+.resumebtn{display:none !important}
+.navlinks .resume-in{display:flex !important;border-top:1px solid #E3EAF5 !important;width:100%}
+.navscrim{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:40;background:transparent}
+.navchk:checked ~ .navscrim{display:block}
+.navchk:checked ~ .navlinks{display:flex !important}
+.navchk:checked + .burger .b-open{display:none}
+.navchk:checked + .burger .b-close{display:block}
+.cs{gap:52px}
+.sec h2{font-size:28px}
+.lead{font-size:18px}
+.hero-title{font-size:36px !important}
+.tile{padding:20px}
+.quote{font-size:19px;padding:22px}
+}
+@media (max-width:440px){.brandname{display:none !important}}
+.cs{gap:56px !important}
+.beat{display:flex;flex-direction:column;gap:14px}
+.beat .bh{display:flex;flex-direction:column;gap:4px}.beat p,.beat h2{margin:0 !important}.beat h2{font-weight:400 !important}
+.beat .bb{display:flex;flex-direction:column;gap:16px;min-width:0}
+.beat .bb p{font-size:18px;line-height:1.65;max-width:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.stat{border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:44px;line-height:1.1}
+.stat span{font-size:16px;color:#33405C}
+.callout{background:#FBF0E4;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px}
+.callout .ck{margin:0;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#3C5A8C}
+.callout .cb{margin:0;font-size:18px;line-height:1.6;color:#33405C}
+.callout .ct{margin:0;font-family:'Playfair Display',Georgia,serif;font-size:24px;line-height:1.35;color:#1E2A44}
+@media (max-width:780px){.callout{padding:22px}.callout .ct{font-size:20px}}
+.quote{max-width:none !important}
+@media (max-width:900px){.beat{grid-template-columns:1fr}.beat .bh{position:static}}
+@media (max-width:780px){.cs{gap:44px !important}.beat .bb p{font-size:17px}.stat b{font-size:36px}}
+.dlist{display:flex;flex-direction:column}.dlist .di{display:grid;grid-template-columns:240px 1fr;gap:4px 32px;padding:16px 0;border-top:1px solid #DCE5F3}.dlist .di:last-child{border-bottom:1px solid #DCE5F3}.dlist h3{font-size:20px !important;margin:0 !important}.dlist p{font-size:18px !important}@media (max-width:700px){.dlist .di{grid-template-columns:1fr}}
+.sub{display:flex;flex-direction:column;gap:14px}.sub h3{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:26px;margin:0}.sub p{margin:0}.tile.lesson{gap:16px}.lesson .lbl{display:block;font-size:12px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#3C5A8C;margin-bottom:4px}.lesson .ll{border-top:1px solid rgba(30,42,68,0.18);padding-top:16px}.lesson p{font-size:16px !important;margin:0 !important}
+.lrows{display:flex;flex-direction:column;gap:16px}.lrow{border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px}.lrow:nth-child(1){background:#E8EFF9}.lrow:nth-child(2){background:#FBF0E4}.lrow h3{font-size:22px !important}.lcols{display:grid;grid-template-columns:1fr 1fr;gap:24px 40px}.lcols p{font-size:16px !important;margin:0 !important}.lcols .lbl{display:block;font-size:12px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#3C5A8C;margin-bottom:4px}@media (max-width:700px){.lcols{grid-template-columns:1fr}}
+.lrow{background:transparent !important;border-radius:0 !important;padding:20px 0 !important;border-top:1px solid #DCE5F3}.lrows{gap:0 !important}.lrows .lrow:last-child{border-bottom:1px solid #DCE5F3}.lrow:nth-child(1),.lrow:nth-child(2){background:transparent !important}
+.lrow h3{font-family:'Source Serif 4',Georgia,serif !important;font-weight:600 !important;font-size:20px !important;color:#1E2A44}
+.lcols{grid-template-columns:1fr !important;gap:14px !important}
+.lcols p{color:#33405C}
+.lcols .lesson-t{border-left:3px solid #3C5A8C;padding-left:16px}
+.lcols .lesson-t p{color:#1E2A44;font-size:18px !important;font-weight:600}
+.lcols .lesson-t .lbl{margin-bottom:2px}
+.lcols p,.lcols .lesson-t p{font-size:18px !important;font-weight:400 !important;line-height:1.65 !important;color:#1E2A44 !important}
+@media (max-width:780px){.lcols p,.lcols .lesson-t p{font-size:17px !important}}
+.outhead{border-top:1px solid #C9D5EA;padding-top:40px;margin-bottom:-24px}.outhead h2{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:44px;line-height:1.1}@media (max-width:780px){.outhead h2{font-size:34px}}
+.outhead{border-top:0 !important;padding-top:0 !important;display:flex;align-items:center;gap:24px;margin-bottom:-24px}.outhead::before,.outhead::after{content:"";flex:1;height:1px;background:#C9D5EA}.outhead h2{font-family:'Source Serif 4',Georgia,serif !important;font-weight:600 !important;font-size:14px !important;letter-spacing:0.28em;text-transform:uppercase;color:#3C5A8C;text-align:center}
+.lrows .lrow:first-child{border-top:0 !important;padding-top:0 !important}
+.lrows .lrow:last-child{border-bottom:0 !important}
+.dr{position:absolute;opacity:0;pointer-events:none}.dtl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.dtl label{cursor:pointer;border:1px solid #C9D5EA;background:#E8EFF9;color:#1E2A44;border-radius:999px;padding:8px 18px;font-size:16px;line-height:1.3;transition:background-color .15s ease}.dtl label:hover{background:#D9E4F5}.dp{display:none;flex-direction:column;gap:16px}.dp p{margin:0;font-size:18px;line-height:1.65}.ph{aspect-ratio:16/9;border:1.5px dashed #9FB2D3;border-radius:20px;background:#F4F7FC;display:flex;align-items:center;justify-content:center;color:#4A566E;font-style:italic;font-size:16px}#d1:checked ~ .dpanels #p1{display:flex}#d1:checked ~ .dtl label[for=d1]{background:#1E2A44;color:#FFFFFF;border-color:#1E2A44}#d1:focus-visible ~ .dtl label[for=d1]{outline:2px solid #3C5A8C;outline-offset:2px}#d2:checked ~ .dpanels #p2{display:flex}#d2:checked ~ .dtl label[for=d2]{background:#1E2A44;color:#FFFFFF;border-color:#1E2A44}#d2:focus-visible ~ .dtl label[for=d2]{outline:2px solid #3C5A8C;outline-offset:2px}#d3:checked ~ .dpanels #p3{display:flex}#d3:checked ~ .dtl label[for=d3]{background:#1E2A44;color:#FFFFFF;border-color:#1E2A44}#d3:focus-visible ~ .dtl label[for=d3]{outline:2px solid #3C5A8C;outline-offset:2px}#d4:checked ~ .dpanels #p4{display:flex}#d4:checked ~ .dtl label[for=d4]{background:#1E2A44;color:#FFFFFF;border-color:#1E2A44}#d4:focus-visible ~ .dtl label[for=d4]{outline:2px solid #3C5A8C;outline-offset:2px}
+.dhint{display:flex;align-items:center;gap:8px;margin:0 0 12px !important;font-size:15px !important;font-style:italic;color:#3C5A8C}.dtl{margin-bottom:20px}.dtl label{background:#FFFFFF !important;border:1.5px solid #8FA5C8 !important;padding:8px 18px 8px 10px !important;display:inline-flex;align-items:center;gap:10px;box-shadow:0 1px 0 rgba(30,42,68,0.08)}.dtl label:hover{background:#E8EFF9 !important;border-color:#3C5A8C !important}.dn{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#E8EFF9;color:#1E2A44;font-size:13px;font-weight:600}.dtl label:hover .dn{background:#FFFFFF}#d1:checked ~ .dtl label[for=d1] .dn{background:#FFFFFF;color:#1E2A44}#d1:checked ~ .dtl label[for=d1]{background:#1E2A44 !important;border-color:#1E2A44 !important}#d2:checked ~ .dtl label[for=d2] .dn{background:#FFFFFF;color:#1E2A44}#d2:checked ~ .dtl label[for=d2]{background:#1E2A44 !important;border-color:#1E2A44 !important}#d3:checked ~ .dtl label[for=d3] .dn{background:#FFFFFF;color:#1E2A44}#d3:checked ~ .dtl label[for=d3]{background:#1E2A44 !important;border-color:#1E2A44 !important}#d4:checked ~ .dtl label[for=d4] .dn{background:#FFFFFF;color:#1E2A44}#d4:checked ~ .dtl label[for=d4]{background:#1E2A44 !important;border-color:#1E2A44 !important}.dnext{align-self:flex-start;cursor:pointer;color:#3C5A8C;font-size:16px;font-style:italic;padding:6px 0;border-bottom:1px solid transparent}.dnext:hover{border-bottom-color:#3C5A8C}
+.dacc{display:flex;flex-direction:column;border-top:1px solid #C9D5EA}.dacc details{border-bottom:1px solid #C9D5EA}.dacc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:18px 4px;font-family:'Playfair Display',Georgia,serif;font-size:22px;line-height:1.3}.dacc summary::-webkit-details-marker{display:none}.dacc summary:hover{background:#F4F7FC}.dacc summary:focus-visible{outline:2px solid #3C5A8C;outline-offset:-2px}.dacc .dn{width:30px;height:30px;font-size:14px;flex:none;font-family:'Source Serif 4',Georgia,serif}.dacc .dt{flex:1}.dacc .dch{flex:none;color:#3C5A8C;transition:transform .2s ease}.dacc details[open] .dch{transform:rotate(180deg)}.dacc details[open] .dn{background:#1E2A44;color:#FFFFFF}.dbody{display:flex;flex-direction:column;gap:16px;padding:4px 4px 28px}.dbody p{margin:0;font-size:18px;line-height:1.65}
+.cmpbox{position:relative;width:100%;aspect-ratio:1.45;border:1px solid #C9D5EA;border-radius:20px;overflow:hidden;background:#FFFFFF;user-select:none}.cmpbox .cmpimg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;border:0 !important;border-radius:0 !important;background:#FFFFFF}.cmpclip{position:absolute;top:0;left:0;right:0;bottom:0}.cmpline{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#3C5A8C;pointer-events:none}.cmpknob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#1E2A44;color:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(30,42,68,0.35)}.cmprange{position:absolute;top:0;left:-22px;width:calc(100% + 44px);height:100%;opacity:0;cursor:ew-resize;margin:0}.cmpbox:focus-within{outline:2px solid #3C5A8C;outline-offset:2px}.cmptag{position:absolute;top:14px;background:rgba(30,42,68,0.85);color:#FFFFFF;border-radius:999px;padding:4px 14px;font-size:14px;pointer-events:none}.cmpl{left:14px}.cmpr{right:14px}
+.tag.tool{background:#DDF1EF;color:#1E2A44;border:1px solid #B2DAD5;gap:7px}
+@media (max-width:780px){.spot{display:none !important}}
+</style>
+</helmet>
+<div style="background-color: #FFFFFF; background-image: radial-gradient(ellipse 60% 40% at 50% 6%, #E8EFF9 0%, rgba(250,239,245,0.65) 50%, rgba(255,255,255,0) 100%); color: #1E2A44; font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; line-height: 1.6; min-height: 100%">
+<div style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 112px; display: flex; flex-direction: column; gap: 40px">
+<header style="display: flex; flex-direction: column; gap: 40px">
+<nav aria-label="Main" class="nav" style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px 24px">
+<a href="Main.dc.html" aria-label="Elizabeth Langager, home" style="justify-self: start; display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none">
+<img src="assets/d4acdbd98daa39921bc36a1e7262efc8.png" alt="" style="display: block; width: 44px; height: 44px">
+<span class="brandname" style="white-space: nowrap; font-family: 'Playfair Display', Georgia, serif; font-size: 17px; font-weight: 600">Elizabeth Langager</span>
+</a>
+<input type="checkbox" id="navtoggle" class="navchk" aria-label="Toggle menu">
+<label for="navtoggle" class="burger" aria-hidden="true"><svg class="b-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="b-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></label>
+<label for="navtoggle" class="navscrim" aria-hidden="true"></label>
+<div class="navlinks" style="display: flex; gap: 6px 36px">
+<a href="Work.dc.html" class="navlink" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; color: #3C5A8C; text-decoration: none; font-size: 16px; border-bottom: 2px solid #3C5A8C; box-sizing: border-box">Work</a>
+<a href="About.dc.html" class="navlink" style="display: inline-flex; align-items: center; min-height: 44px; color: #1E2A44; text-decoration: none; font-size: 16px; border-bottom: 2px solid transparent; box-sizing: border-box">About</a>
+<a href="assets/066401eb6e361bbe41a87df2aa09c2a8.pdf" target="_blank" rel="noopener" class="navlink resume-in" style="display: none; align-items: center; justify-content: space-between; min-height: 48px; color: #1E2A44; text-decoration: none; font-size: 16px; box-sizing: border-box">Resume<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</div>
+<a href="assets/066401eb6e361bbe41a87df2aa09c2a8.pdf" target="_blank" rel="noopener" class="resumebtn" style="justify-self: end; display: inline-flex; align-items: center; gap: 10px; background: #E8EFF9; color: #1E2A44; text-decoration: none; border: 1px solid #C9D5EA; border-radius: 999px; padding: 10px 22px; font-size: 16px; min-height: 44px; box-sizing: border-box">Resume<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</nav>
+<a href="Work.dc.html" class="backlink" onclick="if(history.length&gt;1){history.back();return false}" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; color: #3C5A8C; text-decoration: none; font-size: 16px; font-style: italic">← Back</a>
+</header>
+<main class="cs" style="margin-top:-28px">
+<section aria-label="Overview" style="display:flex;flex-direction:column;gap:48px">
+<div class="herorow" style="display:flex;align-items:center;gap:40px"><div style="display:flex;flex-direction:column;gap:24px;max-width:none;flex:1 1 auto;min-width:0">
+
+<h1 class="hero-title" style="margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:56px;line-height:1.1">Studio, at scale</h1>
+<p class="lead" style="margin:0;color:#33405C;font-size:24px">Redesigning Twilio's workflow builder so large flows stay easy to navigate.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px"><span class="tag">Workflow builder</span><span class="tag">Developer experience</span><span class="tag tool"><img src="assets/bfa416139e1747967cd359eb224aacae.png" alt="" style="height:14px;width:auto;display:block">Figma</span></div>
+</div><img class="spot" src="assets/1659977307ebab621f578e92cb2c2ced.webp" alt="Hand-drawn sketch of a flow: Trigger, Set variables, and a Split based on widget being dropped in" style="display:block;flex:0 0 240px;width:240px;height:auto"></div>
+<figure class="fig cmp">
+<div class="cmpbox">
+<img class="cmpimg" src="assets/00112fe682649b4da1fa8553579b3bdb.png" alt="The new Studio canvas">
+<div class="cmpclip" style="clip-path: inset(0 {{ clipR }} 0 0)"><img class="cmpimg" src="assets/d826021c79df95d3ff95a76af4f23185.jpg" alt="The legacy Studio canvas"></div>
+<span class="cmptag cmpl">Before</span><span class="cmptag cmpr">After</span>
+<div class="cmpline" style="left: {{ posPct }}"><span class="cmpknob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"></path></svg></span></div>
+<input class="cmprange" type="range" min="0" max="100" step="0.5" value="{{ pos }}" onInput="{{ onSlide }}" aria-label="Drag to compare the legacy canvas with the new canvas">
+</div>
+
+</figure>
+<dl class="meta">
+<div><dt>Role</dt><dd>Design lead: strategy, design system, delivery plan</dd></div>
+<div><dt>Team</dt><dd>Product manager, two engineers, engineering manager</dd></div>
+<div><dt>RELEASE</dt><dd>Public beta, February 24, 2026</dd></div>
+<div><dt>Scale</dt><dd>Thousands of users a month, billions of runs a year</dd></div>
+</dl>
+</section>
+
+<section class="beat" aria-label="The challenge">
+<div class="bh"><p class="eyebrow">1 · The challenge</p><h2>A builder that had outgrown itself</h2></div>
+<div class="bb">
+<p>Twilio Studio is a low-code visual builder for creating, editing, and managing communication workflows. It started as a no-code way for customers to build IVRs (automated phone menus) for their contact centers. But our users are developers, and over time they pushed Studio into more creative uses. We kept adding functionality to keep up, until the canvas hit its limit: it couldn't handle more complex cases like asynchronous or business-process flows. It also wasn't built on Paste, Twilio's design system, so it looked out of step with the rest of Twilio.</p>
+<p>When I joined as lead designer, the plan was to leave Studio as it was and build a new tool for business-process workflows, with Studio staying an IVR builder for simpler flows. I had reservations from the start, and pushed back on launching a second product that might end up absorbing the first one's needs.</p>
+</div>
+</section>
+
+<section class="beat" aria-label="The decision">
+<div class="bh"><p class="eyebrow">2 · The decision</p><h2>One product, not two</h2></div>
+<div class="bb">
+<p>I worked with leadership and the lead architect to test whether we needed a second builder at all. The evidence was clear, so we folded the legacy functionality into Studio 2.0.</p>
+<div class="stats">
+<div class="stat" style="background:#E8EFF9"><b>90%</b><span>preferred a single "Flows" tab in navigation testing</span></div>
+<div class="stat" style="background:#FBF0E4"><b>66%</b><span>of Studio users said it influenced their decision to buy other Twilio products</span></div>
+<div class="stat" style="background:#E6F4F3"><b>70%</b><span>of Studio users are developers, already stretching it beyond simple IVRs</span></div>
+</div>
+<p>Studio was a developer tool people used well beyond phone menus, and a gateway to the rest of Twilio. Splitting it into two products would have confused users and fragmented the one that was already working.</p>
+</div>
+</section>
+
+<section class="beat" aria-label="The plan">
+<div class="bh"><p class="eyebrow">3 · The plan</p><h2>Structure when requirements were thin</h2></div>
+<div class="bb">
+<p>The brief was one line: create a new canvas. With no requirements or scope defined, it was up to me to work out what that meant and turn it into work the team could build.</p>
+<div class="callout"><p class="ck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg>From brief to roadmap</p><p class="ct">I turned a one-line brief into a roadmap that engineering built against.</p><p class="cb">With no requirements to start from, I defined what a new canvas needed to do and ran prioritization exercises with the team to decide what mattered most. I shaped the work into five milestones, from a fixed inbound flow to a single canvas, each with clear deliverables. Engineering adopted them as their own roadmap.</p></div>
+
+</div>
+</section>
+
+<section class="beat" aria-label="The design">
+<div class="bh"><p class="eyebrow">4 · The design</p><h2>A canvas built for big, messy flows</h2></div>
+<div class="bb">
+<p>Large flows get unruly and things break, so I made a few deliberate choices to keep them manageable.</p>
+<div class="dacc"><details name="dacc" open=""><summary><span class="dn">1</span><span class="dt">Error handling and a full widget list</span><svg class="dch" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><div class="dbody"><p>Customers with large flows often got lost: they couldn't tell what was on the canvas or where the errors were. A list view shows every widget in the flow, and widgets that need attention are flagged there, with badges on the canvas and in a banner.</p><figure class="fig"><video src="assets/d959638d76f689015251e8d4ef9b9bcb.mp4" autoplay="" muted="" loop="" playsinline="" controls="" preload="metadata" aria-label="Browsing the list of every widget and finding errors" style="display:block;width:100%;height:auto;border-radius:20px;border:1px solid #C9D5EA;background:#FFFFFF"></video></figure></div></details><details name="dacc"><summary><span class="dn">2</span><span class="dt">Grouping</span><svg class="dch" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><div class="dbody"><p>Related widgets can be grouped, so a flow with hundreds of steps reads as a handful of sections.</p><figure class="fig"><video src="assets/f75117a95679a1cea13a984c451cd4f8.mp4" autoplay="" muted="" loop="" playsinline="" controls="" preload="metadata" aria-label="Selecting two widgets and grouping them" style="display:block;width:100%;height:auto;border-radius:20px;border:1px solid #C9D5EA;background:#FFFFFF"></video></figure></div></details><details name="dacc"><summary><span class="dn">3</span><span class="dt">Auto layout</span><svg class="dch" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><div class="dbody"><p>The canvas tidies itself, so people spend time on logic instead of nudging boxes into line.</p><figure class="fig"><img src="assets/ceb5528d941b8f59c8ddf429eb43dcfa.gif" alt="Auto layout rearranging a large flow into a tidy canvas" loading="lazy"></figure></div></details><details name="dacc"><summary><span class="dn">4</span><span class="dt">Collapsing routes</span><svg class="dch" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary><div class="dbody"><p>Long branches collapse into a single step, freeing up room on the canvas in big flows.</p><figure class="fig"><img src="assets/7e6aa7554b3c430f79ffb77dfc54f7ae.jpg" alt="Widget actions menu with collapse route" loading="lazy"></figure></div></details></div>
+</div>
+</section>
+
+<section class="beat" aria-label="The foundation">
+<div class="bh"><p class="eyebrow">5 · The foundation</p><h2>Choosing what to build the canvas on</h2></div>
+<div class="bb">
+<p>The old drag-and-drop library hadn't been updated since 2017, so the canvas needed a new foundation. The lead engineer and I ran a competitive analysis of the available libraries, scoring each against what Studio needs.</p>
+<div class="tblwrap"><table class="tbl">
+<thead><tr><th>Library</th><th>Score</th></tr></thead>
+<tbody>
+<tr><td>React Flow</td><td>44 / 50</td></tr>
+<tr><td>GoJS</td><td>43 / 50</td></tr>
+<tr><td>AWS Diagram Maker</td><td>40 / 50</td></tr>
+<tr><td>JointJS</td><td>36 / 50</td></tr>
+</tbody></table></div>
+<p>React Flow came out ahead, so we built on it.</p>
+</div>
+</section>
+
+<div class="outhead"><h2>Outcomes</h2></div>
+<section class="beat" aria-label="A shared design library">
+<div class="bh"><p class="eyebrow">6 · Beyond Studio</p><h2>A shared design library</h2></div>
+<div class="bb">
+<p>Other drag-and-drop builders at Twilio had similar needs. I partnered with their designers, meeting weekly to share what we were each learning.</p>
+<p>That grew into a shared builder design library and a common set of interaction patterns, documented as the Workflow Builder Experience Guidelines by early 2025, covering accessibility and versatility. Studio is now one of several builders speaking the same design language.</p></div>
+</section>
+<section class="beat" aria-label="The release">
+<div class="bh"><p class="eyebrow">7 · The release</p><h2>Public beta, and a warm reception</h2></div>
+<div class="bb">
+<p>The new canvas reached public beta on February 24, 2026. It's opt-in, needs no migration, and has full feature parity.</p>
+<blockquote class="quote">"This looks really smart compared to what we currently have... this looks like a nice upgrade!"</blockquote></div>
+</section>
+<section class="beat" aria-label="Lessons learned">
+<div class="bh"><p class="eyebrow">8 · Lessons learned</p><h2>What testing didn't tell us</h2></div>
+<div class="bb">
+
+<div class="lrows"><div class="lrow"><div class="lcols"><div><p>Customers wanted as much canvas space as possible, which meant being able to collapse the widget library. I raised it early, but it was prioritized below other work for the first release. It never came up in testing; customers asked for it once they were using the update on their own flows.</p></div><div class="lesson-t"><span class="lbl">Takeaway</span><p>When a concern comes up early, write down the reasoning and revisit it as soon as real usage data arrives.</p></div></div></div><div class="lrow"><div class="lcols"><div><p>The old canvas colored connectors by widget type. I dropped that because it wouldn't match the other builders I was aligning with, I didn't think it was accessible, and it looked overwhelming. Customers wanted it back: it made up 70% of the constructive feedback.</p></div><div class="lesson-t"><span class="lbl">Takeaway</span><p>Consistency and accessibility were the right goals, but I treated a familiar cue as clutter. Next time I'd test the removal directly and keep the function, for example with an optional, accessible color or pattern cue.</p></div></div></div></div>
+</div>
+</section>
+
+<section class="beat" aria-label="Full demo">
+<div class="bh"><p class="eyebrow">Full demo</p><h2>The new canvas in action</h2></div>
+<div class="bb"><figure class="fig"><video src="assets/a5037d49d11a8daa7b2c4990dc18dcfa.mp4" autoplay="" muted="" loop="" playsinline="" controls="" preload="metadata" aria-label="Walkthrough of building a flow in the new Studio canvas" style="display:block;width:100%;height:auto;border-radius:20px;border:1px solid #C9D5EA;background:#FFFFFF"></video></figure></div>
+</section>
+</main>
+</div>
+<footer aria-label="Contact" style="background: #E8EFF9; padding: 32px 24px 36px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+<p style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 24px; line-height: 1.2; color: #1E2A44">Let's connect!</p>
+<div style="display: flex; gap: 12px">
+<a href="mailto:elizabeth.langager@gmail.com" aria-label="Email Elizabeth" class="icobtn" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; color: #1E2A44; border: 1px solid #C9D5EA; box-sizing: border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></a>
+<a href="https://linkedin.com/in/elangager" target="_blank" rel="noopener" aria-label="Elizabeth on LinkedIn" class="icobtn" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; color: #1E2A44; border: 1px solid #C9D5EA; box-sizing: border-box"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a>
+</div>
+</div>
+</footer>
+<dc-import name="Chat" hint-size="0,0"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7000}}'>
+class Component extends DCLogic {
+renderVals() {
+const p = this.state.pos == null ? 50 : this.state.pos;
+return {
+pos: p,
+posPct: p + '%',
+clipR: (100 - p) + '%',
+onSlide: (e) => this.setState({ pos: parseFloat(e.target.value) })
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elizabeth Langager, Email templates, code or canvas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400;1,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3C5A8C}
+button{font-family:inherit}
+.pill{transition:background-color .15s ease,border-color .15s ease}
+.pill:hover,.pill:focus-visible{background-color:#E8EFF9 !important;border-color:#3C5A8C !important}
+.resumebtn{transition:background-color .15s ease,border-color .15s ease}
+.resumebtn:hover,.resumebtn:focus-visible{background-color:#D9E4F5 !important;border-color:#8FA5C8 !important}
+.icobtn{transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.icobtn:hover,.icobtn:focus-visible{background-color:#1E2A44 !important;color:#FFFFFF !important;border-color:#1E2A44 !important}
+.navlink:hover{color:#3C5A8C !important}
+.backlink:hover{color:#1E2A44 !important}
+.navscrim{display:none}
+.burger{display:none;justify-self:end;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#E8EFF9;border:1px solid #C9D5EA;color:#1E2A44;cursor:pointer;box-sizing:border-box}
+.burger .b-close{display:none}
+.navchk{position:absolute;opacity:0;width:44px;height:44px;right:0;margin:0}
+.navchk:focus-visible + .burger{outline:2px solid #3C5A8C;outline-offset:2px}
+.cs{display:flex;flex-direction:column;gap:72px}
+.sec{display:flex;flex-direction:column;gap:20px}
+.eyebrow{margin:0;font-size:13px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#3C5A8C}
+.sec h2{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:34px;line-height:1.2}
+.sec h3{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:24px;line-height:1.25}
+.sec p{margin:0}
+.prose{max-width:720px;display:flex;flex-direction:column;gap:16px}
+.lead{font-size:20px;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.tile{border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.tile h3{font-size:21px}
+.tile p{font-size:16px;color:#33405C}
+.fig{margin:0;display:flex;flex-direction:column;gap:10px}
+.fig img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid #C9D5EA;background:#FFFFFF}
+.fig figcaption{font-size:15px;color:#4A566E;font-style:italic;max-width:720px}
+.figs2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start}
+.figs3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;align-items:start}
+.quote{margin:0;background:#FAEFF5;border-radius:24px;padding:28px;font-family:'Playfair Display',Georgia,serif;font-size:22px;line-height:1.4;max-width:720px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45;min-width:640px}
+.tbl th{text-align:left;font-weight:600;padding:12px 16px;background:#E8EFF9;color:#1E2A44}
+.tbl td{padding:12px 16px;border-top:1px solid #DCE5F3;vertical-align:top}
+.tblwrap{overflow-x:auto;border:1px solid #C9D5EA;border-radius:20px;background:#FFFFFF}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 32px;padding:24px 0;border-top:1px solid #C9D5EA;border-bottom:1px solid #C9D5EA}
+.meta>div{flex:0 1 auto;max-width:260px}
+.meta dt{font-size:13px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#3C5A8C;margin:0 0 4px}
+.meta dd{margin:0;font-size:16px;line-height:1.45}
+.ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;max-width:720px}
+.ul li{padding-left:4px}
+.tag{display:inline-flex;align-items:center;background:#1E2A44;color:#FFFFFF;border-radius:999px;padding:4px 14px;font-size:14px;line-height:1.4}
+@media (max-width:780px){
+.nav{grid-template-columns:1fr auto !important;gap:4px 12px !important;row-gap:0 !important;position:relative}
+.burger{display:inline-flex !important}
+.navlinks{display:none !important;position:absolute;top:calc(100% + 10px);right:0;width:224px;z-index:41;flex-direction:column;align-items:stretch;gap:0 !important;background:#FFFFFF;border:1px solid #C9D5EA;border-radius:20px;padding:0 20px;box-sizing:border-box;box-shadow:0 14px 30px rgba(30,42,68,0.14)}
+.navlinks .navlink{width:100%;min-height:48px !important;border-bottom:0 !important}
+.navlinks .navlink + .navlink{border-top:1px solid #E3EAF5 !important}
+.resumebtn{display:none !important}
+.navlinks .resume-in{display:flex !important;border-top:1px solid #E3EAF5 !important;width:100%}
+.navscrim{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:40;background:transparent}
+.navchk:checked ~ .navscrim{display:block}
+.navchk:checked ~ .navlinks{display:flex !important}
+.navchk:checked + .burger .b-open{display:none}
+.navchk:checked + .burger .b-close{display:block}
+.cs{gap:52px}
+.sec h2{font-size:28px}
+.lead{font-size:18px}
+.hero-title{font-size:36px !important}
+.tile{padding:20px}
+.quote{font-size:19px;padding:22px}
+}
+@media (max-width:440px){.brandname{display:none !important}}
+.cs{gap:56px !important}
+.beat{display:flex;flex-direction:column;gap:14px}
+.beat .bh{display:flex;flex-direction:column;gap:4px}.beat p,.beat h2{margin:0 !important}.beat h2{font-weight:400 !important}
+.beat .bb{display:flex;flex-direction:column;gap:16px;min-width:0}
+.beat .bb p{font-size:18px;line-height:1.65;max-width:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.stat{border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:44px;line-height:1.1}
+.stat span{font-size:16px;color:#33405C}
+.callout{background:#FBF0E4;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px}
+.callout .ck{margin:0;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#3C5A8C}
+.callout .cb{margin:0;font-size:18px;line-height:1.6;color:#33405C}
+.callout .ct{margin:0;font-family:'Playfair Display',Georgia,serif;font-size:24px;line-height:1.35;color:#1E2A44}
+@media (max-width:780px){.callout{padding:22px}.callout .ct{font-size:20px}}
+.quote{max-width:none !important}
+@media (max-width:900px){.beat{grid-template-columns:1fr}.beat .bh{position:static}}
+@media (max-width:780px){.cs{gap:44px !important}.beat .bb p{font-size:17px}.stat b{font-size:36px}}
+.dlist{display:flex;flex-direction:column}.dlist .di{display:grid;grid-template-columns:240px 1fr;gap:4px 32px;padding:16px 0;border-top:1px solid #DCE5F3}.dlist .di:last-child{border-bottom:1px solid #DCE5F3}.dlist h3{font-size:20px !important;margin:0 !important}.dlist p{font-size:18px !important}@media (max-width:700px){.dlist .di{grid-template-columns:1fr}}
+.sub{display:flex;flex-direction:column;gap:14px}.sub h3{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:26px;margin:0}.sub p{margin:0}.tile.lesson{gap:16px}.lesson .lbl{display:block;font-size:12px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#3C5A8C;margin-bottom:4px}.lesson .ll{border-top:1px solid rgba(30,42,68,0.18);padding-top:16px}.lesson p{font-size:16px !important;margin:0 !important}
+.lrows{display:flex;flex-direction:column;gap:16px}.lrow{border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px}.lrow:nth-child(1){background:#E8EFF9}.lrow:nth-child(2){background:#FBF0E4}.lrow h3{font-size:22px !important}.lcols{display:grid;grid-template-columns:1fr 1fr;gap:24px 40px}.lcols p{font-size:16px !important;margin:0 !important}.lcols .lbl{display:block;font-size:12px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#3C5A8C;margin-bottom:4px}@media (max-width:700px){.lcols{grid-template-columns:1fr}}
+.lrow{background:transparent !important;border-radius:0 !important;padding:20px 0 !important;border-top:1px solid #DCE5F3}.lrows{gap:0 !important}.lrows .lrow:last-child{border-bottom:1px solid #DCE5F3}.lrow:nth-child(1),.lrow:nth-child(2){background:transparent !important}
+.lrow h3{font-family:'Source Serif 4',Georgia,serif !important;font-weight:600 !important;font-size:20px !important;color:#1E2A44}
+.lcols{grid-template-columns:1fr !important;gap:14px !important}
+.lcols p{color:#33405C}
+.lcols .lesson-t{border-left:3px solid #3C5A8C;padding-left:16px}
+.lcols .lesson-t p{color:#1E2A44;font-size:18px !important;font-weight:600}
+.lcols .lesson-t .lbl{margin-bottom:2px}
+.lcols p,.lcols .lesson-t p{font-size:18px !important;font-weight:400 !important;line-height:1.65 !important;color:#1E2A44 !important}
+@media (max-width:780px){.lcols p,.lcols .lesson-t p{font-size:17px !important}}
+.outhead{border-top:1px solid #C9D5EA;padding-top:40px;margin-bottom:-24px}.outhead h2{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:44px;line-height:1.1}@media (max-width:780px){.outhead h2{font-size:34px}}
+.outhead{border-top:0 !important;padding-top:0 !important;display:flex;align-items:center;gap:24px;margin-bottom:-24px}.outhead::before,.outhead::after{content:"";flex:1;height:1px;background:#C9D5EA}.outhead h2{font-family:'Source Serif 4',Georgia,serif !important;font-weight:600 !important;font-size:14px !important;letter-spacing:0.28em;text-transform:uppercase;color:#3C5A8C;text-align:center}
+.lrows .lrow:first-child{border-top:0 !important;padding-top:0 !important}
+.lrows .lrow:last-child{border-bottom:0 !important}
+.dr{position:absolute;opacity:0;pointer-events:none}.dtl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.dtl label{cursor:pointer;border:1px solid #C9D5EA;background:#E8EFF9;color:#1E2A44;border-radius:999px;padding:8px 18px;font-size:16px;line-height:1.3;transition:background-color .15s ease}.dtl label:hover{background:#D9E4F5}.dp{display:none;flex-direction:column;gap:16px}.dp p{margin:0;font-size:18px;line-height:1.65}.ph{aspect-ratio:16/9;border:1.5px dashed #9FB2D3;border-radius:20px;background:#F4F7FC;display:flex;align-items:center;justify-content:center;color:#4A566E;font-style:italic;font-size:16px}#d1:checked ~ .dpanels #p1{display:flex}#d1:checked ~ .dtl label[for=d1]{background:#1E2A44;color:#FFFFFF;border-color:#1E2A44}#d1:focus-visible ~ .dtl label[for=d1]{outline:2px solid #3C5A8C;outline-offset:2px}#d2:checked ~ .dpanels #p2{display:flex}#d2:checked ~ .dtl label[for=d2]{background:#1E2A44;color:#FFFFFF;border-color:#1E2A44}#d2:focus-visible ~ .dtl label[for=d2]{outline:2px solid #3C5A8C;outline-offset:2px}#d3:checked ~ .dpanels #p3{display:flex}#d3:checked ~ .dtl label[for=d3]{background:#1E2A44;color:#FFFFFF;border-color:#1E2A44}#d3:focus-visible ~ .dtl label[for=d3]{outline:2px solid #3C5A8C;outline-offset:2px}#d4:checked ~ .dpanels #p4{display:flex}#d4:checked ~ .dtl label[for=d4]{background:#1E2A44;color:#FFFFFF;border-color:#1E2A44}#d4:focus-visible ~ .dtl label[for=d4]{outline:2px solid #3C5A8C;outline-offset:2px}
+.dhint{display:flex;align-items:center;gap:8px;margin:0 0 12px !important;font-size:15px !important;font-style:italic;color:#3C5A8C}.dtl{margin-bottom:20px}.dtl label{background:#FFFFFF !important;border:1.5px solid #8FA5C8 !important;padding:8px 18px 8px 10px !important;display:inline-flex;align-items:center;gap:10px;box-shadow:0 1px 0 rgba(30,42,68,0.08)}.dtl label:hover{background:#E8EFF9 !important;border-color:#3C5A8C !important}.dn{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#E8EFF9;color:#1E2A44;font-size:13px;font-weight:600}.dtl label:hover .dn{background:#FFFFFF}#d1:checked ~ .dtl label[for=d1] .dn{background:#FFFFFF;color:#1E2A44}#d1:checked ~ .dtl label[for=d1]{background:#1E2A44 !important;border-color:#1E2A44 !important}#d2:checked ~ .dtl label[for=d2] .dn{background:#FFFFFF;color:#1E2A44}#d2:checked ~ .dtl label[for=d2]{background:#1E2A44 !important;border-color:#1E2A44 !important}#d3:checked ~ .dtl label[for=d3] .dn{background:#FFFFFF;color:#1E2A44}#d3:checked ~ .dtl label[for=d3]{background:#1E2A44 !important;border-color:#1E2A44 !important}#d4:checked ~ .dtl label[for=d4] .dn{background:#FFFFFF;color:#1E2A44}#d4:checked ~ .dtl label[for=d4]{background:#1E2A44 !important;border-color:#1E2A44 !important}.dnext{align-self:flex-start;cursor:pointer;color:#3C5A8C;font-size:16px;font-style:italic;padding:6px 0;border-bottom:1px solid transparent}.dnext:hover{border-bottom-color:#3C5A8C}
+.dacc{display:flex;flex-direction:column;border-top:1px solid #C9D5EA}.dacc details{border-bottom:1px solid #C9D5EA}.dacc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:18px 4px;font-family:'Playfair Display',Georgia,serif;font-size:22px;line-height:1.3}.dacc summary::-webkit-details-marker{display:none}.dacc summary:hover{background:#F4F7FC}.dacc summary:focus-visible{outline:2px solid #3C5A8C;outline-offset:-2px}.dacc .dn{width:30px;height:30px;font-size:14px;flex:none;font-family:'Source Serif 4',Georgia,serif}.dacc .dt{flex:1}.dacc .dch{flex:none;color:#3C5A8C;transition:transform .2s ease}.dacc details[open] .dch{transform:rotate(180deg)}.dacc details[open] .dn{background:#1E2A44;color:#FFFFFF}.dbody{display:flex;flex-direction:column;gap:16px;padding:4px 4px 28px}.dbody p{margin:0;font-size:18px;line-height:1.65}
+.cmpbox{position:relative;width:100%;aspect-ratio:1.45;border:1px solid #C9D5EA;border-radius:20px;overflow:hidden;background:#FFFFFF;user-select:none}.cmpbox .cmpimg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;border:0 !important;border-radius:0 !important;background:#FFFFFF}.cmpclip{position:absolute;top:0;left:0;right:0;bottom:0}.cmpline{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#3C5A8C;pointer-events:none}.cmpknob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#1E2A44;color:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(30,42,68,0.35)}.cmprange{position:absolute;top:0;left:-22px;width:calc(100% + 44px);height:100%;opacity:0;cursor:ew-resize;margin:0}.cmpbox:focus-within{outline:2px solid #3C5A8C;outline-offset:2px}.cmptag{position:absolute;top:14px;background:rgba(30,42,68,0.85);color:#FFFFFF;border-radius:999px;padding:4px 14px;font-size:14px;pointer-events:none}.cmpl{left:14px}.cmpr{right:14px}
+.tag.tool{background:#DDF1EF;color:#1E2A44;border:1px solid #B2DAD5;gap:7px}
+.sw input{position:absolute;opacity:0;pointer-events:none}.swbar{display:flex;width:fit-content;margin-left:auto;margin-right:auto;gap:4px;padding:4px;background:#E8EFF9;border-radius:999px;margin-bottom:16px}.swbar label{cursor:pointer;padding:8px 20px;border-radius:999px;font-size:16px;color:#3C5A8C;line-height:1.2}.swbar label:hover{background:#F4F7FC}.swp{display:none;margin:0}#lay1:checked~.p1,#lay2:checked~.p2{display:block}#lay1:checked~.swbar label[for=lay1],#lay2:checked~.swbar label[for=lay2]{background:#1E2A44;color:#FFFFFF}#lay1:focus-visible~.swbar label[for=lay1],#lay2:focus-visible~.swbar label[for=lay2]{outline:2px solid #3C5A8C;outline-offset:2px}.sw{position:relative}
+@media (max-width:780px){.spot{display:none !important}}
+</style>
+</helmet>
+<div style="background-color: #FFFFFF; background-image: radial-gradient(ellipse 60% 40% at 50% 6%, #E8EFF9 0%, rgba(250,239,245,0.65) 50%, rgba(255,255,255,0) 100%); color: #1E2A44; font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; line-height: 1.6; min-height: 100%">
+<div style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 112px; display: flex; flex-direction: column; gap: 40px">
+<header style="display: flex; flex-direction: column; gap: 40px">
+<nav aria-label="Main" class="nav" style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px 24px">
+<a href="Main.dc.html" aria-label="Elizabeth Langager, home" style="justify-self: start; display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none">
+<img src="assets/d4acdbd98daa39921bc36a1e7262efc8.png" alt="" style="display: block; width: 44px; height: 44px">
+<span class="brandname" style="white-space: nowrap; font-family: 'Playfair Display', Georgia, serif; font-size: 17px; font-weight: 600">Elizabeth Langager</span>
+</a>
+<input type="checkbox" id="navtoggle" class="navchk" aria-label="Toggle menu">
+<label for="navtoggle" class="burger" aria-hidden="true"><svg class="b-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="b-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></label>
+<label for="navtoggle" class="navscrim" aria-hidden="true"></label>
+<div class="navlinks" style="display: flex; gap: 6px 36px">
+<a href="Work.dc.html" class="navlink" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; color: #3C5A8C; text-decoration: none; font-size: 16px; border-bottom: 2px solid #3C5A8C; box-sizing: border-box">Work</a>
+<a href="About.dc.html" class="navlink" style="display: inline-flex; align-items: center; min-height: 44px; color: #1E2A44; text-decoration: none; font-size: 16px; border-bottom: 2px solid transparent; box-sizing: border-box">About</a>
+<a href="assets/066401eb6e361bbe41a87df2aa09c2a8.pdf" target="_blank" rel="noopener" class="navlink resume-in" style="display: none; align-items: center; justify-content: space-between; min-height: 48px; color: #1E2A44; text-decoration: none; font-size: 16px; box-sizing: border-box">Resume<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</div>
+<a href="assets/066401eb6e361bbe41a87df2aa09c2a8.pdf" target="_blank" rel="noopener" class="resumebtn" style="justify-self: end; display: inline-flex; align-items: center; gap: 10px; background: #E8EFF9; color: #1E2A44; text-decoration: none; border: 1px solid #C9D5EA; border-radius: 999px; padding: 10px 22px; font-size: 16px; min-height: 44px; box-sizing: border-box">Resume<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</nav>
+<a href="Work.dc.html" class="backlink" onclick="if(history.length&gt;1){history.back();return false}" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; color: #3C5A8C; text-decoration: none; font-size: 16px; font-style: italic">← Back</a>
+</header>
+<main class="cs" style="margin-top:-28px">
+<section aria-label="Overview" style="display:flex;flex-direction:column;gap:48px">
+<div class="herorow" style="display:flex;align-items:center;gap:40px"><div style="display:flex;flex-direction:column;gap:24px;max-width:none;flex:1 1 auto;min-width:0">
+<h1 class="hero-title" style="margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:56px;line-height:1.1">Email templates, code or canvas</h1>
+<p class="lead" style="margin:0;color:#33405C;font-size:24px">Redesigning Twilio's email template editor so people can build in code or visually, and giving templates a real versioning model.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px"><span class="tag">Visual builder</span><span class="tag">Usability testing</span><span class="tag tool"><img src="assets/ce70a16f37329f430d7c6e75e6289990.png" alt="" style="height:14px;width:auto;display:block">Claude Code</span><span class="tag tool"><img src="assets/14f7df98e5411a14bd4690ad1f0f1521.png" alt="" style="height:14px;width:auto;display:block">UserTesting</span></div>
+</div><img class="spot" src="assets/d755a3d826dc74fd8374ee3e4e77b8a9.webp" alt="Hand-drawn sketch of an email template rising out of an envelope" style="display:block;flex:0 0 240px;width:240px;height:auto"></div>
+<figure class="fig"><img src="assets/3533f59f6881871a1c9dc22a7f75f69a.png" alt="The redesigned email template editor with a heading selected"></figure>
+<dl class="meta">
+<div><dt>Role</dt><dd>Interim lead product designer</dd></div>
+<div><dt>Team</dt><dd>Product manager, frontend and backend engineers</dd></div>
+<div><dt>Timeline</dt><dd>~ Eight weeks</dd></div>
+<div><dt>Method</dt><dd>Working prototypes in code, two user testing studies</dd></div>
+</dl>
+</section>
+
+<section class="beat" aria-label="The challenge">
+<div class="bh"><p class="eyebrow">1 · The challenge</p><h2>Inheriting a moving target</h2></div>
+<div class="bb">
+<p>I took over this project from a departing designer, in a product area that was new to me. With a tight timeline on top of my other work, I had to get up to speed quickly.</p>
+<p>The proof of concept I inherited was an early prototype with real gaps in usability and functionality. My goal was to refine it and fold in feedback and requests from customers. Requirements kept shifting, though: the product team first swapped Twilio-hosted images for customer-hosted URLs, then dropped the image library altogether. Versioning arrived later as an unwritten requirement.</p>
+<p>The previous designer had shared work only with the email product manager, so the direction caught many stakeholders off guard. I brought in UX leadership early to align on the path forward and build buy-in across teams.</p>
+</div>
+</section>
+
+<section class="beat" aria-label="The approach">
+<div class="bh"><p class="eyebrow">2 · The approach</p><h2>Prototyping in code to iterate faster</h2></div>
+<div class="bb">
+<p>I used Claude Code to build each design as a working prototype on the real design system, and pushed it straight to staging. Product and engineering could use the real thing and see each change as soon as I shipped it, so feedback stayed fast while requirements were still moving.</p>
+<p>The biggest consideration was that people needed two ways to build a template: writing HTML, or using a no-code visual builder. Our legacy SendGrid system made people choose one up front, and switching meant starting a new template. Supporting both, and moving freely between them, shaped the whole layout and flow.</p>
+<p>I kept alternatives as toggles inside a single prototype, so the PM, designers and engineers could compare options on the same screen instead of debating screenshots.</p>
+</div>
+</section>
+
+<section class="beat" aria-label="The design">
+<div class="bh"><p class="eyebrow">3 · The design</p><h2>Designing the editor</h2></div>
+<div class="bb">
+<p>The inherited proof of concept paired an AI chat with a preview. An AI chatbot was out of scope, so I moved away from it early and explored several ways the editor could work. Two structures made it to user testing.</p>
+<div class="sw">
+<input type="radio" name="lay" id="lay1" checked=""><input type="radio" name="lay" id="lay2">
+<div class="swbar" role="group" aria-label="Layout option"><label for="lay1">Three panes</label><label for="lay2">Two panes</label></div>
+<figure class="fig swp p1"><img src="assets/0c427ce4d5982855e0c9b7240226d60c.png" alt="The three-pane editor layout"><figcaption>Three panes: an add-content rail, the canvas and a properties panel, under one persistent top bar.</figcaption></figure>
+<figure class="fig swp p2"><img src="assets/fd3ba2e49a897c319b6b632529271b7c.png" alt="The two-pane editor layout"><figcaption>Two panes: a Design/HTML switcher at the top of the left panel, with properties replacing the content tabs.</figcaption></figure>
+</div>
+<p>HTML editing sits alongside the visual builder. A Design/HTML switch shows the whole template's code in the left panel, and a full-screen editor handles longer edits.</p>
+<div class="figs2" style="grid-template-columns:repeat(auto-fit,minmax(420px,1fr))">
+<figure class="fig"><img src="assets/0c3d829eafd0114ee9b33b9e363a409d.png" alt="HTML view in the left panel"><figcaption>HTML view: the whole template's code in the left panel, with the visual canvas still visible.</figcaption></figure>
+<figure class="fig"><img src="assets/b14203da4c9566ee3530e0695f04a684.png" alt="Full-screen HTML editor"><figcaption>A full-screen HTML editor for the whole template.</figcaption></figure>
+</div>
+<p>A key constraint: engineering couldn't support drag and drop, only "point and swap," where you select an element, then choose where it goes. Most people expect to drag, so I iterated on the interaction until users understood how to add and move elements on the canvas.</p>
+</div>
+</section>
+
+<section class="beat" aria-label="User testing">
+<div class="bh"><p class="eyebrow">4 · User testing</p><h2>Testing both layouts with users</h2></div>
+<div class="bb">
+<p>To choose between the two structures I ran two studies with identical prototypes and task scripts: one with people already used to a unified left panel, and one with people who use other email editors. Each participant built the same email in both designs, in random order, then compared them. Each design had only a neutral code name so the descriptions wouldn't bias anyone, and counterbalancing kept order from deciding the result.</p>
+<div class="tblwrap"><table class="tbl">
+<thead><tr><th></th><th>Round 1: existing users</th><th>Round 2: other-editor users</th></tr></thead>
+<tbody>
+<tr><td>Sessions</td><td>8 (7 with comparison answers)</td><td>10</td></tr>
+<tr><td>Overall preference</td><td>Three-pane 4, Two-pane 3</td><td>Three-pane 7, Two-pane 3</td></tr>
+<tr><td>Layout and organization</td><td>Two-pane 4, Three-pane 3</td><td>Three-pane 5, Two-pane 3, mixed 1</td></tr>
+<tr><td>HTML naturalness</td><td>Three-pane 3, Two-pane 3, tie 1</td><td>Three-pane 6, Two-pane 3, tie 1</td></tr>
+</tbody></table></div>
+<div class="lrows">
+<div class="lrow"><div class="lcols"><div><p>A lean, not a mandate.</p></div><div class="lesson-t"><span class="lbl">What we saw</span><p>The three-pane layout led 11 to 6, but the people who would feel a change most split almost evenly.</p></div></div></div>
+<div class="lrow"><div class="lcols"><div><p>Legibility versus compactness.</p></div><div class="lesson-t"><span class="lbl">What we saw</span><p>The three-pane layout read as more legible. The two-pane layout was more compact and needed fewer trips across the screen. One participant asked for a hybrid: the two-pane layout with the three-pane layout's functionality.</p></div></div></div>
+<div class="lrow"><div class="lcols"><div><p>HTML editing worked in both layouts.</p></div><div class="lesson-t"><span class="lbl">What we saw</span><p>Ease ratings averaged 3.9 to 5.0 out of 5, and no one reported distrust.</p></div></div></div>
+</div>
+<div class="callout"><p class="ck">Key finding</p><p class="ct">7 of 18 participants (39%) expected to drag elements to reposition them without being asked, in both designs.</p><p class="cb">The expectation was independent of the layout. Engineering could only support point and swap, so I flagged it as the top open interaction question instead of burying it.</p></div>
+</div>
+</section>
+
+<section class="beat" aria-label="Accessibility">
+<div class="bh"><p class="eyebrow">5 · Accessibility</p><h2>Auditing the editor before handoff</h2></div>
+<div class="bb">
+<p>Before handing the editor off, I ran a manual WCAG 2.1 AA audit of the prototype, checking landmarks, accessible names, keyboard access and screen reader support.</p>
+<div class="stats">
+<div class="stat" style="background:#E8EFF9"><b>78/100</b><span>estimated WCAG 2.1 AA score, weighted by category coverage</span></div>
+<div class="stat" style="background:#FBF0E4"><b>10</b><span>checks passing, including a skip link, labeled controls and live-region announcements</span></div>
+<div class="stat" style="background:#E6F4F3"><b>0</b><span>critical or major findings, with two moderate and two low items open</span></div>
+</div>
+<p>The audit also flagged what still needed work, so I could hand it off with a clear list:</p>
+<div class="dlist">
+<div class="di"><h3>Heading hierarchy</h3><p>Headings inside the email preview leaked into the page outline. I recommended isolating the preview so its headings don't compete with the editor's.</p></div>
+<div class="di"><h3>Keyboard access on the canvas</h3><p>Selecting elements relied on the mouse. I recommended arrow-key navigation between blocks, with Enter to select and Escape to deselect.</p></div>
+<div class="di"><h3>Design system tabs</h3><p>Tab labels were announced twice by screen readers, which traced back to the shared Tabs component rather than this editor.</p></div>
+</div>
+</div>
+</section>
+
+<section class="beat" aria-label="Versioning and publishing">
+<div class="bh"><p class="eyebrow">6 · Versioning</p><h2>Published means final</h2></div>
+<div class="bb">
+<p>Versioning meant rethinking the Templates page. I had designed it as cards, and it became an accordion per template, each holding its own version table. The model I designed:</p>
+<div class="dlist">
+<div class="di"><h3>One published, one draft</h3><p>Anything older is marked superseded and tucked behind a "show older versions" row.</p></div>
+<div class="di"><h3>Published can't change</h3><p>The editor opens read-only, with disabled elements, a read-only HTML view and a "create new version" button.</p></div>
+<div class="di"><h3>Publishing is confirmed</h3><p>A modal explains that the template is used immediately and can't be changed afterward. Deleting a version also confirms.</p></div>
+<div class="di"><h3>Compare</h3><p>When a draft exists, the canvas shows published and draft side by side. Only the draft is editable.</p></div>
+<div class="di"><h3>One word</h3><p>I replaced "Active" with "Published" across the list, version table, filters and editor.</p></div>
+</div>
+<div class="figs2">
+<figure class="fig"><img src="assets/8c8cdb64b9dff7622c3453e2ddae8dd3.png" alt="Templates list"><figcaption>Templates list: each template is an accordion with a copyable ID and overflow menu, plus search and filters.</figcaption></figure>
+<figure class="fig"><img src="assets/b1bb7023c3eedcfe9d8a706e987e34b5.png" alt="Version accordion expanded"><figcaption>An expanded template: one draft, one published version, older versions marked Superseded.</figcaption></figure>
+</div>
+<p>Reusable content modules got the same system, with one addition: publishing a module affects every template that uses it, so the publish modal shows how many templates will change.</p>
+<figure class="fig"><img src="assets/e2e02409e1d147e248f66756c3785dfc.png" alt="Assets tab with reusable content"><figcaption>Assets tab: reusable content as cards, each with a description, tags, and how many templates use it.</figcaption></figure>
+</div>
+</section>
+
+<div class="outhead"><h2>Outcomes</h2></div>
+<section class="beat" aria-label="Handoff and outcomes">
+<div class="bh"><p class="eyebrow">7 · Handoff</p><h2>Designs engineers could build from</h2></div>
+<div class="bb">
+<p>I shared a working preview with the whole project team and kept a running list of what had changed and what still needed work. For versioning, I had Claude build a nine-screen Figma handoff board, annotated with the design system components and import paths behind each screen, so engineers could build without guessing.</p>
+<p>Frontend engineers started building search, cloning and tags from the designs, and testing the Templates page against the real API. I then handed the designs off to the new dedicated email designer, who thanked me for “being very responsive and making the email templates project handover a breeze.”</p>
+</div>
+</section>
+
+<section class="beat" aria-label="Lessons learned">
+<div class="bh"><p class="eyebrow">8 · Lessons learned</p><h2>What I'd carry into the next project</h2></div>
+<div class="bb">
+<div class="lrows">
+<div class="lrow"><div class="lcols"><div><p>This was my first project designed fully in Claude Code and pushed straight to staging. On a tight timeline, that changed how I design, not just which tools I use.</p></div><div class="lesson-t"><span class="lbl">Takeaway</span><p>Prototyping in code let me deliver polished, highly interactive prototypes faster, closing gaps that static Figma designs would have left.</p></div></div></div>
+<div class="lrow"><div class="lcols"><div><p>Versioning arrived after I had designed cards, and the move to accordions quietly dropped tags from the Templates list. I caught it during handoff.</p></div><div class="lesson-t"><span class="lbl">Takeaway</span><p>Settle the model before the screens, and keep a requirements checklist across every redesign.</p></div></div></div>
+<div class="lrow"><div class="lcols"><div><p>Seven of 18 people expected drag-and-drop without being asked. That told me more than any rating.</p></div><div class="lesson-t"><span class="lbl">Takeaway</span><p>Unprompted behavior beats stated preference.</p></div></div></div>
+</div>
+</div>
+</section>
+</main>
+
+</div>
+<footer aria-label="Contact" style="background: #E8EFF9; padding: 32px 24px 36px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+<p style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 24px; line-height: 1.2; color: #1E2A44">Let's connect!</p>
+<div style="display: flex; gap: 12px">
+<a href="mailto:elizabeth.langager@gmail.com" aria-label="Email Elizabeth" class="icobtn" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; color: #1E2A44; border: 1px solid #C9D5EA; box-sizing: border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></a>
+<a href="https://linkedin.com/in/elangager" target="_blank" rel="noopener" aria-label="Elizabeth on LinkedIn" class="icobtn" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; color: #1E2A44; border: 1px solid #C9D5EA; box-sizing: border-box"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a>
+</div>
+</div>
+</footer>
+<dc-import name="Chat" hint-size="0,0"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7000}}'>
+class Component extends DCLogic {
+renderVals() {
+const p = this.state.pos == null ? 50 : this.state.pos;
+return {
+pos: p,
+posPct: p + '%',
+clipR: (100 - p) + '%',
+onSlide: (e) => this.setState({ pos: parseFloat(e.target.value) })
+};
+}
+}
+</script>
+</body>
+</html>
