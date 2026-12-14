@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#F0F2F9"><style>html{background-color:#F0F2F9}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elizabeth Langager, Home</title>
 <script src="./support.js"></script>
@@ -59,7 +60,7 @@ input{font-size:16px !important}
 .pillrow{flex-wrap:nowrap !important;overflow-x:auto;justify-content:flex-start !important;margin:0 -24px;padding:2px 24px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
 .pillrow::-webkit-scrollbar{display:none}
 .pillrow .pill{flex:0 0 auto;white-space:nowrap;padding:5px 12px !important;font-size:14px !important;min-height:34px !important}
-.wgrid{display:flex !important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px !important;margin:0 -24px;padding:2px 24px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.wgrid{display:flex !important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;gap:12px !important;margin:0 -24px;padding:2px 24px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .wgrid::-webkit-scrollbar{display:none}
 .wgrid .card{flex:0 0 74% !important;scroll-snap-align:start;gap:10px !important;padding:12px !important}
 .wgrid .card > div:first-child{aspect-ratio:16 / 7 !important}
@@ -258,7 +259,7 @@ input{font-size:16px !important}
 
 <sc-if value="{{ item.isNext }}" hint-placeholder-val="{{ false }}">
 <div style="background: #FFFFFF; border: 1px solid #C9D5EA; border-radius: 20px 20px 20px 5px; padding: 14px 24px; max-width: 700px; width: fit-content">
-<p style="margin: 0">Elizabeth is in her dream job right now and would only consider leaving for the right opportunity. She's open to Staff or Senior Product Design roles, depending on the role, and is based in DC. Remote roles or roles with some travel work well.</p>
+<p style="margin: 0">Elizabeth is in her dream job right now and would only consider leaving for the right opportunity. So if she applied for a role at your company, that should tell you something. She's open to Staff or Senior Product Design roles, depending on the role, and is based in DC. Remote roles or roles with some travel work well.</p>
 <p style="margin: 0; margin-top: 12px">She's looking for interesting, challenging problems to solve. The people matter most to her: she likes to surround herself with teammates who aren't afraid to ask "why not?" and who push the bar of creativity.</p>
 </div>
 </sc-if>
@@ -353,7 +354,7 @@ input{font-size:16px !important}
 <p style="margin: 0; font-size: 16px; color: #33405C">Enter the password from my application or email to read <strong>{{ modalProject }}</strong>.</p>
 <form onSubmit="{{ submitPw }}" style="width: 100%; display: flex; flex-direction: column; gap: 12px; margin-top: 4px">
 <label for="pw-input" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Password</label>
-<input id="pw-input" type="password" value="{{ pw }}" onInput="{{ onPw }}" placeholder="Password" autocomplete="off" style="width: 100%; box-sizing: border-box; border: 1px solid #B7C5DE; border-radius: 999px; padding: 12px 22px; font-family: inherit; font-size: 16px; text-align: center; color: #1E2A44; background: #FFFFFF; min-height: 48px">
+<div style="position: relative; width: 100%"><input id="pw-input" type="{{ pwType }}" value="{{ pw }}" onInput="{{ onPw }}" placeholder="Password" autocomplete="off" style="width: 100%; box-sizing: border-box; border: 1px solid #B7C5DE; border-radius: 999px; padding: 12px 72px; font-family: inherit; font-size: 16px; text-align: center; color: #1E2A44; background: #FFFFFF; min-height: 48px"><button type="button" onClick="{{ togglePw }}" aria-controls="pw-input" aria-pressed="{{ showPw }}" aria-label="{{ pwToggleLabel }}" style="position: absolute; right: 6px; top: 50%; transform: translateY(-50%); cursor: pointer; background: transparent; border: 0; border-radius: 999px; padding: 8px 14px; min-height: 40px; font-family: inherit; font-size: 14px; font-weight: 600; color: #3C5A8C">{{ pwToggle }}</button></div>
 <sc-if value="{{ hasPwError }}" hint-placeholder-val="{{ false }}">
 <p role="alert" style="margin: 0; font-size: 15px; color: #8A3F68">{{ pwError }}</p>
 </sc-if>
@@ -498,7 +499,7 @@ this.setState({ modal: title, pw: '', pwError: '' });
 }
 async checkPw(pw) {
 try {
-const V = {"s": "XzMNDm+Wsa8C5Z6BSXRyGQ==", "i": "T3M8Ycjv2+hJ1hWM", "c": "z5CUV1PNXPoXi5134kyNmugZ"};
+const V = {"s": "ImVVBju4foD5ydQfH8bQjw==", "i": "FXxIkzv3XrZmmRWH", "c": "/VzqWaOlFxmXrGKbLVAWxNc6"};
 const b = (x) => Uint8Array.from(atob(x), (c) => c.charCodeAt(0));
 const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
 const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b(V.s), iterations: 250000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
@@ -598,6 +599,11 @@ pw: this.state.pw ?? '',
 pwError: this.state.pwError ?? '',
 hasPwError: !!this.state.pwError,
 onPw: (e) => this.setState({ pw: e.target.value, pwError: '' }),
+pwType: this.state.showPw ? 'text' : 'password',
+showPw: this.state.showPw ? 'true' : 'false',
+pwToggle: this.state.showPw ? 'Hide' : 'Show',
+pwToggleLabel: this.state.showPw ? 'Hide password' : 'Show password',
+togglePw: () => this.setState({ showPw: !this.state.showPw }),
 submitPw: (e) => { e.preventDefault(); this.unlock(); },
 closeModal: () => this.setState({ modal: null, pw: '', pwError: '' }),
 stop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
