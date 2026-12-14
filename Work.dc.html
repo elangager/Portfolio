@@ -32,6 +32,11 @@ button{font-family:inherit}
 .navchk{position:absolute;opacity:0;width:44px;height:44px;right:0;margin:0}
 .navchk:focus-visible + .burger{outline:2px solid #3C5A8C;outline-offset:2px}
 @media (max-width:780px){
+.pwov{align-items:flex-start !important;overflow-y:auto;padding:16px 16px 0 !important;bottom:-240px !important;padding-bottom:260px !important}
+.pwbox{padding:28px 22px 22px !important;gap:12px !important;margin-top:4vh}
+.pwbox h2{font-size:24px !important}
+}
+@media (max-width:780px){
 .nav{grid-template-columns:1fr auto !important;gap:4px 12px !important}
 .burger{display:inline-flex !important}
 .nav{row-gap:0 !important;position:relative}
@@ -70,10 +75,29 @@ input{font-size:16px !important}
 .cards .card p{font-size:16px !important}
 }
 @media (prefers-reduced-motion: reduce){.ani{display:none !important}.rm{display:block !important}}
+
+@media (max-width:780px){
+html,body{overflow-x:hidden}
+.pgc{padding-top:16px !important;overflow-x:clip}
+.cshdr{gap:4px !important}
+.figs2,.figs3{grid-template-columns:1fr !important}
+.tbl{min-width:0 !important}
+.fig img,.fig video{max-width:100%}
+}
+@media (max-width:640px){
+.tbl.stack thead{display:none}
+.tbl.stack,.tbl.stack tbody{display:block}
+.tbl.stack tr{display:block;padding:14px 18px;border-top:1px solid #DCE5F3}
+.tbl.stack tr:first-child{border-top:0}
+.tbl.stack td{display:block;border:0 !important;padding:2px 0 !important}
+.tbl.stack td:first-child{font-weight:600;padding-bottom:4px !important}
+.tbl.stack td[data-label]::before{content:attr(data-label);display:block;margin-top:8px;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#3C5A8C}
+}
 </style>
+<style>@media (max-width:780px){.pgc>header{gap:24px !important}.pgc{gap:24px !important}}</style>
 </helmet>
 <div style="background-color: #FFFFFF; background-image: radial-gradient(ellipse 60% 55% at 50% 12%, #E8EFF9 0%, rgba(250,239,245,0.65) 50%, rgba(255,255,255,0) 100%); color: #1E2A44; font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; line-height: 1.55; min-height: 100%">
-<div style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 112px; display: flex; flex-direction: column; gap: 40px">
+<div class="pgc" style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 112px; display: flex; flex-direction: column; gap: 40px">
 
 <!-- HEADER CARD -->
 <header style="display: flex; flex-direction: column; gap: 56px">
@@ -109,7 +133,7 @@ input{font-size:16px !important}
 <div style="flex: 1 1 320px; min-width: 0; aspect-ratio: 4 / 3; background: transparent; padding: 0; box-sizing: border-box; border-radius: 16px; overflow: hidden"><img class="ani" src="assets/4552e04ea3a9c67d0601355fd2ccb65c.webp" alt="Hand-drawn animation of a widget being dragged from the sidebar onto a flow canvas" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: contain"><img class="rm" src="assets/49be61e0858abd5c1609123df92e1012.webp" alt="Hand-drawn animation of a widget being dragged from the sidebar onto a flow canvas" loading="lazy" decoding="async" style="display: none; width: 100%; height: 100%; object-fit: contain"></div>
 <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.2">Studio, at scale</h2>
-<p style="margin: 0; font-size: 17px; color: #33405C">Redesigning how teams build and ship messaging workflows.</p>
+<p style="margin: 0; font-size: 17px; color: #33405C">Redesigning how teams build and ship workflows.</p>
 <div style="margin-top: 4px; display: flex; flex-wrap: wrap; gap: 8px"><span style="display: inline-flex; align-items: center; background: #1E2A44; color: #FFFFFF; border-radius: 999px; padding: 4px 14px; font-size: 14px; line-height: 1.4">Workflow builder</span><span style="display: inline-flex; align-items: center; background: #1E2A44; color: #FFFFFF; border-radius: 999px; padding: 4px 14px; font-size: 14px; line-height: 1.4">Developer experience</span></div>
 </div>
 </a>
@@ -150,8 +174,8 @@ input{font-size:16px !important}
 
 <!-- PASSWORD MODAL -->
 <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
-<div onClick="{{ closeModal }}" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(30,42,68,0.45); display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box">
-<div role="dialog" aria-modal="true" aria-labelledby="pw-title" onClick="{{ stop }}" style="position: relative; width: 100%; max-width: 440px; background: #FFFFFF; border-radius: 28px; padding: 36px 32px 28px; box-sizing: border-box; box-shadow: 0 24px 60px rgba(30,42,68,0.25); display: flex; flex-direction: column; gap: 16px; text-align: center; align-items: center">
+<div class="pwov" onClick="{{ closeModal }}" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(30,42,68,0.45); display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box">
+<div role="dialog" aria-modal="true" aria-labelledby="pw-title" onClick="{{ stop }}" class="pwbox" style="position: relative; width: 100%; max-width: 440px; background: #FFFFFF; border-radius: 28px; padding: 36px 32px 28px; box-sizing: border-box; box-shadow: 0 24px 60px rgba(30,42,68,0.25); display: flex; flex-direction: column; gap: 16px; text-align: center; align-items: center">
 <button type="button" onClick="{{ closeModal }}" aria-label="Close" style="position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; font-size: 26px; line-height: 1; color: #4A566E">×</button>
 <div aria-hidden="true" style="width: 56px; height: 56px; border-radius: 50%; background: #E8EFF9; display: flex; align-items: center; justify-content: center; color: #3C5A8C">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
@@ -186,19 +210,43 @@ input{font-size:16px !important}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
 class Component extends DCLogic {
+goPage(title) {
+const map = { 'Studio, at scale': 'Studio.dc.html', 'Email templates, code or canvas': 'Email.dc.html', 'Design reviews, rebuilt': 'Sandbox.dc.html', 'Push, API first': 'Push.dc.html', 'Apple Messages, by invitation': 'AMB.dc.html' };
+const f = map[title];
+if (f && typeof document !== 'undefined') { const a = document.createElement('a'); a.href = f; a.style.display = 'none'; document.body.appendChild(a); a.click(); a.remove(); return true; }
+return false;
+}
+isUnlocked() {
+if (this.state.unlocked) return true;
+try { return !!window.sessionStorage.getItem('el-pw'); } catch (e) { return false; }
+}
 openProject(title) {
-if (this.state.unlocked) {
+if (this.isUnlocked()) {
+if (this.goPage(title)) return;
 this.setState({ noteText: title });
 } else {
 this.setState({ modal: title, pw: '', pwError: '' });
 }
 }
-unlock() {
+async checkPw(pw) {
+try {
+const V = {"s": "XzMNDm+Wsa8C5Z6BSXRyGQ==", "i": "T3M8Ycjv2+hJ1hWM", "c": "z5CUV1PNXPoXi5134kyNmugZ"};
+const b = (x) => Uint8Array.from(atob(x), (c) => c.charCodeAt(0));
+const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b(V.s), iterations: 250000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b(V.i) }, key, b(V.c));
+return true;
+} catch (e) { return false; }
+}
+async unlock() {
 const pw = (this.state.pw || '').trim().toLowerCase();
-if (pw !== 'hello') {
+const ok = pw ? await this.checkPw(pw) : false;
+if (!ok) {
 this.setState({ pwError: "That didn't work. Try again, or request access." });
 return;
 }
+try { window.sessionStorage.setItem('el-unlocked', '1'); window.sessionStorage.setItem('el-pw', pw); } catch (e) {}
+if (this.goPage(this.state.modal)) { this.setState({ unlocked: true }); return; }
 this.setState({ unlocked: true, noteText: this.state.modal || 'Your case study', modal: null, pw: '', pwError: '' });
 }
 componentDidUpdate() {
@@ -215,7 +263,7 @@ if (ev.key === 'Escape') this.setState({ lightbox: false, modal: null });
 renderVals() {
 const go = (t) => (e) => { if (e && e.preventDefault) e.preventDefault(); this.openProject(t); };
 return {
-locked: !this.state.unlocked,
+locked: !this.isUnlocked(),
 noteOpen: !!this.state.unlocked && !!this.state.noteText,
 noteText: this.state.noteText || '',
 isStudio: this.state.noteText === 'Studio, at scale',

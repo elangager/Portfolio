@@ -30,6 +30,11 @@ button{font-family:inherit}
 .navchk{position:absolute;opacity:0;width:44px;height:44px;right:0;margin:0}
 .navchk:focus-visible + .burger{outline:2px solid #3C5A8C;outline-offset:2px}
 @media (max-width:780px){
+.pwov{align-items:flex-start !important;overflow-y:auto;padding:16px 16px 0 !important;bottom:-240px !important;padding-bottom:260px !important}
+.pwbox{padding:28px 22px 22px !important;gap:12px !important;margin-top:4vh}
+.pwbox h2{font-size:24px !important}
+}
+@media (max-width:780px){
 .nav{grid-template-columns:1fr auto !important;gap:4px 12px !important}
 .burger{display:inline-flex !important}
 .nav{row-gap:0 !important;position:relative}
@@ -69,6 +74,7 @@ input{font-size:16px !important}
 @media (max-width:960px){.hbr{display:none}}
 @media (prefers-reduced-motion: reduce){.ani{display:none !important}.rm{display:block !important}}
 </style>
+<style>.hshort{display:none}@media (max-width:640px){.hlong{display:none}.hshort{display:inline}}</style>
 </helmet>
 <div style="background-color: #FFFFFF; background-image: radial-gradient(ellipse 60% 55% at 50% 12%, #E8EFF9 0%, rgba(250,239,245,0.65) 50%, rgba(255,255,255,0) 100%); color: #1E2A44; font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; line-height: 1.55; min-height: 100%">
 <div style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 80px; display: flex; flex-direction: column; gap: 40px">
@@ -94,7 +100,7 @@ input{font-size:16px !important}
 <div style="position: relative; flex: 0 0 auto; width: {{ avatar }}; height: {{ avatar }}; border-radius: 50%; overflow: hidden; background: #FFFFFF; transition: width .35s ease, height .35s ease">
 <img src="assets/8701909519d0e98d9e3177ff4f856ab6.jpg" alt="Elizabeth Langager" style="display: block; width: 100%; height: 100%; object-fit: cover">
 </div>
-<h1 class="hero-h1" style="margin: {{ h1Margin }}; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: {{ h1Size }}; line-height: 1.35; flex: 1 1 0; min-width: 0; width: 100%; transition: font-size .35s ease; letter-spacing: -0.005em; color: #1E2A44; text-wrap: balance"><span style="display: block">Hi, I'm Elizabeth! I'm a staff product designer who turns complex problems <br class="hbr">into clear experiences, then prototypes them in real code.<span style="display: {{ qDisplay }}; margin-top: 8px; color: rgb(60, 90, 140); letter-spacing: -0.005em">What would you like to explore?</span></span></h1>
+<h1 class="hero-h1" style="margin: {{ h1Margin }}; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: {{ h1Size }}; line-height: 1.35; flex: 1 1 0; min-width: 0; width: 100%; transition: font-size .35s ease; letter-spacing: -0.005em; color: #1E2A44; text-wrap: balance"><span style="display: block"><span class="hlong">Hi, I'm Elizabeth! I'm a staff product designer who turns complex problems <br class="hbr">into clear experiences, then prototypes them in real code.</span><span class="hshort">Hi, I'm Elizabeth, a staff product designer who makes complex problems clear and prototypes in code.</span><span style="display: {{ qDisplay }}; margin-top: 8px; color: rgb(60, 90, 140); letter-spacing: -0.005em">What would you like to explore?</span></span></h1>
 </div>
 </header>
 
@@ -295,7 +301,7 @@ input{font-size:16px !important}
 
 <sc-if value="{{ item.hasFollow }}" hint-placeholder-val="{{ false }}">
 <div class="fol" style="margin-left: 54px">
-<button type="button" class="pill" onClick="{{ item.followPick }}" style="cursor: pointer; display: inline-flex; align-items: center; gap: 10px; background: #E8EFF9; color: #1E2A44; border: 1px solid #C9D5EA; border-radius: 999px; padding: 11px 22px; font-family: inherit; font-size: 16px; font-style: italic; min-height: 44px; box-sizing: border-box"><span aria-hidden="true" style="color: #3C5A8C; font-style: normal">↳</span>{{ item.followLabel }}</button>
+<button type="button" class="pill" onClick="{{ item.followPick }}" style="cursor: pointer; display: inline-flex; align-items: center; gap: 10px; background: #E8EFF9; color: #1E2A44; border: 1px solid #C9D5EA; border-radius: 999px; padding: 11px 22px; font-family: inherit; font-size: 16px; font-style: italic; min-height: 44px; box-sizing: border-box; text-align: left"><span aria-hidden="true" style="color: #3C5A8C; font-style: normal">↳</span>{{ item.followLabel }}</button>
 </div>
 </sc-if>
 
@@ -337,8 +343,8 @@ input{font-size:16px !important}
 
 <!-- PASSWORD MODAL -->
 <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
-<div onClick="{{ closeModal }}" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(30,42,68,0.45); display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box">
-<div role="dialog" aria-modal="true" aria-labelledby="pw-title" onClick="{{ stop }}" style="position: relative; width: 100%; max-width: 440px; background: #FFFFFF; border-radius: 28px; padding: 36px 32px 28px; box-sizing: border-box; box-shadow: 0 24px 60px rgba(30,42,68,0.25); display: flex; flex-direction: column; gap: 16px; text-align: center; align-items: center">
+<div class="pwov" onClick="{{ closeModal }}" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(30,42,68,0.45); display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box">
+<div role="dialog" aria-modal="true" aria-labelledby="pw-title" onClick="{{ stop }}" class="pwbox" style="position: relative; width: 100%; max-width: 440px; background: #FFFFFF; border-radius: 28px; padding: 36px 32px 28px; box-sizing: border-box; box-shadow: 0 24px 60px rgba(30,42,68,0.25); display: flex; flex-direction: column; gap: 16px; text-align: center; align-items: center">
 <button type="button" onClick="{{ closeModal }}" aria-label="Close" style="position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; font-size: 26px; line-height: 1; color: #4A566E">×</button>
 <div aria-hidden="true" style="width: 56px; height: 56px; border-radius: 50%; background: #E8EFF9; display: flex; align-items: center; justify-content: center; color: #3C5A8C">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
@@ -471,20 +477,44 @@ const cur = this.state.msgs ?? [];
 this.setState({ msgs: cur.concat([bot]) });
 }, 450);
 }
+goPage(title) {
+const map = { 'Studio, at scale': 'Studio.dc.html', 'Email templates, code or canvas': 'Email.dc.html', 'Design reviews, rebuilt': 'Sandbox.dc.html', 'Push, API first': 'Push.dc.html', 'Apple Messages, by invitation': 'AMB.dc.html' };
+const f = map[title];
+if (f && typeof document !== 'undefined') { const a = document.createElement('a'); a.href = f; a.style.display = 'none'; document.body.appendChild(a); a.click(); a.remove(); return true; }
+return false;
+}
+isUnlocked() {
+if (this.state.unlocked) return true;
+try { return !!window.sessionStorage.getItem('el-pw'); } catch (e) { return false; }
+}
 openProject(title) {
-if (this.state.unlocked) {
+if (this.isUnlocked()) {
+if (this.goPage(title)) return;
 const msgs = (this.state.msgs ?? this.seed()).concat([{ role: 'bot', topic: 'project', project: title }]);
 this.setState({ msgs: msgs });
 } else {
 this.setState({ modal: title, pw: '', pwError: '' });
 }
 }
-unlock() {
+async checkPw(pw) {
+try {
+const V = {"s": "XzMNDm+Wsa8C5Z6BSXRyGQ==", "i": "T3M8Ycjv2+hJ1hWM", "c": "z5CUV1PNXPoXi5134kyNmugZ"};
+const b = (x) => Uint8Array.from(atob(x), (c) => c.charCodeAt(0));
+const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b(V.s), iterations: 250000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b(V.i) }, key, b(V.c));
+return true;
+} catch (e) { return false; }
+}
+async unlock() {
 const pw = (this.state.pw || '').trim().toLowerCase();
-if (pw !== 'hello') {
+const ok = pw ? await this.checkPw(pw) : false;
+if (!ok) {
 this.setState({ pwError: "That didn't work. Try again, or request access." });
 return;
 }
+try { window.sessionStorage.setItem('el-unlocked', '1'); window.sessionStorage.setItem('el-pw', pw); } catch (e) {}
+if (this.goPage(this.state.modal)) { this.setState({ unlocked: true }); return; }
 const msgs = (this.state.msgs ?? this.seed()).concat([{ role: 'bot', topic: 'project', project: this.state.modal || 'your case study' }]);
 this.setState({ unlocked: true, modal: null, pw: '', pwError: '', msgs: msgs });
 }
@@ -540,7 +570,7 @@ pPush: m.project === 'Push, API first',
 pAmb: m.project === 'Apple Messages, by invitation',
 pReady: ['Studio, at scale','Email templates, code or canvas','Design reviews, rebuilt','Push, API first','Apple Messages, by invitation'].indexOf(m.project) >= 0,
 pSoon: m.topic === 'project' && ['Studio, at scale','Email templates, code or canvas','Design reviews, rebuilt','Push, API first','Apple Messages, by invitation'].indexOf(m.project) < 0,
-locked: !this.state.unlocked,
+locked: !this.isUnlocked(),
 back: () => this.ask('work', 'Back to work'),
 openStudio: (e) => { if (e && e.preventDefault) e.preventDefault(); this.openProject('Studio, at scale'); },
 openEmail: (e) => { if (e && e.preventDefault) e.preventDefault(); this.openProject('Email templates, code or canvas'); },

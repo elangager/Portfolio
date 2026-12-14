@@ -64,10 +64,29 @@ input{font-size:16px !important}
 }
 @media (max-width:440px){.brandname{display:none !important}}
 
+
+@media (max-width:780px){
+html,body{overflow-x:hidden}
+.pgc{padding-top:16px !important;overflow-x:clip}
+.cshdr{gap:4px !important}
+.figs2,.figs3{grid-template-columns:1fr !important}
+.tbl{min-width:0 !important}
+.fig img,.fig video{max-width:100%}
+}
+@media (max-width:640px){
+.tbl.stack thead{display:none}
+.tbl.stack,.tbl.stack tbody{display:block}
+.tbl.stack tr{display:block;padding:14px 18px;border-top:1px solid #DCE5F3}
+.tbl.stack tr:first-child{border-top:0}
+.tbl.stack td{display:block;border:0 !important;padding:2px 0 !important}
+.tbl.stack td:first-child{font-weight:600;padding-bottom:4px !important}
+.tbl.stack td[data-label]::before{content:attr(data-label);display:block;margin-top:8px;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#3C5A8C}
+}
 </style>
+<style>@media (max-width:780px){.pgc>header{gap:24px !important}.pgc{gap:24px !important}.ab-photo{width:100% !important;max-width:100% !important;aspect-ratio:3 / 2 !important;border-radius:20px !important}.ab-photo img{object-position:50% 35%}}</style>
 </helmet>
 <div style="background-color: #FFFFFF; background-image: radial-gradient(ellipse 60% 55% at 50% 12%, #E8EFF9 0%, rgba(250,239,245,0.65) 50%, rgba(255,255,255,0) 100%); color: #1E2A44; font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; line-height: 1.55; min-height: 100%">
-<div style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 112px; display: flex; flex-direction: column; gap: 40px">
+<div class="pgc" style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 112px; display: flex; flex-direction: column; gap: 40px">
 
 <!-- HEADER CARD -->
 <header style="display: flex; flex-direction: column; gap: 56px">
