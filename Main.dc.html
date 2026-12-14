@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="theme-color" content="#F0F2F9"><style>html{background-color:#F0F2F9}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Elizabeth Langager, Home</title>
+<title>Elizabeth Langager · Staff Product Designer</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -32,7 +32,8 @@ button{font-family:inherit}
 .navchk:focus-visible + .burger{outline:2px solid #3C5A8C;outline-offset:2px}
 @media (max-width:780px){
 .pwov{align-items:flex-start !important;overflow-y:auto;padding:16px 16px 0 !important;bottom:-240px !important;padding-bottom:260px !important}
-.pwbox{padding:28px 22px 22px !important;gap:12px !important;margin-top:4vh}
+.pwbox{padding:22px 20px 18px !important;gap:12px !important;margin-top:0}
+.pwbox .pwlock{width:44px !important;height:44px !important}
 .pwbox h2{font-size:24px !important}
 }
 @media (max-width:780px){
@@ -74,10 +75,11 @@ input{font-size:16px !important}
 
 @media (max-width:960px){.hbr{display:none}}
 @media (prefers-reduced-motion: reduce){.ani{display:none !important}.rm{display:block !important}}
+.pweye .ec{display:none}.pweye[aria-pressed="true"] .eo{display:none}.pweye[aria-pressed="true"] .ec{display:block}.pweye:hover{background:#E8EFF9 !important}
 </style>
 <style>.hshort{display:none}@media (max-width:640px){.hlong{display:none}.hshort{display:inline}}</style>
 </helmet>
-<div style="background-color: #FFFFFF; background-image: radial-gradient(ellipse 60% 55% at 50% 12%, #E8EFF9 0%, rgba(250,239,245,0.65) 50%, rgba(255,255,255,0) 100%); color: #1E2A44; font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; line-height: 1.55; min-height: 100%">
+<div style="background-color: #FFFFFF; background-image: linear-gradient(180deg, #F0F2F9 0px, rgba(240,242,249,0) 180px), radial-gradient(ellipse 60% 55% at 50% 12%, #E8EFF9 0%, rgba(250,239,245,0.65) 50%, rgba(255,255,255,0) 100%); color: #1E2A44; font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; line-height: 1.55; min-height: 100%">
 <div style="max-width: 1120px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 80px; display: flex; flex-direction: column; gap: 40px">
 
 <!-- HEADER CARD -->
@@ -347,14 +349,13 @@ input{font-size:16px !important}
 <div class="pwov" onClick="{{ closeModal }}" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(30,42,68,0.45); display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box">
 <div role="dialog" aria-modal="true" aria-labelledby="pw-title" onClick="{{ stop }}" class="pwbox" style="position: relative; width: 100%; max-width: 440px; background: #FFFFFF; border-radius: 28px; padding: 36px 32px 28px; box-sizing: border-box; box-shadow: 0 24px 60px rgba(30,42,68,0.25); display: flex; flex-direction: column; gap: 16px; text-align: center; align-items: center">
 <button type="button" onClick="{{ closeModal }}" aria-label="Close" style="position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; font-size: 26px; line-height: 1; color: #4A566E">×</button>
-<div aria-hidden="true" style="width: 56px; height: 56px; border-radius: 50%; background: #E8EFF9; display: flex; align-items: center; justify-content: center; color: #3C5A8C">
+<div aria-hidden="true" class="pwlock" style="width: 56px; height: 56px; border-radius: 50%; background: #E8EFF9; display: flex; align-items: center; justify-content: center; color: #3C5A8C">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
 </div>
 <h2 id="pw-title" style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 28px; color: #1E2A44">This case study is private</h2>
-<p style="margin: 0; font-size: 16px; color: #33405C">Enter the password from my application or email to read <strong>{{ modalProject }}</strong>.</p>
 <form onSubmit="{{ submitPw }}" style="width: 100%; display: flex; flex-direction: column; gap: 12px; margin-top: 4px">
 <label for="pw-input" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Password</label>
-<div style="position: relative; width: 100%"><input id="pw-input" type="{{ pwType }}" value="{{ pw }}" onInput="{{ onPw }}" placeholder="Password" autocomplete="off" style="width: 100%; box-sizing: border-box; border: 1px solid #B7C5DE; border-radius: 999px; padding: 12px 72px; font-family: inherit; font-size: 16px; text-align: center; color: #1E2A44; background: #FFFFFF; min-height: 48px"><button type="button" onClick="{{ togglePw }}" aria-controls="pw-input" aria-pressed="{{ showPw }}" aria-label="{{ pwToggleLabel }}" style="position: absolute; right: 6px; top: 50%; transform: translateY(-50%); cursor: pointer; background: transparent; border: 0; border-radius: 999px; padding: 8px 14px; min-height: 40px; font-family: inherit; font-size: 14px; font-weight: 600; color: #3C5A8C">{{ pwToggle }}</button></div>
+<div style="position: relative; width: 100%"><input id="pw-input" type="{{ pwType }}" value="{{ pw }}" onInput="{{ onPw }}" placeholder="Password" autocomplete="off" style="width: 100%; box-sizing: border-box; border: 1px solid #B7C5DE; border-radius: 999px; padding: 12px 52px; font-family: inherit; font-size: 16px; text-align: center; color: #1E2A44; background: #FFFFFF; min-height: 48px"><button type="button" onClick="{{ togglePw }}" aria-controls="pw-input" aria-pressed="{{ showPw }}" aria-label="{{ pwToggleLabel }}" class="pweye" style="position: absolute; right: 6px; top: 50%; transform: translateY(-50%); cursor: pointer; background: transparent; border: 0; border-radius: 50%; padding: 0; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; color: #3C5A8C"><svg class="eo" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="ec" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-2.9 3.8"></path><path d="M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path><path d="M3 3l18 18"></path></svg></button></div>
 <sc-if value="{{ hasPwError }}" hint-placeholder-val="{{ false }}">
 <p role="alert" style="margin: 0; font-size: 15px; color: #8A3F68">{{ pwError }}</p>
 </sc-if>
