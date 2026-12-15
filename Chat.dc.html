@@ -35,7 +35,7 @@ body{margin:0;background:transparent}
 </sc-if>
 <sc-if value="{{ m.isBot }}" hint-placeholder-val="{{ false }}">
 <div style="align-self: flex-start; background: #F4F7FC; border-radius: 16px 16px 16px 4px; padding: 10px 14px; max-width: 92%; font-size: 15px; display: flex; flex-direction: column; gap: 8px">
-<sc-for list="{{ m.paras }}" as="p" hint-placeholder-count="1"><p style="margin: 0">{{ p.t }}</p></sc-for>
+<sc-for list="{{ m.paras }}" as="p" hint-placeholder-count="1"><p style="margin: 0"><sc-for list="{{ p.s }}" as="g" hint-placeholder-count="1"><sc-if value="{{ g.b }}" hint-placeholder-val="{{ false }}"><strong style="font-weight: 600">{{ g.t }}</strong></sc-if><sc-if value="{{ g.n }}" hint-placeholder-val="{{ true }}"><span>{{ g.t }}</span></sc-if></sc-for></p></sc-for>
 <sc-for list="{{ m.links }}" as="l" hint-placeholder-count="0"><a href="{{ l.href }}" style="color: #3C5A8C; font-weight: 600">{{ l.label }}</a></sc-for>
 </div>
 <sc-if value="{{ m.hasFollow }}" hint-placeholder-val="{{ false }}">
@@ -79,7 +79,7 @@ const QA = [
 { re: /(password|unlock|request access|locked)/, f: 'contact', a: "Elizabeth's case studies are password protected. To request access, email her at elizabeth.langager@gmail.com and she'll get back to you." },
 { re: /(\bcode\b|coding|programm|html|css|react|front.?end|technical)/, f: 'tools', a: "Elizabeth prototypes in working code, using Claude Code to build full prototypes. She also built an internal sandbox toolbar for Claude Code prototypes that more than 60 designers now use. Engineers she works with have praised her technical depth." },
 { re: /(\bai\b|artificial|llm|generative|claude)/, f: 'tools', a: "Elizabeth uses AI throughout her work. She iterates quickly in Claude Design, builds full prototypes in Claude Code, and created an internal toolbar that adds comments, tagging, Claude edits, Jira tickets, and status tracking to prototype reviews." },
-{ k: 'loc', re: /(where .*(based|live|located)|location|relocat|remote|hybrid|on.?site|in.?office|commute)/, f: 'next', a: "Elizabeth is based in DC and is open to remote roles or roles with some travel." },
+{ k: 'loc', re: /(where .*(based|live|located)|location|relocat|remote|hybrid|on.?site|in.?office|commute)/, f: 'next', a: "Elizabeth is based in Washington, DC, and is open to **remote roles** or **roles with some travel**." },
 { k: 'edu', re: /(college|universit|school|degree|educat|\bmajor|\bstud(y|ied)|graduat|virginia tech|alma mater|certif)/, f: 'resume', a: "Elizabeth earned a BS in Business Information Technology from Virginia Tech (2013 to 2017) and graduated Magna Cum Laude. She is also a Salesforce Certified UX Designer (February 2022)." },
 { k: 'prev', re: /(deloitte|last (job|role)|where (did|has) (she|elizabeth) work|previous (job|role|compan|employ)|before twilio|prior (job|role|experience)|work history|career history|past jobs)/, f: 'impact', a: "Before Twilio, Elizabeth spent five years at Deloitte. She started as a Consultant (2017 to 2019), then became a Senior UX Designer at Deloitte Digital (2019 to 2022), where she led discovery and design for a tablet application redesign and designed Salesforce and ServiceNow applications." },
 { k: 'cur', re: /(where (does|do|is) (she|elizabeth|her)\b.*\b(work|employ|job)|who (does|do) (she|elizabeth) work for|current (employer|company|job|title)|which company|what company|job title|works? (at|for))/, f: 'impact', a: "Elizabeth works at Twilio as a Staff Product Designer. She owns design for Messaging, Twilio's most-used product, and leads design for new channels, APIs, and builder tools." },
@@ -121,7 +121,7 @@ process: { p: ["Elizabeth turns ambiguous problems into clear experiences. She u
 tools: { p: ["Elizabeth designs in Figma and prototypes in working code, using Claude Design to iterate and Claude Code for full prototypes. She validates with UserTesting, organizes research in Marvin, and tracks work in Jira and Airtable."] },
 working: { p: ["Colleagues say Elizabeth brings \"clarity and momentum to everything she touches.\"", "Engineers consistently praise her work, with one calling her \"one of the best designers I've had a chance to work with at Twilio.\""] },
 impact: { p: ["Elizabeth owns design for Messaging, live in the new console for 700K+ accounts, and designed most of the migration's roughly 125 screens.", "She built a pattern tracker and a sandbox toolbar for Claude Code prototypes that 60+ designers use, and mentors junior designers."] },
-next: { p: ["Elizabeth is in her dream job right now and would only consider leaving for the right opportunity. So if she applied for a role at your company, that should tell you something. She's open to Staff or Senior Product Design roles, is based in DC, and is open to remote roles or some travel.", "She wants interesting, challenging problems and teammates who ask \"why not?\" and push creativity."] },
+next: { p: ["Elizabeth is in her dream job right now and would only consider leaving for the right opportunity, so if she applied for a role at your company, that says a lot! She's open to **Staff or Senior Product Design roles** and is based in Washington, DC. **Remote roles** and **roles with some travel** are both on the table.", "She wants interesting, challenging problems and teammates who ask \"why not?\" and push creativity."] },
 contact: { p: ["Elizabeth would love to hear from you."], l: [{ label: EM, href: 'mailto:' + EM }, { label: 'LinkedIn', href: 'https://linkedin.com/in/elangager' }, { label: '(571) 216-5659', href: 'tel:+15712165659' }] },
 fallback: { p: ["That's a great question, and I don't have an answer for it here. Elizabeth would be glad to answer it herself.", "In the meantime, I can tell you about her work, her process, or what it's like to work with her."], l: [{ label: 'Email Elizabeth', href: 'mailto:' + EM }, { label: 'LinkedIn', href: 'https://linkedin.com/in/elangager' }] }
 };
@@ -173,12 +173,13 @@ const el = typeof document !== 'undefined' ? document.getElementById('cw-scroll'
 if (el) el.scrollTop = el.scrollHeight;
 }
 renderVals() {
+const segs = (t) => String(t || '').split('**').map((x, i) => ({ t: x, b: i % 2 === 1, n: i % 2 === 0 })).filter((g) => g.t);
 const msgs = this.state.msgs ?? [];
 const items = msgs.map((m) => ({
 isUser: m.role === 'user',
 isBot: m.role === 'bot',
 text: m.text,
-paras: m.paras || [],
+paras: (m.paras || []).map((p) => ({ s: segs(p.t) })),
 links: m.links || [],
 hasFollow: !!(m.follow && LABELS[m.follow]),
 followLabel: m.follow ? (LABELS[m.follow] || '') : '',

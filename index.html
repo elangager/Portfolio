@@ -153,7 +153,7 @@ input{font-size:16px !important}
 
 <sc-if value="{{ item.isQA }}" hint-placeholder-val="{{ false }}">
 <div style="background: #FFFFFF; border: 1px solid #C9D5EA; border-radius: 20px 20px 20px 5px; padding: 14px 24px; max-width: 700px; width: fit-content">
-<p style="margin: 0">{{ item.text }}</p>
+<p style="margin: 0"><sc-for list="{{ item.qaSegs }}" as="g" hint-placeholder-count="1"><sc-if value="{{ g.b }}" hint-placeholder-val="{{ false }}"><strong style="font-weight: 600">{{ g.t }}</strong></sc-if><sc-if value="{{ g.n }}" hint-placeholder-val="{{ true }}"><span>{{ g.t }}</span></sc-if></sc-for></p>
 </div>
 </sc-if>
 
@@ -220,10 +220,10 @@ input{font-size:16px !important}
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
 <a href="assets/066401eb6e361bbe41a87df2aa09c2a8.pdf" download="Elizabeth-Langager-Resume.pdf" style="display: inline-flex; align-items: center; gap: 8px; background: #1E2A44; color: #FFFFFF; text-decoration: none; border-radius: 999px; padding: 12px 24px; font-size: 16px; min-height: 44px; box-sizing: border-box">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 11l5 5 5-5"></path><path d="M5 21h14"></path></svg>Download PDF</a>
-<a href="assets/066401eb6e361bbe41a87df2aa09c2a8.pdf" target="_blank" rel="noopener" class="pill" style="display: inline-flex; align-items: center; background: #FFFFFF; color: #1E2A44; text-decoration: none; border: 1px solid #3C5A8C; border-radius: 999px; padding: 11px 22px; font-size: 16px; min-height: 44px; box-sizing: border-box">Open in new tab</a>
+<a href="assets/066401eb6e361bbe41a87df2aa09c2a8.pdf" target="_blank" rel="noopener" class="pill" style="display: inline-flex; align-items: center; gap: 10px; background: #FFFFFF; color: #1E2A44; text-decoration: none; border: 1px solid #3C5A8C; border-radius: 999px; padding: 11px 22px; font-size: 16px; min-height: 44px; box-sizing: border-box">Open in new tab<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
 </div>
 <button type="button" onClick="{{ openLightbox }}" aria-label="View resume full screen" style="position: relative; display: block; width: 100%; padding: 0; border: 1px solid #C9D5EA; border-radius: 20px; overflow: hidden; background: #FFFFFF; cursor: zoom-in">
-<img src="assets/645e0dcdc6002a438f766c1c069e9242.jpg" alt="Elizabeth Langager's resume: Staff Product Designer at Twilio, previously Senior Product Designer at Twilio and Senior UX Designer and Consultant at Deloitte" style="display: block; width: 100%; height: auto">
+<img src="assets/19030b3ee0179bbd9991a42cf5d737e6.jpg" alt="Elizabeth Langager's resume: Staff Product Designer at Twilio, previously Senior Product Designer at Twilio and Consultant and Senior UX Designer at Deloitte" style="display: block; width: 100%; height: auto">
 <span style="position: absolute; right: 14px; bottom: 14px; background: rgba(30,42,68,0.88); color: #FFFFFF; font-size: 14px; border-radius: 999px; padding: 6px 14px">Enlarge</span>
 </button>
 </div>
@@ -262,7 +262,7 @@ input{font-size:16px !important}
 
 <sc-if value="{{ item.isNext }}" hint-placeholder-val="{{ false }}">
 <div style="background: #FFFFFF; border: 1px solid #C9D5EA; border-radius: 20px 20px 20px 5px; padding: 14px 24px; max-width: 700px; width: fit-content">
-<p style="margin: 0">Elizabeth is in her dream job right now and would only consider leaving for the right opportunity. So if she applied for a role at your company, that should tell you something. She's open to Staff or Senior Product Design roles, depending on the role, and is based in DC. Remote roles or roles with some travel work well.</p>
+<p style="margin: 0">Elizabeth is in her dream job right now and would only consider leaving for the right opportunity, so if she applied for a role at your company, that says a lot! She's open to <strong style="font-weight: 600">Staff or Senior Product Design roles</strong>, depending on the role, and is based in Washington, DC. <strong style="font-weight: 600">Remote roles</strong> and <strong style="font-weight: 600">roles with some travel</strong> are both on the table.</p>
 <p style="margin: 0; margin-top: 12px">She's looking for interesting, challenging problems to solve. The people matter most to her: she likes to surround herself with teammates who aren't afraid to ask "why not?" and who push the bar of creativity.</p>
 </div>
 </sc-if>
@@ -340,7 +340,7 @@ input{font-size:16px !important}
 <button type="button" onClick="{{ closeLightbox }}" aria-label="Close" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: #FFFFFF; color: #1E2A44; cursor: pointer; font-size: 24px; line-height: 1">×</button>
 </div>
 <div style="display: flex; justify-content: center; padding: 76px 24px 40px; box-sizing: border-box">
-<img src="assets/645e0dcdc6002a438f766c1c069e9242.jpg" alt="Elizabeth Langager's resume" onClick="{{ stop }}" style="display: block; width: 100%; max-width: 1000px; height: auto; background: #FFFFFF; border-radius: 8px; cursor: default">
+<img src="assets/19030b3ee0179bbd9991a42cf5d737e6.jpg" alt="Elizabeth Langager's resume" onClick="{{ stop }}" style="display: block; width: 100%; max-width: 1000px; height: auto; background: #FFFFFF; border-radius: 8px; cursor: default">
 </div>
 </div>
 </sc-if>
@@ -407,7 +407,7 @@ const QA = [
 { re: /(password|unlock|request access|locked)/, f: 'contact', a: "Elizabeth's case studies are password protected. To request access, email her at elizabeth.langager@gmail.com and she'll get back to you." },
 { re: /(\bcode\b|coding|programm|html|css|react|front.?end|technical)/, f: 'tools', a: "Elizabeth prototypes in working code, using Claude Code to build full prototypes. She also built an internal sandbox toolbar for Claude Code prototypes that more than 60 designers now use. Engineers she works with have praised her technical depth." },
 { re: /(\bai\b|artificial|llm|generative|claude)/, f: 'tools', a: "Elizabeth uses AI throughout her process. Early on, it helps her synthesize research and explore more directions before committing to one. From there, she iterates quickly in Claude Design and builds full prototypes in Claude Code, so teams can react to something real sooner. She treats AI as a way to move faster, while the judgment calls stay with her." },
-{ k: 'loc', re: /(where .*(based|live|located)|location|relocat|remote|hybrid|on.?site|in.?office|commute)/, f: 'next', a: "Elizabeth is based in DC and is open to remote roles or roles with some travel." },
+{ k: 'loc', re: /(where .*(based|live|located)|location|relocat|remote|hybrid|on.?site|in.?office|commute)/, f: 'next', a: "Elizabeth is based in Washington, DC, and is open to **remote roles** or **roles with some travel**." },
 { k: 'edu', re: /(college|universit|school|degree|educat|\bmajor|\bstud(y|ied)|graduat|virginia tech|alma mater|certif)/, f: 'resume', a: "Elizabeth earned a BS in Business Information Technology from Virginia Tech (2013 to 2017) and graduated Magna Cum Laude. She is also a Salesforce Certified UX Designer (February 2022)." },
 { k: 'prev', re: /(deloitte|last (job|role)|where (did|has) (she|elizabeth) work|previous (job|role|compan|employ)|before twilio|prior (job|role|experience)|work history|career history|past jobs)/, f: 'impact', a: "Before Twilio, Elizabeth spent five years at Deloitte. She started as a Consultant (2017 to 2019), then became a Senior UX Designer at Deloitte Digital (2019 to 2022), where she led discovery and design for a tablet application redesign and designed Salesforce and ServiceNow applications." },
 { k: 'cur', re: /(where (does|do|is) (she|elizabeth|her)\b.*\b(work|employ|job)|who (does|do) (she|elizabeth) work for|current (employer|company|job|title)|which company|what company|job title|works? (at|for))/, f: 'impact', a: "Elizabeth works at Twilio as a Staff Product Designer. She owns design for Messaging, Twilio's most-used product, and leads design for new channels, APIs, and builder tools." },
@@ -540,6 +540,7 @@ if (ev.key === 'Escape') this.setState({ lightbox: false, modal: null });
 }
 }
 renderVals() {
+const segs = (t) => String(t || '').split('**').map((x, i) => ({ t: x, b: i % 2 === 1, n: i % 2 === 0 })).filter((g) => g.t);
 const msgs = this.state.msgs ?? this.seed();
 const items = msgs.map((m, i) => ({
 anchor: 'msg-' + i,
@@ -564,6 +565,7 @@ isTools: m.topic === 'tools',
 isContact: m.topic === 'contact',
 isFallback: m.topic === 'fallback',
 isQA: m.topic === 'qa',
+qaSegs: m.topic === 'qa' ? segs(m.text) : [],
 isProject: m.topic === 'project',
 project: m.project || '',
 pStudio: m.project === 'Studio, at scale',
