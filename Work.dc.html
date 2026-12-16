@@ -124,6 +124,7 @@ html,body{overflow-x:hidden}
 <h1 style="margin: 0; font-size: 24px; font-weight: 400; line-height: 1.2; color: #1E2A44">Selected work</h1>
 <sc-if value="{{ noteOpen }}" hint-placeholder-val="{{ false }}">
 <div role="status" style="background: #E8EFF9; border-radius: 16px; padding: 14px 20px; max-width: 700px">
+<sc-if value="{{ isMs }}" hint-placeholder-val="{{ false }}"><p style="margin: 0">Unlocked. <a href="Messaging.dc.html" style="color: #3C5A8C; font-weight: 600">Open Messaging setup, simplified →</a></p></sc-if>
 <sc-if value="{{ isStudio }}" hint-placeholder-val="{{ true }}"><p style="margin: 0">Unlocked. <a href="Studio.dc.html" style="color: #3C5A8C; font-weight: 600">Open Studio, at scale →</a></p></sc-if>
 <sc-if value="{{ isEmail }}" hint-placeholder-val="{{ false }}"><p style="margin: 0">Unlocked. <a href="Email.dc.html" style="color: #3C5A8C; font-weight: 600">Open Email templates, code or canvas →</a></p></sc-if>
 <sc-if value="{{ isSandbox }}" hint-placeholder-val="{{ false }}"><p style="margin: 0">Unlocked. <a href="Sandbox.dc.html" style="color: #3C5A8C; font-weight: 600">Open Design reviews, rebuilt →</a></p></sc-if>
@@ -133,6 +134,14 @@ html,body{overflow-x:hidden}
 </div>
 </sc-if>
 <div class="cards" style="display: flex; flex-direction: column; gap: 24px">
+<a href="#" class="card" onClick="{{ openMs }}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; background: #E8EFF9; border: 1px solid transparent; border-radius: 28px; padding: 28px; color: #1E2A44; text-decoration: none; box-sizing: border-box">
+<div style="flex: 1 1 320px; min-width: 0; aspect-ratio: 4 / 3; background: transparent; border-radius: 16px; overflow: hidden"><img class="ani" src="assets/f82cd15823e22100476119d6c31cd990.webp" alt="Hand-drawn animation of a Messaging Service setup guide: senders are added, the cursor starts compliance and it checks off, and optimizing performance is next" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: contain"><img class="rm" src="assets/8e1ae43c5674102a7d26891d83635c46.webp" alt="Hand-drawn animation of a Messaging Service setup guide: senders are added, the cursor starts compliance and it checks off, and optimizing performance is next" loading="lazy" decoding="async" style="display: none; width: 100%; height: 100%; object-fit: contain"></div>
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.2">Messaging setup, simplified</h2>
+<p style="margin: 0; font-size: 17px; color: #33405C">Every setup task in one place, each with a clear status and next step.</p>
+<div style="margin-top: 4px; display: flex; flex-wrap: wrap; gap: 8px"><span style="display: inline-flex; align-items: center; background: #1E2A44; color: #FFFFFF; border-radius: 999px; padding: 4px 14px; font-size: 14px; line-height: 1.4">Onboarding</span><span style="display: inline-flex; align-items: center; background: #1E2A44; color: #FFFFFF; border-radius: 999px; padding: 4px 14px; font-size: 14px; line-height: 1.4">Data-informed design</span></div>
+</div>
+</a>
 <a href="#" class="card" onClick="{{ openStudio }}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; background: #E8EFF9; border: 1px solid transparent; border-radius: 28px; padding: 28px; color: #1E2A44; text-decoration: none; box-sizing: border-box">
 <div style="flex: 1 1 320px; min-width: 0; aspect-ratio: 4 / 3; background: transparent; padding: 0; box-sizing: border-box; border-radius: 16px; overflow: hidden"><img class="ani" src="assets/4552e04ea3a9c67d0601355fd2ccb65c.webp" alt="Hand-drawn animation of a widget being dragged from the sidebar onto a flow canvas" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: contain"><img class="rm" src="assets/49be61e0858abd5c1609123df92e1012.webp" alt="Hand-drawn animation of a widget being dragged from the sidebar onto a flow canvas" loading="lazy" decoding="async" style="display: none; width: 100%; height: 100%; object-fit: contain"></div>
 <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
@@ -214,7 +223,7 @@ html,body{overflow-x:hidden}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
 class Component extends DCLogic {
 goPage(title) {
-const map = { 'Studio, at scale': 'Studio.dc.html', 'Email templates, code or canvas': 'Email.dc.html', 'Design reviews, rebuilt': 'Sandbox.dc.html', 'Push, API first': 'Push.dc.html', 'Apple Messages, by invitation': 'AMB.dc.html' };
+const map = { 'Studio, at scale': 'Studio.dc.html', 'Email templates, code or canvas': 'Email.dc.html', 'Design reviews, rebuilt': 'Sandbox.dc.html', 'Push, API first': 'Push.dc.html', 'Apple Messages, by invitation': 'AMB.dc.html', 'Messaging setup, simplified': 'Messaging.dc.html' };
 const f = map[title];
 if (f && typeof document !== 'undefined') { const a = document.createElement('a'); a.href = f; a.style.display = 'none'; document.body.appendChild(a); a.click(); a.remove(); return true; }
 return false;
@@ -274,12 +283,14 @@ isEmail: this.state.noteText === 'Email templates, code or canvas',
 isSandbox: this.state.noteText === 'Design reviews, rebuilt',
 isPush: this.state.noteText === 'Push, API first',
 isAmb: this.state.noteText === 'Apple Messages, by invitation',
-notStudio: !!this.state.noteText && ['Studio, at scale','Email templates, code or canvas','Design reviews, rebuilt','Push, API first','Apple Messages, by invitation'].indexOf(this.state.noteText) < 0,
+isMs: this.state.noteText === 'Messaging setup, simplified',
+notStudio: !!this.state.noteText && ['Studio, at scale','Email templates, code or canvas','Design reviews, rebuilt','Push, API first','Apple Messages, by invitation','Messaging setup, simplified'].indexOf(this.state.noteText) < 0,
 openStudio: go('Studio, at scale'),
 openEmail: go('Email templates, code or canvas'),
 openSandbox: go('Design reviews, rebuilt'),
 openPush: go('Push, API first'),
 openAmb: go('Apple Messages, by invitation'),
+openMs: go('Messaging setup, simplified'),
 openChannels: go('Dedicated Channels Space'),
 modalOpen: !!this.state.modal,
 modalProject: this.state.modal || '',
