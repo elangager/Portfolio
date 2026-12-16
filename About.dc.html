@@ -168,7 +168,7 @@ const ok = (el) => {
   return r.width >= 120 && r.height >= 80;
 };
 const st = document.createElement('style');
-st.textContent = '.lbx{position:fixed;inset:0;z-index:1000;background:rgba(16,22,36,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 20px 24px;box-sizing:border-box;cursor:zoom-out;opacity:0;transition:opacity .18s ease}.lbx.on{opacity:1}.lbx img,.lbx video{display:block;max-width:100%;max-height:calc(100% - 48px);width:auto;height:auto;object-fit:contain;border-radius:12px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.35)}.lbx p{margin:0;max-width:760px;color:#E8EFF9;font-size:15px;line-height:1.5;text-align:center}.lbx button{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#1E2A44;font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}@media (prefers-reduced-motion: reduce){.lbx{transition:none}}';
+st.textContent = '.lbx{position:fixed;inset:0;z-index:1000;background:rgba(16,22,36,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 20px 24px;box-sizing:border-box;cursor:zoom-out;opacity:0;transition:opacity .18s ease}.lbx.on{opacity:1}.lbx img,.lbx video{display:block;max-width:100%;max-height:calc(100% - 48px);width:auto;height:auto;object-fit:contain;border-radius:12px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.35)}.lbx p{margin:0;max-width:760px;color:#E8EFF9;font-size:15px;line-height:1.5;text-align:center}.lbx button{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#1E2A44;font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}.lbx button{position:fixed !important}.lbx.tall{justify-content:flex-start;overflow-y:auto;padding-top:64px;padding-bottom:40px}.lbx.tall img{flex:0 0 auto;max-height:none;width:min(1100px,100%)}.lbx.wide{align-items:flex-start;overflow-x:auto}.lbx.wide img{flex:0 0 auto;max-width:none;max-height:none}.lbx.wide p{position:sticky;left:0}@media (prefers-reduced-motion: reduce){.lbx{transition:none}}';
 document.head.appendChild(st);
 let last = null;
 const close = () => {
@@ -196,6 +196,9 @@ const open = (el) => {
     m = document.createElement('img');
     m.src = el.currentSrc || el.src;
     m.alt = el.alt || '';
+    const nw = el.naturalWidth || 0, nh = el.naturalHeight || 0;
+    if (nw && nh / nw > 1.6) o.classList.add('tall');
+    else if (nw && nw / nh > 4) o.classList.add('wide');
   }
   m.addEventListener('click', (e) => e.stopPropagation());
   const b = document.createElement('button');
