@@ -234,7 +234,7 @@ return false;
 }
 isUnlocked() {
 if (this.state.unlocked) return true;
-try { return !!window.sessionStorage.getItem('el-pw'); } catch (e) { return false; }
+try { if (window.sessionStorage.getItem('el-pw')) return true; return +window.localStorage.getItem('el-exp') > Date.now() && !!window.localStorage.getItem('el-pw'); } catch (e) { return false; }
 }
 openProject(title) {
 if (this.isUnlocked()) {
@@ -262,6 +262,7 @@ this.setState({ pwError: "That didn't work. Try again, or request access." });
 return;
 }
 try { window.sessionStorage.setItem('el-unlocked', '1'); window.sessionStorage.setItem('el-pw', pw); } catch (e) {}
+try { window.localStorage.setItem('el-exp', String(Date.now() + 6048e5)); window.localStorage.setItem('el-unlocked', '1'); window.localStorage.setItem('el-pw', pw); } catch (e) {}
 if (this.goPage(this.state.modal)) { this.setState({ unlocked: true }); return; }
 this.setState({ unlocked: true, noteText: this.state.modal || 'Your case study', modal: null, pw: '', pwError: '' });
 }
